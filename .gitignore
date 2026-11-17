@@ -70,3 +70,11 @@
 !/src/wegen2/sampling.py
 !/src/wegen2/tokenization.py
 !/tests/test_inference.py
+!/docs/inference.md
+!/docs/assets/atrium.webp
+!/docs/assets/paper-world.webp
+!/docs/assets/rain-portrait.webp
+!/docs/assets/night-market.webp
+!/docs/assets/release-cover.webp
+!/docs/assets/paper-night.webp
+!/docs/assets/atrium-winter.webp

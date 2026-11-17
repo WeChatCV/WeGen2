@@ -13,6 +13,18 @@ range.addEventListener('input', updateComparison);
 updateComparison();
 
 const edits = {
+  paper: {
+    before: 'paper-world.webp', after: 'paper-night.webp', ratio: '2 / 1',
+    inputAlt: 'A miniature paper mountain city and red train in warm studio light',
+    outputAlt: 'The paper mountain city edited into a moonlit scene with illuminated windows',
+    description: 'Reimagine the paper city at night. A reference image guides the architecture, train, and handcrafted material as the lighting changes.',
+  },
+  season: {
+    before: 'atrium.webp', after: 'atrium-winter.webp', ratio: '2 / 1',
+    inputAlt: 'A miniature green mountain city inside a transparent sphere in a museum atrium',
+    outputAlt: 'The miniature city transformed into a snow-covered winter scene',
+    description: 'Turn a miniature mountain city into a winter scene, using the original atrium image as visual context.',
+  },
   landscape: {
     before: 'landscape-input.webp', after: 'landscape-output.webp',
     inputAlt: 'A landscape with mountains, water, and architecture',
@@ -39,6 +51,7 @@ function selectEdit(tab, focus = false) {
     item.tabIndex = item === tab ? 0 : -1;
   }
   const edit = edits[tab.dataset.edit];
+  comparison.style.aspectRatio = edit.ratio || '3 / 2';
   const before = comparison.querySelector('.comparison-before');
   const after = comparison.querySelector('.comparison-base');
   before.src = `assets/${edit.before}`;
@@ -128,7 +141,7 @@ fetch('links.json').then(response => {
   return response.json();
 }).then(links => {
   const container = document.querySelector('#resource-links');
-  for (const [key, label] of [['paper', 'Paper'], ['github', 'GitHub'], ['weights', 'Hugging Face']]) {
+  for (const [key, label] of [['paper', 'Paper'], ['github', 'Code'], ['weights', 'Weights']]) {
     if (!links[key]) continue;
     let url;
     try { url = new URL(links[key]); } catch { continue; }
