@@ -1,0 +1,20 @@
+[
+  {
+    "type": "image",
+    "prompt": "An illustrated storybook scene of a small fox standing beside a lighthouse at sunset. A red sailboat approaches in the distance.",
+    "size": [1024, 768],
+    "sampling": {"seed": 42}
+  },
+  {
+    "type": "image",
+    "prompt": "Continue the scene: the same fox waves from the lighthouse steps as the red sailboat reaches the dock. Preserve the character, lighthouse, and illustration style.",
+    "size": [1024, 768],
+    "sampling": {"seed": 43}
+  },
+  {
+    "type": "image",
+    "prompt": "Continue the story: the fox boards the red sailboat while the lighthouse shines behind it. Preserve the character and illustration style.",
+    "size": [1024, 768],
+    "sampling": {"seed": 44}
+  }
+]

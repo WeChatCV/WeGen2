@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wegen2"
+version = "0.1.0"
+description = "Native pixel-space multimodal inference with WeGen2"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.5", "tokenizers>=0.21,<1", "safetensors>=0.4", "Pillow>=10", "numpy>=1.24", "tqdm>=4.66"]
+
+[project.scripts]
+wegen2 = "wegen2.cli:main"
+
+[tool.setuptools]
+packages = ["wegen2"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

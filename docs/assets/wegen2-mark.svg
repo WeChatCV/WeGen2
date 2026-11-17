@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">WeGen2</title>
+  <desc id="desc">A geometric W with a lifted pixel in a forest-green frame.</desc>
+  <g id="mark">
+    <rect x="4" y="4" width="120" height="120" rx="28" fill="#142f25" stroke="#bfd0b9" stroke-opacity=".35"/>
+    <path d="M23 34h14l9 44 12-30h12l12 30 7-31h14L91 97H76L64 69 52 97H37Z" fill="#f7f8f4"/>
+    <rect x="90" y="24" width="14" height="14" rx="2" fill="#c5dd8f"/>
+  </g>
+</svg>
