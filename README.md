@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://wegen2-preview.rhythmicemu4.chatgpt.site"><b>Project Page ↗</b></a> &nbsp;·&nbsp;
+  <a href="https://wegen2-preview.rhythmicemu4.chatgpt.site/#film">Watch the Film</a> &nbsp;·&nbsp;
   <a href="https://huggingface.co/GrayShine/WeGen2">Weights</a> &nbsp;·&nbsp;
   <a href="docs/inference.md">Inference Guide</a> &nbsp;·&nbsp;
   <a href="docs/usage.zh-CN.md">中文说明</a>
