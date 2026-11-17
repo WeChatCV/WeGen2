@@ -132,6 +132,10 @@ session.reset()
 
 For a single edit, pass `images=["input.png"]` to `pipe.generate(...)`. For multiple references, pass an ordered list. If omitted, sampling uses text guidance 4.0 and 50 schedule points (49 Euler updates); reference-conditioned requests select the corresponding guidance rescaling automatically. A fixed seed supports reproducibility within the same runtime and device configuration.
 
+## A foundation to build on
+
+WeGen2 is a pretrained model released **without reinforcement learning or distillation**. It is intended as a starting point for further research, adaptation, and community development. This repository provides the inference implementation.
+
 ## Model at a glance
 
 - **Native pixels:** learned patch modules map RGB images to and from the multimodal backbone; inference requires neither a separate pretrained vision encoder nor a latent autoencoder.
