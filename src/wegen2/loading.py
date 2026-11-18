@@ -16,8 +16,6 @@ def resolve_devices(specification):
             )
         return [torch.device(f"cuda:{i}") for i in range(torch.cuda.device_count())]
     names = specification.split(",") if isinstance(specification, str) else list(specification)
-    if any(str(name).startswith("mlu") for name in names):
-        import torch_mlu  # noqa: F401
     devices = [torch.device(name) for name in names]
     if not devices or len(set(devices)) != len(devices):
         raise ValueError("Provide a nonempty list of distinct devices.")

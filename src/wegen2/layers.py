@@ -46,7 +46,7 @@ class RoutedExperts(nn.Module):
             size * x.element_size() % 16 == 0
             for size in (x.shape[-1], weight.shape[-1], weight.shape[-2])
         )
-        supported_device = x.device.type == "mlu" or (
+        supported_device = (
             x.device.type == "cuda" and torch.cuda.get_device_capability(x.device)[0] >= 9
         )
         if (
