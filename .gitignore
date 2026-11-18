@@ -110,3 +110,5 @@
 !/docs/vendor/**
 !/docs/film-player.js
 !/docs/film-config.json
+!/docs/player/
+!/docs/player/**
