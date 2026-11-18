@@ -139,3 +139,11 @@
 !/docs/assets/previews/creation-studio-640.webp
 !/docs/assets/previews/creation-studio-960.webp
 !/docs/assets/previews/creation-studio-1024.webp
+
+# PHT film revision.
+!/docs/assets/film-hls-v5/
+!/docs/assets/film-hls-v5/**
+!/docs/assets/wegen2-film-v5.mp4
+!/docs/assets/wegen2-film-v5-480.mp4
+!/docs/assets/wegen2-film-v5-720.mp4
+!/docs/assets/film-captions-v5.vtt
