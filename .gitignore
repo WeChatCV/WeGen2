@@ -120,3 +120,11 @@
 !/docs/assets/wegen2-film-v2-480.mp4
 !/docs/assets/film-poster-v2.webp
 !/docs/assets/film-captions-v2.vtt
+
+!/docs/assets/film-hls-v3/
+!/docs/assets/film-hls-v3/**
+!/docs/assets/wegen2-film-v3.mp4
+!/docs/assets/wegen2-film-v3-720.mp4
+!/docs/assets/wegen2-film-v3-480.mp4
+!/docs/assets/film-poster-v3.webp
+!/docs/assets/film-captions-v3.vtt
