@@ -112,3 +112,11 @@
 !/docs/film-config.json
 !/docs/player/
 !/docs/player/**
+
+!/docs/assets/film-hls-v2/
+!/docs/assets/film-hls-v2/**
+!/docs/assets/wegen2-film-v2.mp4
+!/docs/assets/wegen2-film-v2-720.mp4
+!/docs/assets/wegen2-film-v2-480.mp4
+!/docs/assets/film-poster-v2.webp
+!/docs/assets/film-captions-v2.vtt

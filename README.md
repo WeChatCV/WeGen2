@@ -46,7 +46,7 @@ A richly illustrated Chang’an night-tour poster combines architectural scenes,
 
 ### A unified model, operating in native pixels
 
-- **A-MoT:** understanding and generation communicate through joint attention; generation has dedicated image and timestep residual inputs.
+- **A-MoT:** understanding and generation communicate through joint attention; generation contains dedicated image and timestep residual pathways.
 - **A-MoE:** shared experts and token-dependent routed experts combine common and specialized computation.
 - **Direct RGB:** learned patch modules connect images to the backbone, without a separate pretrained vision encoder or latent autoencoder.
 
