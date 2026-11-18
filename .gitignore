@@ -95,3 +95,10 @@
 !/docs/assets/badge-guide.svg
 !/docs/assets/badge-project.svg
 !/docs/assets/badge-film.svg
+!/docs/build.mjs
+!/docs/preview-map.json
+!/docs/assets/previews/
+!/docs/assets/previews/*.webp
+!/docs/assets/wegen2-film-720.mp4
+!/docs/assets/wegen2-film-480.mp4
+!/docs/assets/release-cover.svg

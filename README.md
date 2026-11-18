@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/release-cover.webp" width="100%" alt="WeGen2: a miniature mountain city inside a glass sphere, a handcrafted paper landscape, a night-market oil painting, and a photographic portrait. Four separate WeGen2 outputs presented in an editorial montage." /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/release-cover.svg" width="100%" alt="WeGen2 — One model. Many worlds." /></a>
 </p>
 
 <h2 align="center">Native Pixel-Space Modeling for Unified Multimodal Creation</h2>
