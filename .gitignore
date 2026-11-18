@@ -102,3 +102,11 @@
 !/docs/assets/wegen2-film-720.mp4
 !/docs/assets/wegen2-film-480.mp4
 !/docs/assets/release-cover.svg
+
+!/docs/assets/changan-night.webp
+!/docs/assets/film-hls-v1/
+!/docs/assets/film-hls-v1/**
+!/docs/vendor/
+!/docs/vendor/**
+!/docs/film-player.js
+!/docs/film-config.json
