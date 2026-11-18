@@ -24,6 +24,14 @@ Photographic lighting, tactile materials, intricate illustrated scenes, and desi
   <img src="docs/assets/letter.webp" width="31%" alt="A handwritten Chinese letter integrated with a stationery composition" />
 </p>
 
+### Words belong in the picture
+
+A richly illustrated rainforest guide combines four paragraphs of Chinese explanation with a detailed environment. The lettering is part of the model output, produced through generation and image editing.
+
+<p align="center">
+  <a href="https://wegen2-preview.rhythmicemu4.chatgpt.site/#words"><img src="docs/assets/rainforest-guide.webp" width="88%" alt="A detailed rainforest guide with four Chinese explanatory passages about the canopy, understory, seed dispersal and nutrient cycling, generated and edited by WeGen2." /></a>
+</p>
+
 ### Edit what is there. Compose what comes next.
 
 | Instruction-guided editing | Multiple references | Successive edits |
