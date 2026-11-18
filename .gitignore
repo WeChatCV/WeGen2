@@ -147,3 +147,11 @@
 !/docs/assets/wegen2-film-v5-480.mp4
 !/docs/assets/wegen2-film-v5-720.mp4
 !/docs/assets/film-captions-v5.vtt
+
+# Concise PHT film revision.
+!/docs/assets/film-hls-v6/
+!/docs/assets/film-hls-v6/**
+!/docs/assets/wegen2-film-v6.mp4
+!/docs/assets/wegen2-film-v6-480.mp4
+!/docs/assets/wegen2-film-v6-720.mp4
+!/docs/assets/film-captions-v6.vtt
