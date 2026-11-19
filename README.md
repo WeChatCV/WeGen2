@@ -3,10 +3,12 @@
 </p>
 
 <p align="center">
-  <b><a href="https://zhuangshaobin.github.io/WeGen2/">Project page ↗</a></b> &nbsp; · &nbsp;
-  <b><a href="https://zhuangshaobin.github.io/WeGen2/#film">Watch the film ↗</a></b> &nbsp; · &nbsp;
-  <b><a href="https://huggingface.co/GrayShine/WeGen2">Weights ↗</a></b> &nbsp; · &nbsp;
-  <span title="Paper will be available after release">Paper · coming soon</span>
+  <span title="Paper will be available after release"><img src="docs/assets/badge-paper.svg" alt="Paper — coming soon" height="28" /></span>
+  <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/badge-project.svg" alt="Project Page" height="28" /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/#film"><img src="docs/assets/badge-film.svg" alt="Watch the Film" height="28" /></a>
+  <a href="https://huggingface.co/GrayShine/WeGen2"><img src="docs/assets/badge-weights.svg" alt="Weights" height="28" /></a>
+  <a href="docs/inference.md"><img src="docs/assets/badge-guide.svg" alt="Inference Guide" height="28" /></a>
+  <a href="docs/usage.zh-CN.md"><img src="docs/assets/badge-chinese.svg" alt="中文说明" height="28" /></a>
 </p>
 
 **One model for generation, editing, and composition.** WeGen2 works directly in native pixel space, bringing prompts, images, and conversation history into a shared context. It has **61B total parameters**, with approximately **7B activated per generation token**.
