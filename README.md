@@ -5,6 +5,7 @@
 <h2 align="center">Native Pixel-Space Modeling for Unified Multimodal Creation</h2>
 
 <p align="center">
+  <span title="Paper will be available after release"><img src="docs/assets/badge-paper.svg" alt="Paper — coming soon" height="28" /></span>
   <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/badge-project.svg" alt="Project Page" height="28" /></a>
   <a href="https://zhuangshaobin.github.io/WeGen2/#film"><img src="docs/assets/badge-film.svg" alt="Watch the Film" height="28" /></a>
   <a href="https://huggingface.co/GrayShine/WeGen2"><img src="docs/assets/badge-weights.svg" alt="Weights" height="28" /></a>
@@ -68,7 +69,7 @@ After obtaining the checkpoint, generate an image with the Python interface:
 from wegen2 import WeGen2Pipeline
 
 pipe = WeGen2Pipeline.from_pretrained(
-    "./weights/WeGen2", devices="cuda:0,cuda:1"
+    "./weights/WeGen2", devices="auto"
 )
 image = pipe.generate(
     "An intricate paper mountain city, a red train on a curved bridge, "
@@ -76,8 +77,6 @@ image = pipe.generate(
 )
 image.save("paper-world.png")
 ```
-
-**H20 planning estimate:** 2 × NVIDIA H20 (96 GB). BF16 weights alone occupy approximately **57.9 / 56.6 GiB** across the two GPUs with the default layer split. Runtime buffers and context require additional memory. These are checkpoint-based estimates; H20 peak memory and latency have not been measured.
 
 **[Full inference guide →](docs/inference.md)** covers installation, checkpoint loading, CLI generation, image editing, multiple references, multi-turn sessions, and the Python API. **[中文使用说明 →](docs/usage.zh-CN.md)**
 

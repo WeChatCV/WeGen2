@@ -12,7 +12,7 @@ def parser():
     cli.add_argument(
         "--model", required=True, type=Path, help="Local inference checkpoint directory"
     )
-    cli.add_argument("--devices", default="auto", help="auto, cuda:0, or cuda:0,cuda:1,...")
+    cli.add_argument("--devices", default="auto", help="auto, or a comma-separated device list")
     tasks = cli.add_subparsers(dest="task", required=True)
     for name in ("generate", "ask"):
         task = tasks.add_parser(
