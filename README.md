@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/release-cover.svg" width="100%" alt="WeGen2 — One model. Many worlds." /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/release-cover.svg?v=20261119w" width="100%" alt="WeGen2 — One model. Many worlds." /></a>
 </p>
 
 <h2 align="center">Native Pixel-Space Modeling for Unified Multimodal Creation</h2>
@@ -34,9 +34,9 @@ A WeGen2 creation-studio poster connects imagined landscapes, architectural spac
 
 ### Edit what is there. Compose what comes next.
 
-| Instruction-guided editing | Multiple references | Successive edits |
-| :--- | :--- | :--- |
-| Change style, material, or selected content. | Bring people, garments, and settings into a shared context. | Use earlier images to guide the next creation. |
+| Instruction-guided editing                                                         | Multiple references                                                            | Successive edits                                                                     |
+| :--------------------------------------------------------------------------------- | :----------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
+| Change style, material, or selected content.                                       | Bring people, garments, and settings into a shared context.                    | Use earlier images to guide the next creation.                                       |
 | [Interactive comparisons ↗](https://zhuangshaobin.github.io/WeGen2/#editing-title) | [Eight-reference outfit ↗](https://zhuangshaobin.github.io/WeGen2/#references) | [Continuing a conversation ↗](https://zhuangshaobin.github.io/WeGen2/#context-title) |
 
 <p align="center">
