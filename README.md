@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/release-cover.svg?v=20261119inlinew" width="100%" alt="WeGen2 — One model. Many worlds." /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/release-cover.svg?v=20261119roundtype" width="100%" alt="WeGen2 — One model. Many worlds." /></a>
 </p>
 
 <h2 align="center">Native Pixel-Space Modeling for Unified Multimodal Creation</h2>
