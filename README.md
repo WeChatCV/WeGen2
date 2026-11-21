@@ -1,13 +1,13 @@
 <p align="center">
-  <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/release-cover.webp?v=20261119design" width="100%" alt="WeGen2 — Native Pixel-Space Modeling for Unified Multimodal Creation. 61B total parameters, approximately 7B activated per generation token. Selected photographic, illustrated, crafted, and text-rich model outputs." /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/release-cover.webp?v=20261122type" width="100%" alt="WeGen2 — Native Pixel-Space Modeling for Unified Multimodal Creation. 61B total parameters, approximately 7B activated per generation token. Selected photographic, illustrated, crafted, and text-rich model outputs." /></a>
 </p>
 
 <p align="center">
-  <span title="Paper will be available after release"><img src="docs/assets/badge-paper.svg" alt="Paper — coming soon" height="28" /></span>
-  <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/badge-project.svg" alt="Project Page" height="28" /></a>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#film"><img src="docs/assets/badge-film.svg" alt="Watch the Film" height="28" /></a>
-  <a href="https://huggingface.co/GrayShine/WeGen2"><img src="docs/assets/badge-weights.svg" alt="Weights" height="28" /></a>
-  <a href="docs/inference.md"><img src="docs/assets/badge-guide.svg" alt="Inference Guide" height="28" /></a>
+  <span title="Paper will be available after release"><img src="docs/assets/badge-paper.svg?v=20261122type" alt="Paper — coming soon" height="28" /></span>
+  <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/badge-project.svg?v=20261122type" alt="Project Page" height="28" /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/#film"><img src="docs/assets/badge-film.svg?v=20261122type" alt="Watch the Film" height="28" /></a>
+  <a href="https://huggingface.co/GrayShine/WeGen2"><img src="docs/assets/badge-weights.svg?v=20261122type" alt="Weights" height="28" /></a>
+  <a href="docs/inference.md"><img src="docs/assets/badge-guide.svg?v=20261122type" alt="Inference Guide" height="28" /></a>
   <a href="docs/usage.zh-CN.md"><img src="docs/assets/badge-chinese.svg" alt="中文说明" height="28" /></a>
 </p>
 
@@ -22,14 +22,14 @@
 From an architectural sketch to a rendered concept; from several references to a new composition; from one image to the next chapter. These are selected WeGen2 outputs—open a panel to explore the corresponding gallery.
 
 <p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#editing"><img src="docs/assets/repo-showcase-editing.webp" width="100%" alt="From a sketch to a world. A hand-drawn architectural source guides a WeGen2 concept rendering. This is a visual concept, not a dimensionally verified reconstruction." /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/#editing"><img src="docs/assets/repo-showcase-editing.webp?v=20261122type" width="100%" alt="From a sketch to a world. A hand-drawn architectural source guides a WeGen2 concept rendering. This is a visual concept, not a dimensionally verified reconstruction." /></a>
 </p>
 
 <details>
 <summary><b>More transformations</b> — change the light, the season, or the medium</summary>
 
 <p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#editing"><img src="docs/assets/repo-editing.webp" width="100%" alt="Source and edited result: the paper city changes from day to night." /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/#editing"><img src="docs/assets/repo-editing.webp?v=20261122type" width="100%" alt="Source and edited result: the paper city changes from day to night." /></a>
 </p>
 <p>
   <a href="docs/assets/atrium.webp"><img src="docs/assets/previews/atrium-960.webp" width="49%" alt="Source: a green miniature city in a glass sphere." /></a>
@@ -41,18 +41,18 @@ From an architectural sketch to a rendered concept; from several references to a
 </details>
 
 <p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#references"><img src="docs/assets/repo-showcase-references.webp" width="100%" alt="Bring the pieces together. A source person and eight garment or accessory references guide one generated outfit. Explore the project page for visible correspondences and detail differences." /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/#references"><img src="docs/assets/repo-showcase-references.webp?v=20261122type" width="100%" alt="Bring the pieces together. A source person and eight garment or accessory references guide one generated outfit. Explore the project page for visible correspondences and detail differences." /></a>
 </p>
 
 <p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#stories"><img src="docs/assets/repo-showcase-story.webp" width="100%" alt="Let the story unfold. Eight sequentially generated comic panels follow a fox and a robot making a birthday cake." /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/#stories"><img src="docs/assets/repo-showcase-story.webp?v=20261122type" width="100%" alt="Let the story unfold. Eight sequentially generated comic panels follow a fox and a robot making a birthday cake." /></a>
 </p>
 
 <details>
 <summary><b>Keep creating in context</b> — add a reply, then revise the conversation</summary>
 
 <p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#context"><img src="docs/assets/repo-showcase-context.webp" width="100%" alt="A fictional chat interface across three states: the starting conversation, an added reply and penguin sticker, and a subsequent edit to the messages." /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/#context"><img src="docs/assets/repo-showcase-context.webp?v=20261122type" width="100%" alt="A fictional chat interface across three states: the starting conversation, an added reply and penguin sticker, and a subsequent edit to the messages." /></a>
 </p>
 
 Each image becomes context for the next edit. [Inspect the full-resolution sequence →](https://zhuangshaobin.github.io/WeGen2/#context)
@@ -64,7 +64,7 @@ Each image becomes context for the next edit. [Inspect the full-resolution seque
 ## Inside the model
 
 <p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#method"><img src="docs/assets/repo-showcase-model.svg" width="100%" alt="Native pixel-space modeling. A-MoT connects understanding and generation through joint attention, with image and timestep residual pathways inside generation. A-MoE combines an always-active shared expert with a router-selected subset of experts. Expert count is schematic." /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/#method"><img src="docs/assets/repo-showcase-model.svg?v=20261122type" width="100%" alt="Native pixel-space modeling. A-MoT connects understanding and generation through joint attention, with image and timestep residual pathways inside generation. A-MoE combines an always-active shared expert with a router-selected subset of experts. Expert count is schematic." /></a>
 </p>
 
 **A-MoT** connects understanding and generation through joint attention. **A-MoE** combines shared and token-routed experts. Learned patch modules connect RGB images directly to the backbone, without a separate pretrained vision encoder or latent autoencoder at inference. [View the architecture at full size →](docs/assets/repo-showcase-model.svg)
@@ -83,7 +83,7 @@ Each benchmark uses its own metric. Individual scores, comparison settings, and 
 <a id="quick-start"></a>
 
 <p>
-  <a href="docs/inference.md"><img src="docs/assets/repo-start.svg" width="100%" alt="Build with WeGen2. Your next idea starts here: Python API, command line, and multi-turn sessions." /></a>
+  <a href="docs/inference.md"><img src="docs/assets/repo-start.svg?v=20261122type" width="100%" alt="Build with WeGen2. Your next idea starts here: Python API, command line, and multi-turn sessions." /></a>
 </p>
 
 ## Quick start
@@ -143,7 +143,7 @@ composed.save("composition.png")
 </details>
 
 <p>
-  <a href="docs/inference.md"><img src="docs/assets/badge-guide.svg" alt="Full inference guide" height="28" /></a>
+  <a href="docs/inference.md"><img src="docs/assets/badge-guide.svg?v=20261122type" alt="Full inference guide" height="28" /></a>
   <a href="docs/usage.zh-CN.md"><img src="docs/assets/badge-chinese.svg" alt="中文使用说明" height="28" /></a>
 </p>
 
