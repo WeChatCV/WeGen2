@@ -22,7 +22,7 @@
 From an architectural sketch to a rendered concept; from several references to a new composition; from one image to the next chapter. These are selected WeGen2 outputs—open a panel to explore the corresponding gallery.
 
 <p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#editing"><img src="docs/assets/repo-showcase-editing.webp?v=20261122type" width="100%" alt="From a sketch to a world. A hand-drawn architectural source guides a WeGen2 concept rendering. This is a visual concept, not a dimensionally verified reconstruction." /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/#editing"><img src="docs/assets/repo-showcase-editing.webp?v=20261122type2" width="100%" alt="From a sketch to a world. A hand-drawn architectural source guides a WeGen2 concept rendering. This is a visual concept, not a dimensionally verified reconstruction." /></a>
 </p>
 
 <details>
@@ -41,18 +41,18 @@ From an architectural sketch to a rendered concept; from several references to a
 </details>
 
 <p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#references"><img src="docs/assets/repo-showcase-references.webp?v=20261122type" width="100%" alt="Bring the pieces together. A source person and eight garment or accessory references guide one generated outfit. Explore the project page for visible correspondences and detail differences." /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/#references"><img src="docs/assets/repo-showcase-references.webp?v=20261122type2" width="100%" alt="Bring the pieces together. A source person and eight garment or accessory references guide one generated outfit. Explore the project page for visible correspondences and detail differences." /></a>
 </p>
 
 <p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#stories"><img src="docs/assets/repo-showcase-story.webp?v=20261122type" width="100%" alt="Let the story unfold. Eight sequentially generated comic panels follow a fox and a robot making a birthday cake." /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/#stories"><img src="docs/assets/repo-showcase-story.webp?v=20261122type2" width="100%" alt="Let the story unfold. Eight sequentially generated comic panels follow a fox and a robot making a birthday cake." /></a>
 </p>
 
 <details>
 <summary><b>Keep creating in context</b> — add a reply, then revise the conversation</summary>
 
 <p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#context"><img src="docs/assets/repo-showcase-context.webp?v=20261122type" width="100%" alt="A fictional chat interface across three states: the starting conversation, an added reply and penguin sticker, and a subsequent edit to the messages." /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/#context"><img src="docs/assets/repo-showcase-context.webp?v=20261122type2" width="100%" alt="A fictional chat interface across three states: the starting conversation, an added reply and penguin sticker, and a subsequent edit to the messages." /></a>
 </p>
 
 Each image becomes context for the next edit. [Inspect the full-resolution sequence →](https://zhuangshaobin.github.io/WeGen2/#context)
