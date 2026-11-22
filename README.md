@@ -1,63 +1,68 @@
-<p align="center">
-  <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/display/release-cover-3c21e1b50d27.webp" width="100%" alt="WeGen2 — Native Pixel-Space Modeling for Unified Multimodal Creation. 61B total parameters, approximately 7B activated per generation token. Selected photographic, illustrated, crafted, and text-rich model outputs." decoding="async" loading="eager" fetchpriority="high" /></a>
+<p>
+  <a href="https://zhuangshaobin.github.io/WeGen2/">
+  <picture>
+    <source media="(min-width: 701px)" srcset="docs/assets/folio/cover-wide-56ff3ff86a04.webp" />
+    <img src="docs/assets/folio/cover-mobile-b12c579bab7a.webp" width="100%" alt="WeGen2 — Many worlds. One model. Native pixel-space generation, editing and composition. 61B total parameters; approximately 7B activated per generation token. Three unretouched example outputs: a Chinese handwritten letter, a layered paper lantern festival, and an embroidered portrait." decoding="async" loading="eager" fetchpriority="high" />
+  </picture>
+  </a>
 </p>
 
 <p align="center">
-  <span title="Paper will be available after release"><img src="docs/assets/display/badge-paper-a3009aba55da.svg" alt="Paper — coming soon" height="28" decoding="async" loading="eager" /></span>
-  <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/display/badge-project-ea65554052a5.svg" alt="Project Page" height="28" decoding="async" loading="eager" /></a>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#film"><img src="docs/assets/badge-film.svg?v=20261122type" alt="Watch the Film" height="28" decoding="async" loading="eager" /></a>
-  <a href="https://huggingface.co/GrayShine/WeGen2"><img src="docs/assets/badge-weights.svg?v=20261122type" alt="Weights" height="28" decoding="async" loading="eager" /></a>
-  <a href="docs/inference.md"><img src="docs/assets/display/badge-guide-e984ce7e50e8.svg" alt="Inference Guide" height="28" decoding="async" loading="eager" /></a>
-  <a href="docs/usage.zh-CN.md"><img src="docs/assets/badge-chinese.svg" alt="中文说明" height="28" decoding="async" loading="eager" /></a>
+  <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/folio/nav-project-279bed4bc087.svg" width="120" height="40" alt="Project Page" /></a>
+  <a href="https://huggingface.co/GrayShine/WeGen2"><img src="docs/assets/folio/nav-weights-d99f9e90810f.svg" width="120" height="40" alt="Weights" /></a>
+  <span title="The paper link will be added after release"><img src="docs/assets/folio/nav-paper-bb7221419ec9.svg" width="120" height="40" alt="Paper — coming soon" /></span>
+  <a href="https://zhuangshaobin.github.io/WeGen2/#film"><img src="docs/assets/folio/nav-film-5f601b69f949.svg" width="120" height="40" alt="Watch the film" /></a>
+  <a href="docs/inference.md"><img src="docs/assets/folio/nav-guide-fb367ae00cb3.svg" width="120" height="40" alt="Inference guide" /></a>
+  <a href="docs/usage.zh-CN.md"><img src="docs/assets/folio/nav-chinese-8c4e414f245c.svg" width="120" height="40" alt="中文说明" /></a>
 </p>
 
-**One model for generation, editing, and composition.** WeGen2 works directly in native pixel space, bringing prompts, images, and conversation history into a shared context. It has **61B total parameters**, with approximately **7B activated per generation token**.
+**One model for generation, editing, and composition.** WeGen2 works directly in native pixel space, bringing prompts, reference images and earlier outputs into a shared context. **61B total parameters · approximately 7B activated per generation token.**
 
-[Visual tour](#visual-tour) · [Inside the model](#inside-the-model) · [Quick start](#quick-start) · [Release status](#release-status)
+[Visual tour](#visual-tour) · [Inside the model](#inside-the-model) · [Quick start](#quick-start) · [Authors](#authors)
 
 <a id="visual-tour"></a>
 
 ## A visual tour
 
-From an architectural sketch to a rendered concept; from several references to a new composition; from one image to the next chapter. These are selected WeGen2 outputs—open a panel to explore the corresponding gallery.
+Photographs, typography, crafted worlds and continuing edits—all from WeGen2. The examples below show complete images and their actual reference inputs.
 
 <p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#editing"><img src="docs/assets/display/repo-showcase-editing-cfaee69408cf.webp" width="100%" alt="From a sketch to a world. A hand-drawn architectural source guides a WeGen2 concept rendering. This is a visual concept, not a dimensionally verified reconstruction." decoding="async" loading="lazy" /></a>
-</p>
-
-<details>
-<summary><b>More transformations</b> — change the light, the season, or the medium</summary>
-
-<p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#editing"><img src="docs/assets/display/repo-editing-e5a7098e0fdc.webp" width="100%" alt="Source and edited result: the paper city changes from day to night." decoding="async" loading="lazy" /></a>
-</p>
-<p>
-  <a href="docs/assets/atrium.webp"><img src="docs/assets/previews/atrium-960.webp" width="49%" alt="Source: a green miniature city in a glass sphere." decoding="async" loading="lazy" /></a>
-  <a href="docs/assets/atrium-winter.webp"><img src="docs/assets/previews/atrium-winter-960.webp" width="49%" alt="Edited result: a snow-covered miniature city in the same atrium." decoding="async" loading="lazy" /></a>
-</p>
-
-[Drag across the source and edited images on the project page →](https://zhuangshaobin.github.io/WeGen2/#editing)
-
-</details>
-
-<p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#references"><img src="docs/assets/display/repo-showcase-references-6dc775cbbe26.webp" width="100%" alt="Bring the pieces together. A source person and eight garment or accessory references guide one generated outfit. Explore the project page for visible correspondences and detail differences." decoding="async" loading="lazy" /></a>
+  <a href="docs/visual-tour.md#create">
+  <picture>
+    <source media="(min-width: 701px)" srcset="docs/assets/folio/create-wide-3672b446d725.webp" />
+    <img src="docs/assets/folio/create-mobile-c0a0845a1823.webp" width="100%" alt="Six complete WeGen2 generations: cinematic laundrette, snowy owl in flight, Chinese flower-market poster, English pet-event poster, lighthouse oil painting, and sculptural GROW typography." decoding="async" loading="lazy" />
+  </picture>
+  </a>
 </p>
 
 <p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#stories"><img src="docs/assets/display/repo-showcase-story-a74c1c825dc7.webp" width="100%" alt="Let the story unfold. Eight sequentially generated comic panels follow a fox and a robot making a birthday cake." decoding="async" loading="lazy" /></a>
+  <a href="docs/visual-tour.md#edit">
+  <picture>
+    <source media="(min-width: 701px)" srcset="docs/assets/folio/edit-wide-a94a5110a363.webp" />
+    <img src="docs/assets/folio/edit-mobile-a8ac36fc7fa7.webp" width="100%" alt="Image editing: the original fox and heron composition, followed by a two-colour woodcut reinterpretation. Both complete images are shown." decoding="async" loading="lazy" />
+  </picture>
+  </a>
 </p>
-
-<details>
-<summary><b>Keep creating in context</b> — add a reply, then revise the conversation</summary>
 
 <p>
-  <a href="https://zhuangshaobin.github.io/WeGen2/#context"><img src="docs/assets/display/repo-showcase-context-633d86d26b3d.webp" width="100%" alt="A fictional chat interface across three states: the starting conversation, an added reply and penguin sticker, and a subsequent edit to the messages." decoding="async" loading="lazy" /></a>
+  <a href="docs/visual-tour.md#combine">
+  <picture>
+    <source media="(min-width: 701px)" srcset="docs/assets/folio/combine-wide-0f7b71784268.webp" />
+    <img src="docs/assets/folio/combine-mobile-dd26c3c2d463.webp" width="100%" alt="Multi-reference composition: two independent couture portraits are combined into a shared gallery scene. Both reference images and the complete generated result are shown." decoding="async" loading="lazy" />
+  </picture>
+  </a>
 </p>
 
-Each image becomes context for the next edit. [Inspect the full-resolution sequence →](https://zhuangshaobin.github.io/WeGen2/#context)
+<p>
+  <a href="docs/visual-tour.md#sequence">
+  <picture>
+    <source media="(min-width: 701px)" srcset="docs/assets/folio/sequence-wide-a52296ce7626.webp" />
+    <img src="docs/assets/folio/sequence-mobile-32ff32044371.webp" width="100%" alt="Two successive edits of one Chinese perfume advertisement: the generated input, an edit changing the bottle to amber glass, then an edit rewriting the Chinese title." decoding="async" loading="lazy" />
+  </picture>
+  </a>
+</p>
 
-</details>
+[Explore the complete collection](https://zhuangshaobin.github.io/WeGen2/) · [Read the original prompts](docs/visual-tour.md)
 
 <a id="inside-the-model"></a>
 
@@ -143,8 +148,8 @@ composed.save("composition.png")
 </details>
 
 <p>
-  <a href="docs/inference.md"><img src="docs/assets/display/badge-guide-e984ce7e50e8.svg" alt="Full inference guide" height="28" decoding="async" loading="eager" /></a>
-  <a href="docs/usage.zh-CN.md"><img src="docs/assets/badge-chinese.svg" alt="中文使用说明" height="28" decoding="async" loading="eager" /></a>
+  <a href="docs/inference.md"><img src="docs/assets/folio/nav-guide-fb367ae00cb3.svg" alt="Full inference guide" width="120" height="40" decoding="async" loading="lazy" /></a>
+  <a href="docs/usage.zh-CN.md"><img src="docs/assets/folio/nav-chinese-8c4e414f245c.svg" alt="中文使用说明" width="120" height="40" decoding="async" loading="lazy" /></a>
 </p>
 
 <a id="release-status"></a>
@@ -155,17 +160,21 @@ WeGen2 is intended as a foundation for further research, adaptation, and communi
 
 | Project page                                                     | Code            | Weights and licensing                                                              |
 | :--------------------------------------------------------------- | :-------------- | :--------------------------------------------------------------------------------- |
-| [Publicly accessible ↗](https://zhuangshaobin.github.io/WeGen2/) | Private preview | Forthcoming; [Hugging Face destination ↗](https://huggingface.co/GrayShine/WeGen2) |
+| [Publicly accessible ↗](https://zhuangshaobin.github.io/WeGen2/) | Private preview | Private BF16 checkpoint; [Hugging Face ↗](https://huggingface.co/GrayShine/WeGen2) |
 
 <details>
 <summary><b>About the examples</b></summary>
 
-Selected examples illustrate visual capabilities. Fine details and long edit sequences can drift. The architectural rendering is a visual concept, not a dimensionally verified reconstruction; reference highlights indicate visible correspondence rather than exact product replication. Comic panels are assembled from separate image generations, and robot sequences are image edits. Experimental text decoding may produce repeated punctuation and is not a validated capability of this checkpoint.
+Selected examples illustrate visual capabilities. Fine details and long edit sequences can drift. The architectural rendering is a visual concept, not a dimensionally verified reconstruction; reference highlights indicate visible correspondence rather than exact product replication. The advertisement sequence uses successive image edits. Comic panels on the project page are assembled from separate image generations, and robot sequences are image edits. Experimental text decoding may produce repeated punctuation and is not a validated capability of this checkpoint.
 
 </details>
 
-## Team
+## Authors
 
-Shaobin Zhuang · Zhipeng Huang · Canmiao Fu · Xiaoqiang Zhou · Hao Lu · Ying Zhang · Chen Li · Jing LYU · Yali Wang
+<table width="100%">
+  <tr><td width="33%"><a href="https://scholar.google.com/citations?user=PGaDirMAAAAJ">Shaobin Zhuang</a></td><td width="33%"><a href="https://scholar.google.com/citations?user=_fnuIHUAAAAJ&amp;hl=zh-CN&amp;oi=ao">Zhipeng Huang</a></td><td width="33%"><a href="https://openreview.net/profile?id=%7ECanmiao_Fu1">Canmiao Fu</a></td></tr>
+  <tr><td width="33%"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=Z2BTkNIAAAAJ">Xiaoqiang Zhou</a></td><td width="33%"><a href="https://openreview.net/profile?id=~Hao_Lu17">Hao Lu</a></td><td width="33%"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=R_psgxkAAAAJ">Ying Zhang</a></td></tr>
+  <tr><td width="33%"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=WDJL3gYAAAAJ">Chen Li</a></td><td width="33%"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=MJ2oeCUAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Jing LYU</a></td><td width="33%"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=hD948dkAAAAJ">Yali Wang</a></td></tr>
+</table>
 
-Shanghai Jiaotong University · WeChat Vision, Tencent Inc. · Shenzhen Institutes of Advanced Technology
+Shanghai Jiao Tong University · WeChat Vision, Tencent Inc. · Shenzhen Institutes of Advanced Technology
