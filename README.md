@@ -7,6 +7,22 @@
   </a>
 </p>
 
+<!-- RESEARCH_BYLINE_START -->
+<a id="authors"></a>
+<p align="center">
+  <span><a href="https://scholar.google.com/citations?user=PGaDirMAAAAJ">Shaobin&nbsp;Zhuang</a><sup>1</sup></span> &ensp;
+  <span><a href="https://scholar.google.com/citations?user=_fnuIHUAAAAJ&amp;hl=zh-CN&amp;oi=ao">Zhipeng&nbsp;Huang</a><sup>2</sup></span> &ensp;
+  <span><a href="https://openreview.net/profile?id=%7ECanmiao_Fu1">Canmiao&nbsp;Fu</a><sup>2</sup></span> &ensp;
+  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=Z2BTkNIAAAAJ">Xiaoqiang&nbsp;Zhou</a><sup>2</sup></span> &ensp;
+  <span><a href="https://openreview.net/profile?id=~Hao_Lu17">Hao&nbsp;Lu</a><sup>2</sup></span> &ensp;
+  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=R_psgxkAAAAJ">Ying&nbsp;Zhang</a><sup>2</sup></span> &ensp;
+  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=WDJL3gYAAAAJ">Chen&nbsp;Li</a><sup>2</sup></span> &ensp;
+  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=MJ2oeCUAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Jing&nbsp;LYU</a><sup>2</sup></span> &ensp;
+  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=hD948dkAAAAJ">Yali&nbsp;Wang</a><sup>3</sup></span>
+</p>
+<p align="center"><sub><sup>1</sup>&nbsp;Shanghai Jiao Tong University &ensp; <sup>2</sup>&nbsp;WeChat Vision, Tencent Inc. &ensp; <sup>3</sup>&nbsp;Shenzhen Institutes of Advanced Technology</sub></p>
+<!-- RESEARCH_BYLINE_END -->
+
 <p align="center">
   <a href="https://zhuangshaobin.github.io/WeGen2/"><img src="docs/assets/folio/nav-project-279bed4bc087.svg" width="120" height="40" alt="Project Page" /></a>
   <a href="https://huggingface.co/GrayShine/WeGen2"><img src="docs/assets/folio/nav-weights-d99f9e90810f.svg" width="120" height="40" alt="Weights" /></a>
@@ -168,13 +184,3 @@ WeGen2 is intended as a foundation for further research, adaptation, and communi
 Selected examples illustrate visual capabilities. Fine details and long edit sequences can drift. The architectural rendering is a visual concept, not a dimensionally verified reconstruction; reference highlights indicate visible correspondence rather than exact product replication. The advertisement sequence uses successive image edits. Comic panels on the project page are assembled from separate image generations, and robot sequences are image edits. Experimental text decoding may produce repeated punctuation and is not a validated capability of this checkpoint.
 
 </details>
-
-## Authors
-
-<table width="100%">
-  <tr><td width="33%"><a href="https://scholar.google.com/citations?user=PGaDirMAAAAJ">Shaobin Zhuang</a></td><td width="33%"><a href="https://scholar.google.com/citations?user=_fnuIHUAAAAJ&amp;hl=zh-CN&amp;oi=ao">Zhipeng Huang</a></td><td width="33%"><a href="https://openreview.net/profile?id=%7ECanmiao_Fu1">Canmiao Fu</a></td></tr>
-  <tr><td width="33%"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=Z2BTkNIAAAAJ">Xiaoqiang Zhou</a></td><td width="33%"><a href="https://openreview.net/profile?id=~Hao_Lu17">Hao Lu</a></td><td width="33%"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=R_psgxkAAAAJ">Ying Zhang</a></td></tr>
-  <tr><td width="33%"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=WDJL3gYAAAAJ">Chen Li</a></td><td width="33%"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=MJ2oeCUAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Jing LYU</a></td><td width="33%"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=hD948dkAAAAJ">Yali Wang</a></td></tr>
-</table>
-
-Shanghai Jiao Tong University · WeChat Vision, Tencent Inc. · Shenzhen Institutes of Advanced Technology
