@@ -15,7 +15,7 @@
   <span><a href="https://openreview.net/profile?id=%7ECanmiao_Fu1">Canmiao&nbsp;Fu</a><sup>2</sup></span> &ensp;
   <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=Z2BTkNIAAAAJ">Xiaoqiang&nbsp;Zhou</a><sup>2</sup></span> &ensp;
   <span><a href="https://openreview.net/profile?id=~Hao_Lu17">Hao&nbsp;Lu</a><sup>2</sup></span> &ensp;
-  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=R_psgxkAAAAJ">Ying&nbsp;Zhang</a><sup>2</sup></span> &ensp;
+  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=R_psgxkAAAAJ">Ying&nbsp;Zhang</a><sup>2</sup></span><br />
   <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=WDJL3gYAAAAJ">Chen&nbsp;Li</a><sup>2</sup></span> &ensp;
   <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=MJ2oeCUAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Jing&nbsp;LYU</a><sup>2</sup></span> &ensp;
   <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=hD948dkAAAAJ">Yali&nbsp;Wang</a><sup>3</sup></span>
