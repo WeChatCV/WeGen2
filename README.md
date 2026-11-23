@@ -11,16 +11,16 @@
 <a id="authors"></a>
 <p align="center">
   <span><a href="https://scholar.google.com/citations?user=PGaDirMAAAAJ">Shaobin&nbsp;Zhuang</a><sup>1</sup></span> &ensp;
-  <span><a href="https://scholar.google.com/citations?user=_fnuIHUAAAAJ&amp;hl=zh-CN&amp;oi=ao">Zhipeng&nbsp;Huang</a><sup>2</sup></span> &ensp;
-  <span><a href="https://openreview.net/profile?id=%7ECanmiao_Fu1">Canmiao&nbsp;Fu</a><sup>2</sup></span> &ensp;
-  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=Z2BTkNIAAAAJ">Xiaoqiang&nbsp;Zhou</a><sup>2</sup></span> &ensp;
-  <span><a href="https://openreview.net/profile?id=~Hao_Lu17">Hao&nbsp;Lu</a><sup>2</sup></span> &ensp;
-  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=R_psgxkAAAAJ">Ying&nbsp;Zhang</a><sup>2</sup></span><br />
-  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=WDJL3gYAAAAJ">Chen&nbsp;Li</a><sup>2</sup></span> &ensp;
-  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=MJ2oeCUAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Jing&nbsp;LYU</a><sup>2</sup></span> &ensp;
-  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=hD948dkAAAAJ">Yali&nbsp;Wang</a><sup>3</sup></span>
+  <span><a href="https://scholar.google.com/citations?user=_fnuIHUAAAAJ&amp;hl=zh-CN&amp;oi=ao">Zhipeng&nbsp;Huang</a><sup>3</sup></span> &ensp;
+  <span><a href="https://openreview.net/profile?id=%7ECanmiao_Fu1">Canmiao&nbsp;Fu</a><sup>3</sup></span> &ensp;
+  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=Z2BTkNIAAAAJ">Xiaoqiang&nbsp;Zhou</a><sup>3</sup></span> &ensp;
+  <span><a href="https://openreview.net/profile?id=~Hao_Lu17">Hao&nbsp;Lu</a><sup>3</sup></span> &ensp;
+  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=R_psgxkAAAAJ">Ying&nbsp;Zhang</a><sup>3</sup></span><br />
+  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=WDJL3gYAAAAJ">Chen&nbsp;Li</a><sup>3</sup></span> &ensp;
+  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=MJ2oeCUAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Jing&nbsp;LYU</a><sup>3</sup></span> &ensp;
+  <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=hD948dkAAAAJ">Yali&nbsp;Wang</a><sup>2</sup></span>
 </p>
-<p align="center"><sub><sup>1</sup>&nbsp;Shanghai Jiao Tong University &ensp; <sup>2</sup>&nbsp;WeChat Vision, Tencent Inc. &ensp; <sup>3</sup>&nbsp;Shenzhen Institutes of Advanced Technology</sub></p>
+<p align="center"><sub><sup>1</sup>&nbsp;SJTU &ensp; <sup>2</sup>&nbsp;MMLab @ SIAT &ensp; <sup>3</sup>&nbsp;WeChat Vision, Tencent Inc.</sub></p>
 <!-- RESEARCH_BYLINE_END -->
 
 <p align="center">
