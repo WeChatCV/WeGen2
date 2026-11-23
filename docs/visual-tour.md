@@ -105,14 +105,14 @@ A fresh, cheerful illustrated poster for a fictional community pet event. Three 
 
 </details>
 
-### WeGen2 in stone
+### A garden inscription
 
-**Generated image** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/wegen2-in-stone.webp)
+**Generated image** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/wegen2-lettercutting.webp)
 
 <details>
 <summary>Original generation prompt</summary>
 
-Photograph the word “WeGen2” as a single monumental sculpture in pale travertine. Match the mixed-case lettering exactly: WeGen2. Rounded stone letterforms seen straight on, with clean open counters, even spacing and clear silhouettes. Sparse ferns cluster around the base of the sculpture on a charcoal plinth. Soft green shadows, tactile pores and warm side lighting. Editorial product photography, whole sculpture visible, no additional text.
+An architectural detail photographed in the shade of an old garden wall. A long dark-grey basalt lintel bears one hand-hewn inscription, “WeGen2”, in the exact mixed case. The word is recessed deep into the same weathered stone; the strokes catch thin lines of daylight. Moss and tiny rusty lichens follow a single natural fracture below the lettering. Dry mineral grain, softly blurred garden greenery at the far edge. Restrained editorial photograph, nearly frontal, the large inscription is fully legible. No other text.
 
 </details>
 
