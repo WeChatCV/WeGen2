@@ -85,7 +85,7 @@ A magnificent wildlife photograph of one snowy owl flying toward the camera betw
 
 ### The checkup club
 
-**Generated image** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-checkup-club.webp)
+**Generated image** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-checkup-club-f7fd0b3de.webp)
 
 <details>
 <summary>Original generation prompt</summary>

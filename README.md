@@ -45,8 +45,8 @@ Photographs, typography, crafted worlds and continuing edits—all from WeGen2. 
 <p>
   <a href="docs/visual-tour.md#create">
   <picture>
-    <source media="(min-width: 701px)" srcset="docs/assets/folio/create-wide-c3052c1273fc.webp" />
-    <img src="docs/assets/folio/create-mobile-57673ab71fa5.webp" width="100%" alt="Six complete WeGen2 generations: cinematic laundrette, snowy owl in flight, Chinese flower-market poster, English pet-event poster, lighthouse oil painting, and a hand-cut WeGen2 inscription." decoding="async" loading="lazy" />
+    <source media="(min-width: 701px)" srcset="docs/assets/folio/create-wide-280e2df062a7.webp" />
+    <img src="docs/assets/folio/create-mobile-709d875fd5d9.webp" width="100%" alt="Six complete WeGen2 generations: cinematic laundrette, snowy owl in flight, Chinese flower-market poster, English pet-event poster, lighthouse oil painting, and a hand-cut WeGen2 inscription." decoding="async" loading="lazy" />
   </picture>
   </a>
 </p>
