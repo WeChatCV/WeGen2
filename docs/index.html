@@ -2178,7 +2178,22 @@
           transition: none !important;
         }
       }
-    </style>
+    .case-prompt {
+  margin-top: 6px;
+  text-align: left;
+  font: 400 0.8125rem/1.6 var(--sans);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.case-prompt summary {
+  width: fit-content;
+  cursor: pointer;
+}
+.case-prompt p {
+  margin: 6px 0 12px;
+  line-height: 1.7;
+}
+</style>
     <!-- INLINE_STYLE_END -->
     <link as="font" crossorigin="" href="assets/manrope-latin.woff2" rel="preload" type="font/woff2" />
   </head>
@@ -2402,9 +2417,9 @@
               preload="none"
               width="1920"
             >
-              <source src="assets/wegen2-film-v9-720.mp4" type="video/mp4" />
-              <track kind="captions" label="English descriptions" src="assets/film-captions-v9.vtt" srclang="en" />
-              Your browser does not support embedded video. <a href="assets/wegen2-film-v9.mp4">Download the film</a>.
+              <source src="assets/wegen2-film-v10-720.mp4" type="video/mp4" />
+              <track kind="captions" label="English descriptions" src="assets/film-captions-v10.vtt" srclang="en" />
+              Your browser does not support embedded video. <a href="assets/wegen2-film-v10.mp4">Download the film</a>.
             </video>
             <div class="film-start" hidden="">
               <button id="film-start-button" type="button"><span aria-hidden="true">▷</span><span class="film-start-label">Play film</span></button>
@@ -2429,7 +2444,7 @@
                   <option value="360">360p</option>
                 </select></label
               >
-              <a download="" href="assets/wegen2-film-v9.mp4">Download 1080p ↗</a><a href="film-transcript.html?v=film9">Visual transcript ↗</a>
+              <a download="" href="assets/wegen2-film-v10.mp4">Download 1080p ↗</a><a href="film-transcript.html?v=film10">Visual transcript ↗</a>
             </div>
           </div>
           <p class="fine-print">Model-generated images, presented through editorial motion design. Original instrumental score.</p>
@@ -2633,8 +2648,8 @@
           </div>
           <figure class="reference-result">
             <img
-              alt="WeGen2 outfit composition guided by the person and eight visual references"
-              data-full="assets/tryon-output.webp"
+              alt="WeGen2 outfit composed from the person and eight references, followed by an edit to fit the oval sunglasses."
+              data-full="assets/tryon-output-0a7c02d7e.webp"
               data-zoom=""
               decoding="async"
               fetchpriority="low"
@@ -2642,11 +2657,13 @@
               id="tryon-result"
               loading="lazy"
               sizes="(max-width: 760px) 90vw, 70vw"
-              src="assets/previews/tryon-output-480.webp"
-              srcset="assets/previews/tryon-output-480.webp 480w, assets/previews/tryon-output-960.webp 960w"
+              src="assets/previews/tryon-output-0a7c02d7e-480.webp"
+              srcset="assets/previews/tryon-output-0a7c02d7e-480.webp 480w, assets/previews/tryon-output-0a7c02d7e-960.webp 960w"
               width="1024"
             />
-            <figcaption>Reference-guided creation</figcaption>
+            <figcaption>Outfit composition with a follow-up eyewear edit. <a href="assets/tryon-output.webp">View the outfit before the edit</a>.
+            <details class="case-prompt"><summary>Original eyewear editing prompt</summary><p lang="zh-CN">只编辑第一张图的墨镜：取下原来架在头顶的方形墨镜，让她把第二张商品图里的黑色椭圆小框墨镜正确戴在眼睛上。眼镜腿自然延伸到耳朵，上方头发保持干净，没有第二副眼镜。保留原人物、发型、首饰、衣服、裤子、鞋、包、腰带和肩带，特别保留包前面的两个独立翻盖。姿势和原房间不变。完整真实的全身服装摄影。</p></details>
+          </figcaption>
           </figure>
           <svg aria-hidden="true" class="reference-lines" id="reference-lines"></svg>
         </div>
@@ -2660,9 +2677,9 @@
           <div class="word-copy">
             <p class="eyebrow">03 / Text &amp; image</p>
             <h2 id="words-title">Words,<br />in the world.</h2>
-            <p>Chinese headlines, imagined landscapes, architecture, and fashion—composed together in one generated image.</p>
-            <p class="small-copy">Generated from one text prompt. The scenes, layout, and lettering are all part of the model output.</p>
-            <button class="text-link" data-open-image="creation-studio.webp" type="button">
+            <p>A WeGen2 poster pairs six illustrated miniature scenes with Chinese copy about generation, editing and composition.</p>
+            <p class="small-copy">WeGen2 generated the illustrations and lettering, then corrected one Chinese heading in a follow-up edit.</p>
+            <button class="text-link" data-open-image="creation-studio-4be47d8af.webp" type="button">
               Explore the full image <span aria-hidden="true">↗</span>
             </button>
             <div class="word-detail">
@@ -2684,23 +2701,26 @@
           </div>
           <figure class="dense-figure">
             <img
-              alt="A WeGen2 creation-studio poster with six miniature scenes and Chinese text about generation, editing, and composition."
-              data-full="assets/creation-studio.webp"
+              alt="A WeGen2 poster pairs six illustrated miniature scenes with Chinese copy about generation, editing and composition."
+              data-full="assets/creation-studio-4be47d8af.webp"
               data-zoom=""
               decoding="async"
               fetchpriority="low"
               height="1024"
               loading="lazy"
               sizes="(max-width: 760px) 92vw, 56vw"
-              src="assets/previews/creation-studio-640.webp"
+              src="assets/previews/creation-studio-4be47d8af-640.webp"
               srcset="
-                assets/previews/creation-studio-640.webp   640w,
-                assets/previews/creation-studio-960.webp   960w,
-                assets/previews/creation-studio-1024.webp 1024w
+                assets/previews/creation-studio-4be47d8af-640.webp   640w,
+                assets/previews/creation-studio-4be47d8af-960.webp   960w,
+                assets/previews/creation-studio-4be47d8af-1024.webp 1024w
               "
               width="1024"
             />
-            <figcaption>Chinese text &amp; illustrated information design</figcaption>
+            <figcaption>Generated poster with a follow-up Chinese heading edit. <a href="assets/creation-studio.webp">View the original poster</a>.
+            <details class="case-prompt"><summary>Original generation prompt</summary><p lang="zh-CN">一张精美的正方形创意品牌海报，浅米白纯色背景，深森林绿文字，翡翠绿、暖金、珊瑚橙点缀。清晰现代的数字设计，没有纸张纹理。顶部品牌名“WEGEN2”，醒目大标题“万象创作所”，副标题“从一个想法，到万种可能”。主体为三组精密丰富的立体微缩插图，图文交错排版。第一组是打开的书本中生长出的中国山水园林，层层山峦、瀑布、亭台、小桥和沿山穿行的列车。第二组是阳光与星夜交织的玻璃美术馆，旋转楼梯、雕塑、花园和参观者。第三组是时装创作工坊，花束、衣架、布料、模特、家具组成协调优美的空间。立体模型细节精美，材质真实，光线柔和，三个世界通过优雅曲面连接。每组插图搭配一组宽敞清晰的深绿文字，正文采用端正的中号黑体。第一组标题“以文字造景”，正文“描述光线、材质与想象，让新世界出现在眼前。”第二组标题“在画面中改写”，正文“保留故事的主角，换一种光影，发现另一种可能。”第三组标题“让灵感相遇”，正文“把人物、物品和场景连接起来，创造完整的视觉世界。”底部“生成 · 编辑 · 组合”。文字逐字清晰，完整规范的字形，平整干净的底色。整个画面丰富而精致。</p></details>
+            <details class="case-prompt"><summary>Original heading editing prompt</summary><p lang="zh-CN">保留这张海报的原始设计。请只修改第二组标题，原来的「画面中改写」前面漏了一个「在」字，在同一行补上，完整标题是「在画面中改写」。端正清晰的中文印刷体，维持原字号和绿色。所有其他文字、品牌名、三组插画、排版和浅色背景都保持原样。</p></details>
+          </figcaption>
           </figure>
         </div>
       </section>
@@ -3020,65 +3040,169 @@ next_image.save("paper-world-night.png")</code></pre>
           "id": 1,
           "label": "Off-white blazer",
           "enabled": true,
-          "bbox": [0.292969, 0.192708, 0.724609, 0.533854],
-          "anchor": [0.329102, 0.486328],
-          "referenceCrop": [0.0725, 0.2, 0.3125, 0.56]
+          "bbox": [
+            0.291016,
+            0.19401,
+            0.724609,
+            0.540365
+          ],
+          "anchor": [
+            0.294922,
+            0.367188
+          ],
+          "referenceCrop": [
+            0.0725,
+            0.2,
+            0.3125,
+            0.56
+          ]
         },
         {
           "id": 2,
           "label": "White T-shirt",
           "enabled": true,
-          "bbox": [0.418945, 0.21224, 0.545898, 0.407552],
-          "anchor": [0.425781, 0.327474],
-          "referenceCrop": [0.075, 0.213333, 0.30375, 0.531667]
+          "bbox": [
+            0.419922,
+            0.229167,
+            0.542969,
+            0.415365
+          ],
+          "anchor": [
+            0.423828,
+            0.322266
+          ],
+          "referenceCrop": [
+            0.075,
+            0.213333,
+            0.30375,
+            0.531667
+          ]
         },
         {
           "id": 3,
           "label": "Blue jeans",
           "enabled": true,
-          "bbox": [0.345703, 0.419922, 0.634766, 0.923177],
-          "anchor": [0.384766, 0.679688],
-          "referenceCrop": [0.1275, 0.298333, 0.26875, 0.651667]
+          "bbox": [
+            0.345703,
+            0.415365,
+            0.634766,
+            0.924479
+          ],
+          "anchor": [
+            0.349609,
+            0.669922
+          ],
+          "referenceCrop": [
+            0.1275,
+            0.298333,
+            0.26875,
+            0.651667
+          ]
         },
         {
           "id": 4,
           "label": "White sneakers",
           "enabled": true,
-          "bbox": [0.433594, 0.835286, 0.59082, 0.983073],
-          "anchor": [0.438477, 0.95638],
-          "referenceCrop": [0.1275, 0.405, 0.60875, 0.766667]
+          "bbox": [
+            0.435547,
+            0.830729,
+            0.589844,
+            0.983073
+          ],
+          "anchor": [
+            0.439453,
+            0.906901
+          ],
+          "referenceCrop": [
+            0.1275,
+            0.405,
+            0.60875,
+            0.766667
+          ]
         },
         {
           "id": 5,
           "label": "Burgundy bag",
           "enabled": true,
-          "bbox": [0.53418, 0.391927, 0.770508, 0.518229],
-          "anchor": [0.538086, 0.46224],
-          "referenceCrop": [0.14, 0.193333, 0.4975, 0.753333]
+          "bbox": [
+            0.535156,
+            0.403646,
+            0.769531,
+            0.52474
+          ],
+          "anchor": [
+            0.539062,
+            0.464193
+          ],
+          "referenceCrop": [
+            0.14,
+            0.193333,
+            0.4975,
+            0.753333
+          ]
         },
         {
           "id": 6,
           "label": "Black belt",
           "enabled": true,
-          "bbox": [0.422852, 0.39974, 0.543945, 0.430339],
-          "anchor": [0.424805, 0.416667],
-          "referenceCrop": [0.065, 0.31, 0.31, 0.5]
+          "bbox": [
+            0.421875,
+            0.41276,
+            0.542969,
+            0.438802
+          ],
+          "anchor": [
+            0.425781,
+            0.425781
+          ],
+          "referenceCrop": [
+            0.065,
+            0.31,
+            0.31,
+            0.5
+          ]
         },
         {
           "id": 7,
           "label": "Black sunglasses",
-          "enabled": false,
-          "bbox": [0.430664, 0.042318, 0.556641, 0.073568],
-          "anchor": [0.43457, 0.059245],
-          "referenceCrop": [0.1425, 0.365, 0.5, 0.576667]
+          "enabled": true,
+          "bbox": [
+            0.425781,
+            0.117188,
+            0.552734,
+            0.144531
+          ],
+          "anchor": [
+            0.429688,
+            0.130859
+          ],
+          "referenceCrop": [
+            0.1425,
+            0.365,
+            0.5,
+            0.576667
+          ]
         },
         {
           "id": 8,
           "label": "Gold-tone necklace",
           "enabled": true,
-          "bbox": [0.439453, 0.205078, 0.541992, 0.251302],
-          "anchor": [0.485352, 0.246745],
-          "referenceCrop": [0.235, 0.21, 0.38375, 0.468333]
+          "bbox": [
+            0.449219,
+            0.233073,
+            0.544922,
+            0.264323
+          ],
+          "anchor": [
+            0.453125,
+            0.248698
+          ],
+          "referenceCrop": [
+            0.235,
+            0.21,
+            0.38375,
+            0.468333
+          ]
         }
       ]
     </script>
@@ -3230,12 +3354,6 @@ next_image.save("paper-world-night.png")</code></pre>
           "sizes": "(max-width: 760px) 60vw, 240px",
           "full": "assets/robot-04.webp"
         },
-        "tryon-output.webp": {
-          "src": "assets/previews/tryon-output-480.webp",
-          "srcset": "assets/previews/tryon-output-480.webp 480w, assets/previews/tryon-output-960.webp 960w",
-          "sizes": "(max-width: 760px) 90vw, 70vw",
-          "full": "assets/tryon-output.webp"
-        },
         "tryon-person.webp": {
           "src": "assets/previews/tryon-person-480.webp",
           "srcset": "assets/previews/tryon-person-480.webp 480w, assets/previews/tryon-person-832.webp 832w",
@@ -3296,25 +3414,35 @@ next_image.save("paper-world-night.png")</code></pre>
           "sizes": "(max-width: 760px) 92vw, 56vw",
           "full": "assets/changan-night.webp"
         },
-        "creation-studio.webp": {
-          "src": "assets/previews/creation-studio-640.webp",
-          "srcset": "assets/previews/creation-studio-640.webp 640w, assets/previews/creation-studio-960.webp 960w, assets/previews/creation-studio-1024.webp 1024w",
+        "creation-studio-4be47d8af.webp": {
+          "src": "assets/previews/creation-studio-4be47d8af-640.webp",
+          "srcset": "assets/previews/creation-studio-4be47d8af-640.webp 640w, assets/previews/creation-studio-4be47d8af-960.webp 960w, assets/previews/creation-studio-4be47d8af-1024.webp 1024w",
           "sizes": "(max-width: 760px) 92vw, 56vw",
-          "full": "assets/creation-studio.webp"
+          "full": "assets/creation-studio-4be47d8af.webp"
+        },
+        "tryon-output-0a7c02d7e.webp": {
+          "src": "assets/previews/tryon-output-0a7c02d7e-480.webp",
+          "srcset": "assets/previews/tryon-output-0a7c02d7e-480.webp 480w, assets/previews/tryon-output-0a7c02d7e-960.webp 960w",
+          "sizes": "(max-width: 760px) 90vw, 70vw",
+          "full": "assets/tryon-output-0a7c02d7e.webp"
         }
       }
     </script>
     <script type="application/json" id="film-config-data">
       {
-        "mediaPath": "assets/film-hls-v9/",
+        "mediaPath": "assets/film-hls-v10/",
         "mirrors": [
-          "https://raw.githubusercontent.com/zhuangshaobin/zhuangshaobin.github.io/108e2c0736641d0e71617d600c9eb0e870025c63/WeGen2/assets/film-hls-v9/",
-          "https://cdn.jsdelivr.net/gh/zhuangshaobin/zhuangshaobin.github.io@108e2c0736641d0e71617d600c9eb0e870025c63/WeGen2/assets/film-hls-v9/"
+          "https://raw.githubusercontent.com/zhuangshaobin/zhuangshaobin.github.io/4c80d12b63d39972e085fd0db2d7889ea39c6bd5/WeGen2/assets/film-hls-v10/",
+          "https://cdn.jsdelivr.net/gh/zhuangshaobin/zhuangshaobin.github.io@4c80d12b63d39972e085fd0db2d7889ea39c6bd5/WeGen2/assets/film-hls-v10/"
         ],
         "library": "player/hls.light-1.7.4.min.js",
         "libraryFallback": "https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.light.min.js",
         "libraryIntegrity": "sha384-vpNtFjJmrPAaL9LfqByx3MxTVjqrtQ6Ue6UVNnFeghNrhE0uvpydDr3tkTVcBgDz",
-        "mp4Sources": { "480": "assets/wegen2-film-v9-480.mp4", "720": "assets/wegen2-film-v9-720.mp4", "1080": "assets/wegen2-film-v9.mp4" }
+        "mp4Sources": {
+          "480": "assets/wegen2-film-v10-480.mp4",
+          "720": "assets/wegen2-film-v10-720.mp4",
+          "1080": "assets/wegen2-film-v10.mp4"
+        }
       }
     </script>
     <!-- INLINE_DATA_END -->
@@ -3572,7 +3700,7 @@ next_image.save("paper-world-night.png")</code></pre>
         }
         referenceStatus.textContent = item.enabled
           ? `${String(id).padStart(2, "0")} / ${item.label} — visible correspondence in the generated outfit.`
-          : "07 / Dark glasses — shown as a reference; the generated frame shape differs.";
+          : "No region is highlighted for this reference.";
         drawReference();
       }
       referenceButtons.forEach((b) => b.addEventListener("click", () => selectReference(Number(b.dataset.reference))));
