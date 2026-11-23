@@ -45,8 +45,8 @@ Photographs, typography, crafted worlds and continuing edits—all from WeGen2. 
 <p>
   <a href="docs/visual-tour.md#create">
   <picture>
-    <source media="(min-width: 701px)" srcset="docs/assets/folio/create-wide-3672b446d725.webp" />
-    <img src="docs/assets/folio/create-mobile-c0a0845a1823.webp" width="100%" alt="Six complete WeGen2 generations: cinematic laundrette, snowy owl in flight, Chinese flower-market poster, English pet-event poster, lighthouse oil painting, and sculptural GROW typography." decoding="async" loading="lazy" />
+    <source media="(min-width: 701px)" srcset="docs/assets/folio/create-wide-96bf1e041eb1.webp" />
+    <img src="docs/assets/folio/create-mobile-fdce51aeaa27.webp" width="100%" alt="Six complete WeGen2 generations: cinematic laundrette, snowy owl in flight, Chinese flower-market poster, English pet-event poster, lighthouse oil painting, and a sculptural WeGen2 wordmark." decoding="async" loading="lazy" />
   </picture>
   </a>
 </p>

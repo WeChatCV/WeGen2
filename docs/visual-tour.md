@@ -105,14 +105,14 @@ A fresh, cheerful illustrated poster for a fictional community pet event. Three 
 
 </details>
 
-### The botanical type foundry
+### WeGen2 in stone
 
-**Generated image** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-botanical-type-foundry.webp)
+**Generated image** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/wegen2-in-stone.webp)
 
 <details>
 <summary>Original generation prompt</summary>
 
-A sophisticated sculpture photograph of the word GROW formed by four large freestanding letters carved from pale stone. Fresh ferns, white blossoms and tiny trailing leaves emerge from narrow cracks in the stone while the complete letter shapes remain perfectly readable. G, R, O and W stand in that order on one long dark slate plinth. The letters cast coherent shadows in soft morning light; microscopic stone grain and delicate botanical detail, refined gallery atmosphere, sage green and ivory palette, no other text.
+Photograph the word “WeGen2” as a single monumental sculpture in pale travertine. Match the mixed-case lettering exactly: WeGen2. Rounded stone letterforms seen straight on, with clean open counters, even spacing and clear silhouettes. Sparse ferns cluster around the base of the sculpture on a charcoal plinth. Soft green shadows, tactile pores and warm side lighting. Editorial product photography, whole sculpture visible, no additional text.
 
 </details>
 
