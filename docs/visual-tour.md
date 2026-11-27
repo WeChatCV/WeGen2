@@ -171,31 +171,40 @@ Create one high-end fashion exhibition photograph with TWO different adult women
 
 ## Sequence
 
-### A new note of amber
+### The Jade Bird
 
-**Generated input** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/a-new-note-of-amber-reference-01.webp)
+**Generated input** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-jade-bird-programme-original.webp)
 
 <details>
 <summary>Original generation prompt</summary>
 
-一张极具设计感的复杂香水广告：优雅的透明香水瓶里是一座微缩山林，玻璃折射出树林、流瀑和雾气，瓶子周围有苔藓、雪松枝、清澈水滴与黑色岩石。瓶盖和瓶身真实连接，材质精致，墨绿、冰蓝和银白，克制而丰富的商业摄影，品牌文字与山林形态和谐相融。 海报上全部文字为：“山间回声”“把一片森林，留在呼吸之间。”“清冷木香，缓慢而自由。”“自然香氛 · 森林系列”。中文字体清楚准确，文字与图像共同构成精美的设计，不写其他文字。
+A stunning Art Nouveau theatre playbill, flat vertical print filling the frame, cobalt and gold. A single orange phoenix perches on a curving branch beneath a golden disc, its fiery feathers curling through white lilies. At the top a wide ivory cartouche bears the meticulously typeset dark headline "FIRE BIRD"; at the very bottom a narrow navy ribbon says "ACT I". Only these two inscriptions. Distinct, perfectly legible lettering, crisp rich handmade mosaic pieces and strong composition.
 
 </details>
 
-**Amber glass** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/a-new-note-of-amber-frame-01.webp)
+**White peacock** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-jade-bird-programme-first-edit.webp)
 
 <details>
 <summary>Original edit prompt</summary>
 
-把图中的香水瓶材质从透明青绿色玻璃改为透明琥珀色玻璃，瓶盖改成玫瑰金。保留瓶内的微缩山林和瀑布、周围水滴、苔藓、岩石、枝叶以及画面的所有中文文案，一个字都不改变。保持原来的构图和物体位置。
+Replace the orange phoenix illustration with a white peacock with a long emerald train and a delicate white crest on the same branch. Keep the lilies, gold disc, artwork style, and both printed inscriptions FIRE BIRD and ACT I exactly as they are.
 
 </details>
 
-**New title** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/a-new-note-of-amber.webp)
+**Title and subtitle** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-jade-bird-programme-second-edit.webp)
 
 <details>
 <summary>Original edit prompt</summary>
 
-在这张香水广告中，将大标题“山间回声”改为“山林私语”，保持标题字体、大小和位置。全部其余文案逐字保持不变，香水瓶、瓶盖、瓶内山林与瀑布、水滴、枝叶、岩石和整体构图不变。
+On the upper ivory cartouche replace FIRE BIRD with “THE JADE BIRD”. Set the subtitle “A BALLET IN TWO ACTS” on a smaller line immediately beneath the title. Keep the white peacock, emerald train, gilded border and ACT I footer.
+
+</details>
+
+**Venue and time** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-jade-bird-programme.webp)
+
+<details>
+<summary>Original edit prompt</summary>
+
+Make the bottom ACT I cartouche a two-line ivory ticket. Print “RIVER HALL” in small caps and “FRIDAY 18 JUNE AT 8 PM” below it. Keep the rest of the playbill exactly as printed.
 
 </details>

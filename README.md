@@ -75,8 +75,8 @@ Photographs, typography, crafted worlds and continuing edits—all from WeGen2. 
 <p>
   <a href="docs/visual-tour.md#sequence">
   <picture>
-    <source media="(min-width: 701px)" srcset="docs/assets/folio/sequence-wide-a52296ce7626.webp" />
-    <img src="docs/assets/folio/sequence-mobile-32ff32044371.webp" width="100%" alt="Two successive edits of one Chinese perfume advertisement: the generated input, an edit changing the bottle to amber glass, then an edit rewriting the Chinese title." decoding="async" loading="lazy" />
+    <source media="(min-width: 701px)" srcset="docs/assets/folio/sequence-wide-e646fc70cff2.webp" />
+    <img src="docs/assets/folio/sequence-mobile-26f1e9201b7b.webp" width="100%" alt="An Art Nouveau playbill goes through three edits. A white peacock replaces the phoenix, a new title and subtitle fill the upper cartouche, and a ticket panel adds the venue and performance time." decoding="async" loading="lazy" />
   </picture>
   </a>
 </p>
@@ -184,6 +184,6 @@ WeGen2 is intended as a foundation for further research, adaptation, and communi
 <details>
 <summary><b>About the examples</b></summary>
 
-Selected examples illustrate visual capabilities. Fine details and long edit sequences can drift. The architectural rendering is a visual concept, not a dimensionally verified reconstruction; reference highlights indicate visible correspondence rather than exact product replication. The advertisement sequence uses successive image edits. Comic panels on the project page are assembled from separate image generations, and robot sequences are image edits. Experimental text decoding may produce repeated punctuation and is not a validated capability of this checkpoint.
+Selected examples illustrate visual capabilities. Fine details and long edit sequences can drift. The architectural rendering is a visual concept, not a dimensionally verified reconstruction; reference highlights indicate visible correspondence rather than exact product replication. The featured sequence uses successive image edits. Comic panels on the project page are assembled from separate image generations, and robot sequences are image edits. Experimental text decoding may produce repeated punctuation and is not a validated capability of this checkpoint.
 
 </details>
