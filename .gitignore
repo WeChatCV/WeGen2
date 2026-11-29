@@ -62,6 +62,7 @@
 !/src/wegen2/__main__.py
 !/src/wegen2/cli.py
 !/src/wegen2/config.py
+!/src/wegen2/enhancement.py
 !/src/wegen2/layers.py
 !/src/wegen2/loading.py
 !/src/wegen2/model.py

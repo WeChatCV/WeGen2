@@ -56,6 +56,15 @@ class TokenizerFixture:
         return " ".join(map(str, tokens))
 
 
+class RecordingEnhancer:
+    def __init__(self):
+        self.requests = []
+
+    def rewrite(self, prompt, images, previous=None, history=(), earlier=()):
+        self.requests.append((prompt, list(images), previous, list(history), list(earlier)))
+        return "Expanded: " + prompt
+
+
 class InferenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -64,7 +73,10 @@ class InferenceTests(unittest.TestCase):
         cls.model = WeGen2(small_config()).eval()
         for parameter in cls.model.parameters():
             torch.nn.init.uniform_(parameter, -0.15, 0.15)
-        cls.pipeline = WeGen2Pipeline(cls.model, TokenizerFixture(), reference_pixel_budget=256)
+        cls.enhancer = RecordingEnhancer()
+        cls.pipeline = WeGen2Pipeline(
+            cls.model, TokenizerFixture(), enhancer=cls.enhancer, reference_pixel_budget=256
+        )
 
     def test_strict_checkpoint_roundtrip(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -137,6 +149,84 @@ class InferenceTests(unittest.TestCase):
         session.reset()
         self.assertEqual(session.context.position, 0)
         self.assertFalse(session.context.cache)
+
+    def test_enhancement_for_generation_edits_and_conversation(self):
+        from unittest.mock import patch
+
+        self.enhancer.requests.clear()
+        pipeline = self.pipeline
+        session = pipeline.session()
+        sampling = SamplingConfig(steps=2)
+        refs = [Image.new("RGB", (12, 12), color) for color in ("red", "blue")]
+        with patch.object(pipeline, "_text", wraps=pipeline._text) as append:
+            first = session.generate("create", size=(16, 16), sampling=sampling, progress=False)
+            self.assertEqual(append.call_args_list[0].args[0], "Expanded: create")
+        session.generate("combine", refs, (16, 16), sampling, progress=False)
+        prompt, images, prev, history, _ = self.enhancer.requests[-1]
+        self.assertEqual(prompt, "combine")
+        self.assertEqual([im.getpixel((0, 0)) for im in images], [(255, 0, 0), (0, 0, 255)])
+        self.assertEqual(prev.tobytes(), first.tobytes())
+        self.assertIn("Image request: create", history)
+        session.ask("describe", max_new_tokens=2)
+        self.assertEqual(len(self.enhancer.requests), 2)
+        session.generate("revise", size=(16, 16), sampling=sampling, progress=False)
+        self.assertEqual(len(self.enhancer.requests[-1][-1]), 2)
+        self.assertEqual(session.last_enhanced_prompt, "Expanded: revise")
+        session.reset()
+        session.generate("new", size=(16, 16), sampling=sampling, progress=False)
+        self.assertEqual(self.enhancer.requests[-1], ("new", [], None, [], []))
+
+    def test_failed_enhancement_never_uses_the_raw_prompt(self):
+        from unittest.mock import patch
+
+        session = self.pipeline.session()
+        with patch.object(self.enhancer, "rewrite", side_effect=RuntimeError("PE unavailable")):
+            with patch.object(self.pipeline, "_generate") as sample:
+                with self.assertRaisesRegex(RuntimeError, "PE unavailable"):
+                    session.generate("make a poster")
+                sample.assert_not_called()
+        self.assertIsNone(session.last_enhanced_prompt)
+        self.assertFalse(session.has_images)
+
+    def test_incompatible_enhancer_is_rejected_before_loading_weights(self):
+        from wegen2.enhancement import PromptEnhancer
+
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "config.json"
+            path.write_text("{}")
+            with self.assertRaisesRegex(ValueError, "Qwen3-VL-30B-A3B-Instruct"):
+                PromptEnhancer(temp, "cpu").rewrite("A red umbrella.", [])
+
+    def test_missing_inscription_retries_with_the_original_text(self):
+        from unittest.mock import MagicMock
+
+        from wegen2.enhancement import SCENE_INSTRUCTION, SYSTEM, PromptEnhancer, quoted_text
+
+        prompt = """Change 'CLOSED' to “OPEN” on the café's door."""
+        self.assertEqual(quoted_text(prompt), ["CLOSED", "OPEN"])
+        pe = PromptEnhancer(".", "cpu")
+        pe.model, pe.processor = MagicMock(), MagicMock()
+        pe.model.generation_config.eos_token_id = 2
+        pe.model.generate.return_value = torch.tensor([[1, 5, 2]])
+        batch = MagicMock()
+        batch.input_ids = torch.tensor([[1]])
+        pe.processor.return_value.to.return_value = batch
+        pe.processor.batch_decode.side_effect = [["Draw a sign."], ["Change CLOSED to OPEN."]]
+        self.assertEqual(pe.rewrite(prompt, []), "Change CLOSED to OPEN.")
+        self.assertEqual(pe.model.generate.call_count, 2)
+        instructions = pe.processor.apply_chat_template.call_args.args[0][0]["content"]
+        self.assertEqual(instructions, SYSTEM)
+        retried = pe.processor.apply_chat_template.call_args.args[0][-1]["content"][-1]["text"]
+        self.assertIn("CLOSED", retried)
+        self.assertIn("OPEN", retried)
+        pe.processor.batch_decode.side_effect = [
+            ['A rainy street with the caption "Midnight".'],
+            ["A rainy street at night."],
+        ]
+        pe.rewrite("A rainy street.", [])
+        messages = pe.processor.apply_chat_template.call_args.args[0]
+        self.assertEqual(messages[0]["content"], SCENE_INSTRUCTION)
+        self.assertEqual(messages[1]["content"], [{"type": "text", "text": "A rainy street."}])
 
     def test_shard_path_and_shapes_are_checked(self):
         with tempfile.TemporaryDirectory() as temp:

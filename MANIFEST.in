@@ -8,6 +8,7 @@ include src/wegen2/__init__.py
 include src/wegen2/__main__.py
 include src/wegen2/cli.py
 include src/wegen2/config.py
+include src/wegen2/enhancement.py
 include src/wegen2/layers.py
 include src/wegen2/loading.py
 include src/wegen2/model.py

@@ -4,6 +4,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from .config import SamplingConfig
+from .enhancement import missing_model_message
 from .pipeline import WeGen2Pipeline
 
 
@@ -13,6 +14,7 @@ def parser():
         "--model", required=True, type=Path, help="Local inference checkpoint directory"
     )
     cli.add_argument("--devices", default="auto", help="auto, or a comma-separated device list")
+    cli.add_argument("--pe-device", help="Device for prompt enhancement (default: cpu)")
     tasks = cli.add_subparsers(dest="task", required=True)
     for name in ("generate", "ask"):
         task = tasks.add_parser(
@@ -54,7 +56,15 @@ def main():
                 cli.error("Every turn needs a text prompt.")
             if turn.get("type", "image") not in {"image", "text"}:
                 cli.error("Turn type must be image or text.")
-    pipeline = WeGen2Pipeline.from_pretrained(args.model, devices=args.devices)
+    has_generation = args.task == "generate" or (
+        args.task == "sequence" and any(turn.get("type", "image") == "image" for turn in turns)
+    )
+    pe_folder = args.model / "prompt_enhancer"
+    if has_generation and not (pe_folder / "config.json").is_file():
+        cli.error(missing_model_message(pe_folder))
+    pipeline = WeGen2Pipeline.from_pretrained(
+        args.model, devices=args.devices, pe_device=args.pe_device
+    )
     if args.task == "generate":
         sampling = SamplingConfig(
             steps=args.steps,
@@ -97,7 +107,10 @@ def main():
                 )
                 filename = f"{index:03d}.png"
                 result.save(args.output / filename)
-            records.append({"turn": index, "prompt": turn["prompt"], "output": filename})
+            record = {"turn": index, "prompt": turn["prompt"], "output": filename}
+            if turn.get("type", "image") == "image":
+                record["enhanced_prompt"] = session.last_enhanced_prompt
+            records.append(record)
             (args.output / "results.json").write_text(
                 json.dumps(records, ensure_ascii=False, indent=2) + "\n"
             )

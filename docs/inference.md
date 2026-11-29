@@ -6,25 +6,47 @@
 
 ### 1. Install
 
-Use Python 3.10 or newer. Install PyTorch for your accelerator environment first, then:
+Use Python 3.10 or later. Install matching builds of PyTorch and torchvision for your inference device, then install WeGen2 in the same environment. The code and weights currently require repository access.
 
 ```bash
-git clone git@github.com:zhuangshaobin/WeGen2.git
+git clone https://github.com/zhuangshaobin/WeGen2.git
 cd WeGen2
-pip install -e .
+python -m pip install -e .
 ```
 
-### 2. Download the checkpoint
+### 2. Download both models
 
-The model repository is private during release preparation. An authorized Hugging Face account is required. Once weights are available:
+One download includes WeGen2 and [Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct). The latter reads the request and its references, then supplies an instruction to WeGen2. Both models use BF16 weights.
 
 ```bash
-pip install -U huggingface_hub
 hf auth login
 hf download GrayShine/WeGen2 --local-dir ./weights/WeGen2
 ```
 
-The model directory contains `config.json`, `tokenizer.json`, and indexed `.safetensors` shards. The loader reads local files without executing checkpoint-supplied Python.
+The download puts the image model and its prompt enhancer in this layout:
+
+```text
+weights/WeGen2/
+├── config.json
+├── tokenizer.json
+├── model.safetensors.index.json
+├── model-*.safetensors
+└── prompt_enhancer/
+    ├── config.json
+    ├── preprocessor_config.json
+    ├── tokenizer.json
+    └── *.safetensors
+```
+
+If you already have the WeGen2 checkpoint, download only the enhancer:
+
+```bash
+hf download GrayShine/WeGen2 --include 'prompt_enhancer/*' --local-dir ./weights/WeGen2
+```
+
+Allow about 186 GB of disk space for the weights, plus space for outputs and caches. The enhancer loads locally on the first image request and stays loaded for subsequent edits. Its weights alone occupy about 58 GiB. It defaults to CPU memory. For faster decoding, set the global option `--pe-device` (or Python’s `pe_device`) to a BF16-capable accelerator with enough free memory for the weights and working space. Use `--devices` separately to place WeGen2.
+
+Write the intended change in ordinary language. Quote text that must appear verbatim. For an edit, name what should stay the same. For a composition, give the references in order and describe what each supplies.
 
 ### 3. Generate an image
 
@@ -65,7 +87,7 @@ wegen2 --model ./weights/WeGen2 --devices auto sequence \
   --request ./examples/story.json --output ./outputs/story
 ```
 
-A JSON request lists ordered turns. Each generated image becomes context for the next turn; no manual image path is needed between turns. Additional `images` paths are resolved relative to the request file. The output directory must be new. Each turn produces an image and an entry in `results.json`.
+A JSON request lists ordered turns. Each generated image becomes context for the next turn; no manual image path is needed between turns. Additional `images` paths are resolved relative to the request file. The output directory must be new. Each image turn records the original prompt, the instruction passed to WeGen2, and the output filename in `results.json`. The enhancer receives the previous image and recent conversation on follow-up edits. Start a new session (or call `session.reset()`) for an unrelated image. Each call to `pipe.generate(...)` already starts a fresh session.
 
 ```json
 [

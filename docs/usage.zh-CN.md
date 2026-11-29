@@ -6,19 +6,25 @@ WeGen2 支持文生图、单图编辑、多图参考和多轮编辑。当前为�
 
 ## 环境与安装
 
-Python 3.10 或更高版本。先安装适配设备的 PyTorch，再在仓库根目录运行：
+使用 Python 3.10 或更高版本。先安装适合推理设备且版本匹配的 PyTorch 和 torchvision，再安装 WeGen2。代码和权重目前都需要仓库访问权限。
 
 ```bash
-pip install -e .
-```
-
-权重可用后，下载至本地目录：
-
-```bash
-pip install -U huggingface_hub
+git clone https://github.com/zhuangshaobin/WeGen2.git
+cd WeGen2
+python -m pip install -e .
 hf auth login
 hf download GrayShine/WeGen2 --local-dir ./weights/WeGen2
 ```
+
+发布包包含 WeGen2 和 BF16 的 [Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct)。WeGen2 的分片和配置位于 `weights/WeGen2/`，扩写模型、分词器和图像处理配置位于 `prompt_enhancer/` 子目录。已有 WeGen2 权重时，可单独补齐扩写器。
+
+```bash
+hf download GrayShine/WeGen2 --include 'prompt_enhancer/*' --local-dir ./weights/WeGen2
+```
+
+两个模型的权重共需约 186 GB 磁盘空间，缓存和输出另计。首次生成时，扩写器默认加载到 CPU 内存，后续各轮复用。它的权重约占 58 GiB。需要加速时，用全局参数 `--pe-device` 或 Python 的 `pe_device` 指定支持 BF16 且有足够剩余内存的设备，同时为推理保留工作空间。WeGen2 的设备由 `--devices` 单独指定。
+
+按平常的方式写指令即可。需要逐字呈现的文字用引号标出。局部编辑可以说明要保留的内容，多图合成按传入顺序说明各图的作用。连续编辑时，扩写器还能看到上一轮结果。
 
 ## 生成图片
 
@@ -43,6 +49,14 @@ wegen2 --model ./weights/WeGen2 --devices auto generate \
 
 参考图按比例缩放，并适配图像块对齐和像素预算，不会被直接拉伸为正方形。
 
+单图编辑只传一张原图：
+
+```bash
+wegen2 --model ./weights/WeGen2 generate \
+  --image ./lamp.png --prompt "将底座改为蓝色陶瓷，保留灯罩和构图。" \
+  --size 768 1152 --output ./outputs/lamp.png
+```
+
 ## 多轮编辑
 
 ```bash
@@ -50,7 +64,7 @@ wegen2 --model ./weights/WeGen2 --devices auto sequence \
   --request ./examples/story.json --output ./outputs/story
 ```
 
-上一轮生成图会自动成为下一轮的上下文。JSON 中额外的 `images` 路径相对于该 JSON 文件所在目录解析。请使用新的输出目录，避免覆盖已有结果。
+每一轮生成都会在 `results.json` 里保存原始指令、实际送入 WeGen2 的扩写指令和输出文件名。上一轮生成图会自动成为下一轮的上下文。JSON 中额外的 `images` 路径相对于该 JSON 文件所在目录解析。请使用新的输出目录，避免覆盖已有结果。处理无关的新任务时，新建会话或调用 `session.reset()`；每次直接调用 `pipe.generate(...)` 都会新建会话。
 
 ## 常用参数
 

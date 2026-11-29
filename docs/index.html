@@ -2932,7 +2932,7 @@
           </div>
           <div class="foundation-note">
             <p>A foundation for further research.</p>
-            <span>61B total · 7B activated per generation token · No reinforcement learning or distillation</span>
+            <span>61B total · 7B activated per generation token</span>
           </div>
         </div>
       </section>
@@ -2981,11 +2981,11 @@ next_image.save("paper-world-night.png")</code></pre>
             </div>
             <div class="inference-copy">
               <h3>From a prompt to a conversation.</h3>
-              <p>A prompt starts a generation. Images provide references. A session retains context for the next edit.</p>
+              <p>Qwen3-VL-30B-A3B-Instruct rewrites your request using its reference images. WeGen2 renders the result and carries it into the next edit.</p>
               <dl>
                 <div>
                   <dt>Checkpoint</dt>
-                  <dd>61B parameters · BF16</dd>
+                  <dd>WeGen2 + prompt enhancer · BF16</dd>
                 </div>
                 <div>
                   <dt>Interface</dt>
@@ -2996,9 +2996,9 @@ next_image.save("paper-world-night.png")</code></pre>
                   <dd>Single-turn · Multi-turn</dd>
                 </div>
               </dl>
-              <p class="fine-print">Memory requirements depend on image size, context length, and runtime configuration.</p>
-              <a class="text-link" data-resource="github" href="https://github.com/zhuangshaobin/WeGen2">Read the inference guide ↗</a>
-              <p class="fine-print release-note">Code in private preview. Weights and final licensing forthcoming.</p>
+              <p class="fine-print">Download both models together from the WeGen2 weight repository. Allow about 186 GB for the weights.</p>
+              <a class="text-link" href="https://zhuangshaobin.github.io/WeGen2/guide/">Inference guide</a> · <a class="text-link" href="https://zhuangshaobin.github.io/WeGen2/guide/zh/" lang="zh-CN">中文使用说明</a>
+              <p class="fine-print release-note">Code and weights are available to authorized users.</p>
             </div>
           </div>
           <p aria-live="polite" id="copy-status" role="status"></p>

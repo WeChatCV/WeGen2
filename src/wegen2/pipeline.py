@@ -5,6 +5,7 @@ import torch
 from tqdm.auto import tqdm
 
 from .config import SamplingConfig
+from .enhancement import PromptEnhancer, preview_image
 from .loading import load_model
 from .model import Context, pixels_from_patches
 from .processing import image_tensor, tensor_image
@@ -13,7 +14,8 @@ from .tokenization import Tokenizer
 
 
 class WeGen2Pipeline:
-    def __init__(self, model, tokenizer, reference_pixel_budget=1048576):
+    def __init__(self, model, tokenizer, reference_pixel_budget=1048576, *, enhancer=None):
+        self.enhancer = enhancer
         self.model = model.eval()
         self.tokenizer = tokenizer
         self.reference_pixel_budget = reference_pixel_budget
@@ -27,11 +29,23 @@ class WeGen2Pipeline:
                 raise ValueError(f"Tokenizer does not match the checkpoint: {name}")
 
     @classmethod
-    def from_pretrained(cls, folder, devices="auto", dtype=torch.bfloat16, **kwargs):
+    def from_pretrained(
+        cls,
+        folder,
+        devices="auto",
+        dtype=torch.bfloat16,
+        *,
+        pe_device=None,
+        **kwargs,
+    ):
         folder = Path(folder).expanduser().resolve()
         tokenizer = Tokenizer(folder)
         model = load_model(folder, devices, dtype)
-        return cls(model, tokenizer, **kwargs)
+        enhancer = PromptEnhancer(
+            folder / "prompt_enhancer",
+            pe_device if pe_device is not None else "cpu",
+        )
+        return cls(model, tokenizer, enhancer=enhancer, **kwargs)
 
     def session(self):
         return Session(self)
@@ -83,13 +97,20 @@ class WeGen2Pipeline:
 class Session:
     def __init__(self, pipeline):
         self.pipeline = pipeline
-        self.context = Context()
-        self.text_context = Context()
-        self.has_images = False
+        self.reset()
 
     def reset(self):
         self.context, self.text_context = Context(), Context()
         self.has_images = False
+        self.last_enhanced_prompt = None
+        self._last_image = None
+        self._references = []
+        self._history = []
+
+    def _remember_request(self, record, references):
+        self._history = (self._history + [record[:2048]])[-4:]
+        if references:
+            self._references = references
 
     def _prepare(self, prompt, images):
         context, text_context = self.context.fork(), self.text_context.fork()
@@ -104,7 +125,24 @@ class Session:
     def generate(
         self, prompt, images=None, size=(1024, 1024), sampling=None, progress=True, remember=True
     ):
-        context, without_text, text_context, has_images = self._prepare(prompt, images)
+        images = (
+            []
+            if images is None
+            else list(images)
+            if isinstance(images, (list, tuple))
+            else [images]
+        )
+        if self.pipeline.enhancer is None:
+            raise RuntimeError("Load the inference bundle with WeGen2Pipeline.from_pretrained().")
+        references = [preview_image(image) for image in images]
+        expanded = self.pipeline.enhancer.rewrite(
+            prompt,
+            references,
+            previous=self._last_image,
+            history=self._history,
+            earlier=self._references if not references else (),
+        )
+        context, without_text, text_context, has_images = self._prepare(expanded, images)
         if sampling is None:
             sampling = SamplingConfig(guidance_rescale="text_channel" if has_images else "global")
         if not has_images and sampling.image_guidance > 1:
@@ -115,6 +153,9 @@ class Session:
         if remember:
             self.pipeline._image(result, context)
             self.context, self.text_context, self.has_images = context, text_context, True
+            self._last_image = preview_image(result)
+            self._remember_request("Image request: " + prompt, references)
+        self.last_enhanced_prompt = expanded
         return result
 
     @torch.inference_mode()
@@ -140,5 +181,10 @@ class Session:
         answer = self.pipeline.tokenizer.decode(tokens, skip_special_tokens=True)
         if answer.strip():
             self.pipeline._text(answer, text_context)
+        sources = (
+            [] if images is None else images if isinstance(images, (list, tuple)) else [images]
+        )
+        references = [preview_image(image) for image in sources]
         self.context, self.text_context, self.has_images = context, text_context, has_images
+        self._remember_request("Question: " + prompt + "\nAnswer: " + answer, references)
         return answer

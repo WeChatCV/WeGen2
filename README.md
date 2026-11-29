@@ -115,12 +115,19 @@ Each benchmark uses its own metric. Individual scores, comparison settings, and 
 **01 · Install.** Use Python 3.10 or newer and install PyTorch for your accelerator environment, then:
 
 ```bash
-git clone git@github.com:zhuangshaobin/WeGen2.git
+git clone https://github.com/zhuangshaobin/WeGen2.git
 cd WeGen2
 pip install -e .
 ```
 
-**02 · Create.** After obtaining the checkpoint, start a session. Each generated image becomes context for the next turn.
+**02 · Download and create.** Download WeGen2 and its BF16 prompt enhancer together. [Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct) rewrites each image request in the user’s language, using the supplied references and recent edits. WeGen2 renders the resulting instruction.
+
+```bash
+hf auth login
+hf download GrayShine/WeGen2 --local-dir ./weights/WeGen2
+```
+
+Start a session to carry generated images into later edits.
 
 ```python
 from wegen2 import WeGen2Pipeline
@@ -175,7 +182,7 @@ composed.save("composition.png")
 
 ## Release status
 
-WeGen2 is intended as a foundation for further research, adaptation, and community development, **without reinforcement learning or distillation**. This repository contains the standalone inference implementation.
+WeGen2 is intended as a foundation for further research, adaptation, and community development. This repository contains the standalone inference implementation.
 
 | Project page                                                     | Code            | Weights and licensing                                                              |
 | :--------------------------------------------------------------- | :-------------- | :--------------------------------------------------------------------------------- |
