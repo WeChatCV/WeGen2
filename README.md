@@ -21,7 +21,7 @@
   <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=hD948dkAAAAJ">Yali&nbsp;Wang</a><sup>2,‡</sup></span>
 </p>
 <p align="center"><sub><sup>1</sup>&nbsp;SJTU &ensp; <sup>2</sup>&nbsp;MMLab @ SIAT &ensp; <sup>3</sup>&nbsp;WeChat Vision, Tencent Inc.</sub></p>
-<p align="center"><strong>* Joint first authors</strong> · Shaobin Zhuang and Zhipeng Huang<br />
+<p align="center"><strong>* Equal contribution</strong> · Shaobin Zhuang and Zhipeng Huang<br />
 <strong>† Project leader</strong> · Canmiao Fu<br />
 <strong>‡ Co-corresponding authors</strong> · Chen Li and Yali Wang</p>
 <!-- RESEARCH_BYLINE_END -->
