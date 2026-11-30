@@ -1,0 +1,12 @@
+{
+  "mediaPath": "assets/film-hls-v13/",
+  "mirrors": [],
+  "library": "player/hls.light-1.7.4.min.js",
+  "libraryFallback": "https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.light.min.js",
+  "libraryIntegrity": "sha384-vpNtFjJmrPAaL9LfqByx3MxTVjqrtQ6Ue6UVNnFeghNrhE0uvpydDr3tkTVcBgDz",
+  "mp4Sources": {
+    "480": "assets/wegen2-film-v13-480.mp4",
+    "720": "assets/wegen2-film-v13-720.mp4",
+    "1080": "assets/wegen2-film-v13.mp4"
+  }
+}

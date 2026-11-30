@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WeGen2 inference guide</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        background: #fbfcf8;
+        color: #182b24;
+        font:
+          1rem/1.65 system-ui,
+          sans-serif;
+      }
+      header,
+      main {
+        max-width: 52rem;
+        margin: auto;
+        padding: 1.5rem clamp(1.15rem, 4vw, 2.75rem);
+      }
+      header {
+        border-bottom: 1px solid #c9d6cd;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      header img {
+        display: block;
+        width: 7rem;
+        height: auto;
+      }
+      main {
+        padding-bottom: 5rem;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+        letter-spacing: -0.035em;
+      }
+      h1 {
+        margin: 1rem 0;
+        font-size: clamp(2rem, 6vw, 3.6rem);
+      }
+      h2 {
+        margin: 2.6rem 0 0.7rem;
+        font-size: 1.65rem;
+      }
+      h3 {
+        margin: 1.75rem 0 0.55rem;
+      }
+      a {
+        color: #125d43;
+        text-underline-offset: 0.2em;
+      }
+      p {
+        margin: 0.8rem 0;
+      }
+      pre {
+        margin: 1em 0;
+        overflow-x: auto;
+        padding: 1.05rem 1.2rem;
+        background: #122c24;
+        color: #f0f6ee;
+        border-radius: 0.45rem;
+        font:
+          0.88rem/1.55 ui-monospace,
+          monospace;
+      }
+      code {
+        font-family: ui-monospace, monospace;
+        overflow-wrap: anywhere;
+      }
+      pre code {
+        overflow-wrap: normal;
+      }
+      table {
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        padding: 0.35rem 0.6rem;
+        border-bottom: 1px solid #c9d6cd;
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../" aria-label="WeGen2"><img src="../assets/wegen2-wordmark.svg" alt="WeGen2" /></a><a href="zh/">中文</a>
+    </header>
+    <main>
+      <h1>WeGen2 inference guide</h1>
+      <p>
+        <a href="https://github.com/WeChatCV/WeGen2">English overview</a> · <a href="https://wechatcv.github.io/WeGen2/">Project Page</a> ·
+        <a href="https://huggingface.co/GrayShine/WeGen2">Weights</a> · <a href="zh/">中文使用说明</a>
+      </p>
+      <h2 id="quick-start">Quick start</h2>
+      <h3 id="1-install">1. Install</h3>
+      <p>
+        Use Python 3.10 or later. Install matching builds of PyTorch and torchvision for your inference device, then install WeGen2 in the same
+        environment. The code and weights currently require repository access.
+      </p>
+      <pre><code class="language-bash">git clone https://github.com/WeChatCV/WeGen2.git
+cd WeGen2
+python -m pip install -e .
+</code></pre>
+      <h3 id="2-download-both-models">2. Download both models</h3>
+      <p>
+        One download includes WeGen2 and <a href="https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct">Qwen3-VL-30B-A3B-Instruct</a>. The latter
+        reads the request and its references, then supplies an instruction to WeGen2. Both models use BF16 weights.
+      </p>
+      <pre><code class="language-bash">hf auth login
+hf download GrayShine/WeGen2 --local-dir ./weights/WeGen2
+</code></pre>
+      <p>The download puts the image model and its prompt enhancer in this layout:</p>
+      <pre><code class="language-text">weights/WeGen2/
+├── config.json
+├── tokenizer.json
+├── model.safetensors.index.json
+├── model-*.safetensors
+└── prompt_enhancer/
+    ├── config.json
+    ├── preprocessor_config.json
+    ├── tokenizer.json
+    └── *.safetensors
+</code></pre>
+      <p>If you already have the WeGen2 checkpoint, download only the enhancer:</p>
+      <pre><code class="language-bash">hf download GrayShine/WeGen2 --include 'prompt_enhancer/*' --local-dir ./weights/WeGen2
+</code></pre>
+      <p>
+        Allow about 186 GB of disk space for the weights, plus space for outputs and caches. The enhancer loads locally on the first image request and
+        stays loaded for subsequent edits. Its weights alone occupy about 58 GiB. It defaults to CPU memory. For faster decoding, set the global
+        option <code>--pe-device</code> (or Python’s <code>pe_device</code>) to a BF16-capable accelerator with enough free memory for the weights and
+        working space. Use <code>--devices</code> separately to place WeGen2.
+      </p>
+      <p>
+        Write the intended change in ordinary language. Quote text that must appear verbatim. For an edit, name what should stay the same. For a
+        composition, give the references in order and describe what each supplies.
+      </p>
+      <h3 id="3-generate-an-image">3. Generate an image</h3>
+      <pre><code class="language-bash">wegen2 --model ./weights/WeGen2 --devices auto generate \
+  --prompt "A luminous underwater opera house, elaborate coral architecture, cinematic lighting" \
+  --size 1024 1024 --seed 42 --output ./outputs/opera.png
+</code></pre>
+      <h2 id="image-editing">Image editing</h2>
+      <pre><code class="language-bash">wegen2 --model ./weights/WeGen2 --devices auto generate \
+  --image ./input.png \
+  --prompt "Change the red mug to cobalt blue. Preserve the table, napkin, lighting, and composition." \
+  --size 512 512 --seed 42 --output ./outputs/edit.png
+</code></pre>
+      <p>
+        Reference images keep their aspect ratio, subject to patch alignment and the reference pixel budget. Output sizes are
+        <code>WIDTH HEIGHT</code>; both dimensions must be multiples of 32.
+      </p>
+      <h2 id="multiple-references">Multiple references</h2>
+      <p>Supply references in the order used by your instruction:</p>
+      <pre><code class="language-bash">wegen2 --model ./weights/WeGen2 --devices auto generate \
+  --image ./subject.png --image ./setting.png \
+  --prompt "Place the subject from the first image in the setting of the second image." \
+  --size 1024 768 --output ./outputs/composition.png
+</code></pre>
+      <p>The model accepts more than two references. Reference count and image size increase memory use and context length.</p>
+      <h2 id="multi-turn-creation">Multi-turn creation</h2>
+      <pre><code class="language-bash">wegen2 --model ./weights/WeGen2 --devices auto sequence \
+  --request ./examples/story.json --output ./outputs/story
+</code></pre>
+      <p>
+        A JSON request lists ordered turns. Each generated image becomes context for the next turn; no manual image path is needed between turns.
+        Additional <code>images</code> paths are resolved relative to the request file. The output directory must be new. Each image turn records the
+        original prompt, the instruction passed to WeGen2, and the output filename in <code>results.json</code>. The enhancer receives the previous
+        image and recent conversation on follow-up edits. Start a new session (or call <code>session.reset()</code>) for an unrelated image. Each call
+        to <code>pipe.generate(...)</code> already starts a fresh session.
+      </p>
+      <pre><code class="language-json">[
+  { "prompt": "A small fox beside a lighthouse at sunset.", "size": [1024, 768] },
+  { "prompt": "Add a red sailboat at the dock. Preserve the fox and lighthouse.", "size": [1024, 768] }
+]
+</code></pre>
+      <h2 id="python-api">Python API</h2>
+      <pre><code class="language-python">from wegen2 import SamplingConfig, WeGen2Pipeline
+
+pipe = WeGen2Pipeline.from_pretrained("./weights/WeGen2", devices="auto")
+
+image = pipe.generate(
+    "A cinematic underwater opera house, intricate coral architecture.",
+    size=(1024, 1024),
+    sampling=SamplingConfig(seed=42),
+)
+image.save("opera.png")
+
+session = pipe.session()
+first = session.generate("A glossy blue mug beside a white napkin on an oak table.")
+second = session.generate("Add a lemon to the right of the mug. Preserve the scene.")
+third = session.generate("Place a silver spoon on the napkin. Keep the mug and lemon.")
+third.save("third-turn.png")
+session.reset()
+</code></pre>
+      <p>
+        For a single edit, pass <code>images=["input.png"]</code> to <code>pipe.generate(...)</code>. For multiple references, pass an ordered list.
+        If omitted, sampling uses text guidance 4.0 and 50 schedule points (49 Euler updates); reference-conditioned requests select the corresponding
+        guidance rescaling automatically. A fixed seed supports reproducibility within the same runtime and device configuration.
+      </p>
+    </main>
+  </body>
+</html>
