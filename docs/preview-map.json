@@ -203,10 +203,10 @@
     "sizes": "(max-width: 760px) 92vw, 56vw",
     "full": "assets/creation-studio-4be47d8af.webp"
   },
-  "tryon-output-cb3b5ea2a583.webp": {
-    "src": "assets/previews/tryon-output-cb3b5ea2a583-480.webp",
-    "srcset": "assets/previews/tryon-output-cb3b5ea2a583-480.webp 480w, assets/previews/tryon-output-cb3b5ea2a583-832.webp 832w",
+  "tryon-output-0a7c02d7e.webp": {
+    "src": "assets/previews/tryon-output-0a7c02d7e-480.webp",
+    "srcset": "assets/previews/tryon-output-0a7c02d7e-480.webp 480w, assets/previews/tryon-output-0a7c02d7e-960.webp 960w",
     "sizes": "(max-width: 760px) 90vw, 70vw",
-    "full": "assets/tryon-output-cb3b5ea2a583.webp"
+    "full": "assets/tryon-output-0a7c02d7e.webp"
   }
 }
