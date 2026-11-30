@@ -171,7 +171,7 @@ Create one high-end fashion exhibition photograph with TWO different adult women
 
 ### Virtual try-on
 
-The source portrait and eight shopping pages show the garments and accessories. A follow-up edit fits the oval sunglasses to the wearer. [Open the generated photograph](assets/tryon-output-0a7c02d7e.webp) · [Explore the references](https://zhuangshaobin.github.io/WeGen2/#references)
+The source portrait and eight shopping pages show the garments and accessories. A follow-up edit fits the oval sunglasses to the wearer. [Open the full-size photograph](assets/tryon-output-5b0fcf1458a3.webp) · [Explore the references](https://zhuangshaobin.github.io/WeGen2/#references)
 
 <details><summary>Original eyewear editing prompt</summary><p lang="zh-CN">只编辑第一张图的墨镜：取下原来架在头顶的方形墨镜，让她把第二张商品图里的黑色椭圆小框墨镜正确戴在眼睛上。眼镜腿自然延伸到耳朵，上方头发保持干净，没有第二副眼镜。保留原人物、发型、首饰、衣服、裤子、鞋、包、腰带和肩带，特别保留包前面的两个独立翻盖。姿势和原房间不变。完整真实的全身服装摄影。</p></details>
 
