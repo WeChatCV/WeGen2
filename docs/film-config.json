@@ -1,15 +1,15 @@
 {
-  "mediaPath": "assets/film-hls-v12/",
+  "mediaPath": "assets/film-hls-v13/",
   "mirrors": [
-    "https://raw.githubusercontent.com/zhuangshaobin/zhuangshaobin.github.io/6f895b5933dba794d9ea0a0e7a0c778be32bac5c/WeGen2/assets/film-hls-v12/",
-    "https://cdn.jsdelivr.net/gh/zhuangshaobin/zhuangshaobin.github.io@6f895b5933dba794d9ea0a0e7a0c778be32bac5c/WeGen2/assets/film-hls-v12/"
+    "https://raw.githubusercontent.com/zhuangshaobin/zhuangshaobin.github.io/a87a9cecb04254174a29f72eea9f9a69af04b5b0/WeGen2/assets/film-hls-v13/",
+    "https://cdn.jsdelivr.net/gh/zhuangshaobin/zhuangshaobin.github.io@a87a9cecb04254174a29f72eea9f9a69af04b5b0/WeGen2/assets/film-hls-v13/"
   ],
   "library": "player/hls.light-1.7.4.min.js",
   "libraryFallback": "https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.light.min.js",
   "libraryIntegrity": "sha384-vpNtFjJmrPAaL9LfqByx3MxTVjqrtQ6Ue6UVNnFeghNrhE0uvpydDr3tkTVcBgDz",
   "mp4Sources": {
-    "480": "assets/wegen2-film-v12-480.mp4",
-    "720": "assets/wegen2-film-v12-720.mp4",
-    "1080": "assets/wegen2-film-v12.mp4"
+    "480": "assets/wegen2-film-v13-480.mp4",
+    "720": "assets/wegen2-film-v13-720.mp4",
+    "1080": "assets/wegen2-film-v13.mp4"
   }
 }
