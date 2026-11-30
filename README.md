@@ -73,6 +73,15 @@ Photographs, typography, crafted worlds and continuing edits—all from WeGen2. 
 </p>
 
 <p>
+  <a href="docs/visual-tour.md#virtual-try-on">
+  <picture>
+    <source media="(min-width: 701px)" srcset="docs/assets/folio/try-on-wide-170893101960.webp" />
+    <img src="docs/assets/folio/try-on-mobile-b621075784b1.webp" width="100%" alt="Virtual try-on with the source portrait, all eight product references and the complete WeGen2 outfit." decoding="async" loading="lazy" />
+  </picture>
+  </a>
+</p>
+
+<p>
   <a href="docs/visual-tour.md#sequence">
   <picture>
     <source media="(min-width: 701px)" srcset="docs/assets/folio/sequence-wide-e646fc70cff2.webp" />

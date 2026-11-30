@@ -169,6 +169,14 @@ Create one high-end fashion exhibition photograph with TWO different adult women
 
 </details>
 
+### Virtual try-on
+
+WeGen2 dressed the source portrait from eight product references, then refined the shoulder bag and gold chain in two follow-up edits. [Open the generated photograph](assets/tryon-output-cb3b5ea2a583.webp) · [Explore all eight product references](https://zhuangshaobin.github.io/WeGen2/#references)
+
+<details><summary>Original try-on prompt</summary><p lang="en">Dress the woman in the last photograph in the complete outfit shown in the first reference. Keep her own face, shoulder-length black hair and the real room. An open ivory tailored blazer, a tucked-in white crewneck T-shirt, medium blue straight wide-leg jeans, ivory V-logo low-top sneakers, a black belt with a small rectangular buckle threaded through the belt loops, slim black oval sunglasses on her eyes, and a fine plain gold chain necklace. A single burgundy baguette shoulder bag has two separate flap pockets across the front and one broad adjustable shoulder strap. The strap goes from her shoulder to the two ends of the bag; a relaxed hand rests in a jeans pocket. She stands with her weight on one leg, the other foot a half-step forward. Both shoes and the top of her head are in view. Make a single editorial photograph in soft window daylight.</p> <a href="assets/tryon-step-a891637b6b4a.webp">View this step</a></details>
+              <details><summary>Edit 1 prompt</summary><p lang="en">Keep the woman, full-length pose, face, eyewear, blazer, white tee, jeans, belt, fine plain gold chain, shoes, soft light and room from the first photo. Fit the precise burgundy shoulder bag in the product references to her left hip. Rotate the bag forward so its long broad face is visible. Match the low rectangular body, with TWO front patch pockets placed SIDE BY SIDE, both with their own flaps. A single adjustable loop connects to the two ends of the bag and rests on her shoulder. Preserve clear natural skin, calm beige plaster and quiet fabric texture. A single unretouched photograph.</p> <a href="assets/tryon-step-41b3210473df.webp">View this step</a></details>
+              <details><summary>Edit 2 prompt</summary><p lang="zh-CN">保持第一张全身人像的构图、动作和光线，把脖子上的项链换成第二张图的极细素金链。只有一圈细细的金线绕过锁骨，无吊坠、无搭扣垂落。其余细节保持原样。</p></details>
+
 ## Sequence
 
 ### The Jade Bird
