@@ -1,0 +1,1296 @@
+{
+  "groups": [
+    {
+      "id": "upper-00",
+      "preview": "assets/canvas-atlas/upper-00-1x-e6118d7329.webp",
+      "detail": "assets/canvas-atlas/upper-00-2x-602b4aae8f.webp",
+      "previewAvif": "assets/canvas-atlas/upper-00-1x-cef95dcdfb.avif",
+      "detailAvif": "assets/canvas-atlas/upper-00-2x-6abe026d12.avif",
+      "width": 620,
+      "height": 330,
+      "cases": [
+        "a-fold-for-spring",
+        "snow-owl-at-dusk",
+        "room-under-an-umbrella",
+        "the-red-paper-city",
+        "the-rain-dancer",
+        "a-dress-made-of-wind"
+      ]
+    },
+    {
+      "id": "upper-01",
+      "preview": "assets/canvas-atlas/upper-01-1x-abae926233.webp",
+      "detail": "assets/canvas-atlas/upper-01-2x-879f3cb637.webp",
+      "previewAvif": "assets/canvas-atlas/upper-01-1x-44b671961f.avif",
+      "detailAvif": "assets/canvas-atlas/upper-01-2x-92dec62759.avif",
+      "width": 486,
+      "height": 330,
+      "cases": [
+        "a-garden-after-the-machines",
+        "the-city-that-weaves",
+        "cherry-blossom-bus",
+        "the-lighthouse-in-the-squall",
+        "the-garden-of-light",
+        "the-jade-rain-pavilion"
+      ]
+    },
+    {
+      "id": "upper-02",
+      "preview": "assets/canvas-atlas/upper-02-1x-7391308ceb.webp",
+      "detail": "assets/canvas-atlas/upper-02-2x-cbb689d708.webp",
+      "previewAvif": "assets/canvas-atlas/upper-02-1x-54257bda25.avif",
+      "detailAvif": "assets/canvas-atlas/upper-02-2x-c3a72f3651.avif",
+      "width": 466,
+      "height": 493,
+      "cases": [
+        "the-orchard-airship",
+        "the-woven-butterfly-garden",
+        "the-snowbound-orchard",
+        "the-lavender-coastal-train",
+        "the-rainy-tram-window",
+        "the-azulejo-courtyard"
+      ]
+    },
+    {
+      "id": "upper-03",
+      "preview": "assets/canvas-atlas/upper-03-1x-16aada5648.webp",
+      "detail": "assets/canvas-atlas/upper-03-2x-1fa9c0545e.webp",
+      "previewAvif": "assets/canvas-atlas/upper-03-1x-0aa0115fd0.avif",
+      "detailAvif": "assets/canvas-atlas/upper-03-2x-37d7806f8e.avif",
+      "width": 448,
+      "height": 492,
+      "cases": [
+        "the-indigo-dyer",
+        "the-silk-river-screen",
+        "the-prism-espresso-machine",
+        "the-marble-book-wave",
+        "the-ochre-canyon-city",
+        "the-knitted-satellite"
+      ]
+    },
+    {
+      "id": "upper-04",
+      "preview": "assets/canvas-atlas/upper-04-1x-f6209df382.webp",
+      "detail": "assets/canvas-atlas/upper-04-2x-e96502ce10.webp",
+      "previewAvif": "assets/canvas-atlas/upper-04-1x-dc30402b9f.avif",
+      "detailAvif": "assets/canvas-atlas/upper-04-2x-499341c478.avif",
+      "width": 224,
+      "height": 164,
+      "cases": [
+        "the-celestial-greenhouse"
+      ]
+    },
+    {
+      "id": "lower-05",
+      "preview": "assets/canvas-atlas/lower-05-1x-3ce365baad.webp",
+      "detail": "assets/canvas-atlas/lower-05-2x-008445e91d.webp",
+      "previewAvif": "assets/canvas-atlas/lower-05-1x-7e6608b18f.avif",
+      "detailAvif": "assets/canvas-atlas/lower-05-2x-ac413c46a0.avif",
+      "width": 610,
+      "height": 493,
+      "cases": [
+        "the-solar-field-survey",
+        "the-midnight-laundrette",
+        "the-night-train-letter",
+        "the-mountain-radio-room",
+        "the-indigo-night-kitchen",
+        "the-rainbow-glass-stair",
+        "the-couture-exhibition",
+        "the-spring-flower-market",
+        "the-polar-observation-camp",
+        "shadow-theatre"
+      ]
+    },
+    {
+      "id": "lower-06",
+      "preview": "assets/canvas-atlas/lower-06-1x-12b8bd9a72.webp",
+      "detail": "assets/canvas-atlas/lower-06-2x-215990f5a2.webp",
+      "previewAvif": "assets/canvas-atlas/lower-06-1x-9dccac70f3.avif",
+      "detailAvif": "assets/canvas-atlas/lower-06-2x-7b14e5b760.avif",
+      "width": 580,
+      "height": 433,
+      "cases": [
+        "a-table-for-four-seasons",
+        "letters-made-of-rain",
+        "the-orange-orchard-picnic",
+        "costume-in-motion",
+        "an-invitation-to-the-stars",
+        "the-koi-mosaic-courtyard",
+        "the-lantern-maker-portrait",
+        "the-paper-night-market",
+        "the-coastal-gallop",
+        "the-copper-rain-chain"
+      ]
+    },
+    {
+      "id": "lower-07",
+      "preview": "assets/canvas-atlas/lower-07-1x-9e7159d196.webp",
+      "detail": "assets/canvas-atlas/lower-07-2x-9f86309f41.webp",
+      "previewAvif": "assets/canvas-atlas/lower-07-1x-19c2349177.avif",
+      "detailAvif": "assets/canvas-atlas/lower-07-2x-6ba522a1bb.avif",
+      "width": 561,
+      "height": 417,
+      "cases": [
+        "the-solarpunk-canal",
+        "wegen2-lettercutting",
+        "the-moonlit-tailor",
+        "the-sunflower-green-room",
+        "letters-made-of-thread",
+        "a-letter-from-the-garden",
+        "the-cloud-circus",
+        "a-workshop-made-of-colour",
+        "the-checkup-club",
+        "the-turquoise-courtyard-model"
+      ]
+    },
+    {
+      "id": "lower-08",
+      "preview": "assets/canvas-atlas/lower-08-1x-7d053fafd5.webp",
+      "detail": "assets/canvas-atlas/lower-08-2x-2fd4c6eebb.webp",
+      "previewAvif": "assets/canvas-atlas/lower-08-1x-565183e333.avif",
+      "detailAvif": "assets/canvas-atlas/lower-08-2x-0d1066bff9.avif",
+      "width": 619,
+      "height": 352,
+      "cases": [
+        "the-textile-confectioner",
+        "a-recipe-for-summer",
+        "the-fox-astronomer",
+        "the-woven-helmet",
+        "the-orchid-jewellery-house",
+        "the-bamboo-cloud-pavilion",
+        "the-jade-forest-pool",
+        "the-deep-sea-library",
+        "the-sourdough-counter",
+        "the-dream-repair-shop"
+      ]
+    },
+    {
+      "id": "lower-09",
+      "preview": "assets/canvas-atlas/lower-09-1x-4936a5bb08.webp",
+      "detail": "assets/canvas-atlas/lower-09-2x-dfac8cbc7e.webp",
+      "previewAvif": "assets/canvas-atlas/lower-09-1x-14937499e1.avif",
+      "detailAvif": "assets/canvas-atlas/lower-09-2x-e2d5de436e.avif",
+      "width": 555,
+      "height": 406,
+      "cases": [
+        "garden-after-dark",
+        "the-sugar-glass-garden",
+        "the-terracotta-weaver",
+        "paper-garden-festival",
+        "mountain-jasmine-tea",
+        "the-ruby-sunflower",
+        "the-flying-fish-tram",
+        "the-botanical-diving-bell",
+        "the-coral-ballet-stage",
+        "a-conversation-in-glass"
+      ]
+    },
+    {
+      "id": "lower-10",
+      "preview": "assets/canvas-atlas/lower-10-1x-dc6dcb170b.webp",
+      "detail": "assets/canvas-atlas/lower-10-2x-b5916fa544.webp",
+      "previewAvif": "assets/canvas-atlas/lower-10-1x-da13dbb145.avif",
+      "detailAvif": "assets/canvas-atlas/lower-10-2x-ea9269a72c.avif",
+      "width": 601,
+      "height": 420,
+      "cases": [
+        "screenprint-to-woodblock",
+        "lemon-riviera",
+        "the-iris-pocket-watch",
+        "flowers-at-blue-hour",
+        "a-library-of-leaves",
+        "the-coral-red-scooter",
+        "courier-wardrobe-composition",
+        "the-art-of-repair",
+        "the-orbital-control-room",
+        "the-moon-library-title-edit"
+      ]
+    },
+    {
+      "id": "lower-11",
+      "preview": "assets/canvas-atlas/lower-11-1x-ebbe08a69a.webp",
+      "detail": "assets/canvas-atlas/lower-11-2x-24b27c187a.webp",
+      "previewAvif": "assets/canvas-atlas/lower-11-1x-92081a1bd9.avif",
+      "detailAvif": "assets/canvas-atlas/lower-11-2x-befe96c428.avif",
+      "width": 618,
+      "height": 363,
+      "cases": [
+        "the-saffron-spice-market",
+        "the-ceramic-tide-pool",
+        "the-honey-coloured-library",
+        "the-silk-opera-robe",
+        "the-crystal-mailroom",
+        "four-materials-four-lights",
+        "the-raincoat-photographer",
+        "tomorrow-blackboard",
+        "the-tidal-container-port",
+        "the-jade-bird-programme"
+      ]
+    },
+    {
+      "id": "lower-12",
+      "preview": "assets/canvas-atlas/lower-12-1x-14449dfb34.webp",
+      "detail": "assets/canvas-atlas/lower-12-2x-6764ed9d25.webp",
+      "previewAvif": "assets/canvas-atlas/lower-12-1x-593e7d3125.avif",
+      "detailAvif": "assets/canvas-atlas/lower-12-2x-f9e50b7d45.avif",
+      "width": 584,
+      "height": 426,
+      "cases": [
+        "the-embroidered-paper-portrait",
+        "the-sunlit-souk",
+        "the-snow-globe-orchestra",
+        "the-weather-archive",
+        "the-greenhouse-after-rain",
+        "a-room-for-chinese-craft",
+        "the-saffron-harbour",
+        "the-ice-blue-trench",
+        "the-salt-road-caravan",
+        "the-dyers-courtyard"
+      ]
+    },
+    {
+      "id": "lower-13",
+      "preview": "assets/canvas-atlas/lower-13-1x-5ec51e4b33.webp",
+      "detail": "assets/canvas-atlas/lower-13-2x-55a5bfd638.webp",
+      "previewAvif": "assets/canvas-atlas/lower-13-1x-9470150a3c.avif",
+      "detailAvif": "assets/canvas-atlas/lower-13-2x-8e520ede71.avif",
+      "width": 578,
+      "height": 454,
+      "cases": [
+        "the-cut-paper-koi",
+        "the-tortoise-library",
+        "the-stained-glass-desert",
+        "moss-observatory",
+        "the-watchmakers-desk",
+        "the-porcelain-monsoon",
+        "the-silver-birch-room",
+        "the-starlight-concert",
+        "the-lantern-boat-festival",
+        "the-moonstone-perfume"
+      ]
+    },
+    {
+      "id": "lower-14",
+      "preview": "assets/canvas-atlas/lower-14-1x-0e6def0600.webp",
+      "detail": "assets/canvas-atlas/lower-14-2x-30b2eab8bc.webp",
+      "previewAvif": "assets/canvas-atlas/lower-14-1x-d278ce8e78.avif",
+      "detailAvif": "assets/canvas-atlas/lower-14-2x-152c920ae5.avif",
+      "width": 623,
+      "height": 500,
+      "cases": [
+        "accordion-book",
+        "the-latticed-courtyard",
+        "ceramic-workshop",
+        "woven-memory",
+        "the-potter-at-dawn",
+        "the-brass-star-theatre",
+        "sand-and-silver",
+        "after-the-rain-poster",
+        "the-river-pottery-school",
+        "the-lacemaker"
+      ]
+    }
+  ],
+  "items": {
+    "a-fold-for-spring": {
+      "group": "upper-00",
+      "id": "a-fold-for-spring",
+      "x": 2,
+      "y": 2,
+      "width": 160,
+      "height": 160
+    },
+    "snow-owl-at-dusk": {
+      "group": "upper-00",
+      "id": "snow-owl-at-dusk",
+      "x": 166,
+      "y": 2,
+      "width": 220,
+      "height": 160
+    },
+    "room-under-an-umbrella": {
+      "group": "upper-00",
+      "id": "room-under-an-umbrella",
+      "x": 390,
+      "y": 2,
+      "width": 107,
+      "height": 160
+    },
+    "the-red-paper-city": {
+      "group": "upper-00",
+      "id": "the-red-paper-city",
+      "x": 501,
+      "y": 2,
+      "width": 117,
+      "height": 161
+    },
+    "the-rain-dancer": {
+      "group": "upper-00",
+      "id": "the-rain-dancer",
+      "x": 2,
+      "y": 167,
+      "width": 125,
+      "height": 161
+    },
+    "a-dress-made-of-wind": {
+      "group": "upper-00",
+      "id": "a-dress-made-of-wind",
+      "x": 131,
+      "y": 167,
+      "width": 107,
+      "height": 160
+    },
+    "a-garden-after-the-machines": {
+      "group": "upper-01",
+      "id": "a-garden-after-the-machines",
+      "x": 2,
+      "y": 2,
+      "width": 117,
+      "height": 161
+    },
+    "the-city-that-weaves": {
+      "group": "upper-01",
+      "id": "the-city-that-weaves",
+      "x": 123,
+      "y": 2,
+      "width": 117,
+      "height": 161
+    },
+    "cherry-blossom-bus": {
+      "group": "upper-01",
+      "id": "cherry-blossom-bus",
+      "x": 244,
+      "y": 2,
+      "width": 240,
+      "height": 160
+    },
+    "the-lighthouse-in-the-squall": {
+      "group": "upper-01",
+      "id": "the-lighthouse-in-the-squall",
+      "x": 2,
+      "y": 167,
+      "width": 220,
+      "height": 160
+    },
+    "the-garden-of-light": {
+      "group": "upper-01",
+      "id": "the-garden-of-light",
+      "x": 226,
+      "y": 167,
+      "width": 117,
+      "height": 161
+    },
+    "the-jade-rain-pavilion": {
+      "group": "upper-01",
+      "id": "the-jade-rain-pavilion",
+      "x": 347,
+      "y": 167,
+      "width": 117,
+      "height": 161
+    },
+    "the-orchard-airship": {
+      "group": "upper-02",
+      "id": "the-orchard-airship",
+      "x": 2,
+      "y": 2,
+      "width": 117,
+      "height": 161
+    },
+    "the-woven-butterfly-garden": {
+      "group": "upper-02",
+      "id": "the-woven-butterfly-garden",
+      "x": 123,
+      "y": 2,
+      "width": 117,
+      "height": 161
+    },
+    "the-snowbound-orchard": {
+      "group": "upper-02",
+      "id": "the-snowbound-orchard",
+      "x": 244,
+      "y": 2,
+      "width": 220,
+      "height": 160
+    },
+    "the-lavender-coastal-train": {
+      "group": "upper-02",
+      "id": "the-lavender-coastal-train",
+      "x": 2,
+      "y": 167,
+      "width": 220,
+      "height": 160
+    },
+    "the-rainy-tram-window": {
+      "group": "upper-02",
+      "id": "the-rainy-tram-window",
+      "x": 226,
+      "y": 167,
+      "width": 220,
+      "height": 160
+    },
+    "the-azulejo-courtyard": {
+      "group": "upper-02",
+      "id": "the-azulejo-courtyard",
+      "x": 2,
+      "y": 331,
+      "width": 220,
+      "height": 160
+    },
+    "the-indigo-dyer": {
+      "group": "upper-03",
+      "id": "the-indigo-dyer",
+      "x": 2,
+      "y": 2,
+      "width": 220,
+      "height": 160
+    },
+    "the-silk-river-screen": {
+      "group": "upper-03",
+      "id": "the-silk-river-screen",
+      "x": 226,
+      "y": 2,
+      "width": 220,
+      "height": 160
+    },
+    "the-prism-espresso-machine": {
+      "group": "upper-03",
+      "id": "the-prism-espresso-machine",
+      "x": 2,
+      "y": 166,
+      "width": 220,
+      "height": 160
+    },
+    "the-marble-book-wave": {
+      "group": "upper-03",
+      "id": "the-marble-book-wave",
+      "x": 226,
+      "y": 166,
+      "width": 220,
+      "height": 160
+    },
+    "the-ochre-canyon-city": {
+      "group": "upper-03",
+      "id": "the-ochre-canyon-city",
+      "x": 2,
+      "y": 330,
+      "width": 220,
+      "height": 160
+    },
+    "the-knitted-satellite": {
+      "group": "upper-03",
+      "id": "the-knitted-satellite",
+      "x": 226,
+      "y": 330,
+      "width": 220,
+      "height": 160
+    },
+    "the-celestial-greenhouse": {
+      "group": "upper-04",
+      "id": "the-celestial-greenhouse",
+      "x": 2,
+      "y": 2,
+      "width": 220,
+      "height": 160
+    },
+    "the-solar-field-survey": {
+      "group": "lower-05",
+      "id": "the-solar-field-survey",
+      "x": 2,
+      "y": 2,
+      "width": 148,
+      "height": 108
+    },
+    "the-midnight-laundrette": {
+      "group": "lower-05",
+      "id": "the-midnight-laundrette",
+      "x": 154,
+      "y": 2,
+      "width": 195,
+      "height": 142
+    },
+    "the-night-train-letter": {
+      "group": "lower-05",
+      "id": "the-night-train-letter",
+      "x": 353,
+      "y": 2,
+      "width": 98,
+      "height": 135
+    },
+    "the-mountain-radio-room": {
+      "group": "lower-05",
+      "id": "the-mountain-radio-room",
+      "x": 455,
+      "y": 2,
+      "width": 98,
+      "height": 71
+    },
+    "the-indigo-night-kitchen": {
+      "group": "lower-05",
+      "id": "the-indigo-night-kitchen",
+      "x": 2,
+      "y": 148,
+      "width": 148,
+      "height": 108
+    },
+    "the-rainbow-glass-stair": {
+      "group": "lower-05",
+      "id": "the-rainbow-glass-stair",
+      "x": 154,
+      "y": 148,
+      "width": 98,
+      "height": 71
+    },
+    "the-couture-exhibition": {
+      "group": "lower-05",
+      "id": "the-couture-exhibition",
+      "x": 256,
+      "y": 148,
+      "width": 98,
+      "height": 71
+    },
+    "the-spring-flower-market": {
+      "group": "lower-05",
+      "id": "the-spring-flower-market",
+      "x": 358,
+      "y": 148,
+      "width": 148,
+      "height": 204
+    },
+    "the-polar-observation-camp": {
+      "group": "lower-05",
+      "id": "the-polar-observation-camp",
+      "x": 510,
+      "y": 148,
+      "width": 98,
+      "height": 71
+    },
+    "shadow-theatre": {
+      "group": "lower-05",
+      "id": "shadow-theatre",
+      "x": 2,
+      "y": 356,
+      "width": 98,
+      "height": 135
+    },
+    "a-table-for-four-seasons": {
+      "group": "lower-06",
+      "id": "a-table-for-four-seasons",
+      "x": 2,
+      "y": 2,
+      "width": 120,
+      "height": 165
+    },
+    "letters-made-of-rain": {
+      "group": "lower-06",
+      "id": "letters-made-of-rain",
+      "x": 126,
+      "y": 2,
+      "width": 192,
+      "height": 140
+    },
+    "the-orange-orchard-picnic": {
+      "group": "lower-06",
+      "id": "the-orange-orchard-picnic",
+      "x": 322,
+      "y": 2,
+      "width": 127,
+      "height": 92
+    },
+    "costume-in-motion": {
+      "group": "lower-06",
+      "id": "costume-in-motion",
+      "x": 453,
+      "y": 2,
+      "width": 66,
+      "height": 99
+    },
+    "an-invitation-to-the-stars": {
+      "group": "lower-06",
+      "id": "an-invitation-to-the-stars",
+      "x": 2,
+      "y": 171,
+      "width": 120,
+      "height": 165
+    },
+    "the-koi-mosaic-courtyard": {
+      "group": "lower-06",
+      "id": "the-koi-mosaic-courtyard",
+      "x": 126,
+      "y": 171,
+      "width": 127,
+      "height": 92
+    },
+    "the-lantern-maker-portrait": {
+      "group": "lower-06",
+      "id": "the-lantern-maker-portrait",
+      "x": 257,
+      "y": 171,
+      "width": 66,
+      "height": 91
+    },
+    "the-paper-night-market": {
+      "group": "lower-06",
+      "id": "the-paper-night-market",
+      "x": 327,
+      "y": 171,
+      "width": 120,
+      "height": 87
+    },
+    "the-coastal-gallop": {
+      "group": "lower-06",
+      "id": "the-coastal-gallop",
+      "x": 451,
+      "y": 171,
+      "width": 127,
+      "height": 92
+    },
+    "the-copper-rain-chain": {
+      "group": "lower-06",
+      "id": "the-copper-rain-chain",
+      "x": 2,
+      "y": 340,
+      "width": 66,
+      "height": 91
+    },
+    "the-solarpunk-canal": {
+      "group": "lower-07",
+      "id": "the-solarpunk-canal",
+      "x": 2,
+      "y": 2,
+      "width": 148,
+      "height": 108
+    },
+    "the-moonlit-tailor": {
+      "group": "lower-07",
+      "id": "the-moonlit-tailor",
+      "x": 331,
+      "y": 2,
+      "width": 71,
+      "height": 98
+    },
+    "the-sunflower-green-room": {
+      "group": "lower-07",
+      "id": "the-sunflower-green-room",
+      "x": 406,
+      "y": 2,
+      "width": 103,
+      "height": 75
+    },
+    "letters-made-of-thread": {
+      "group": "lower-07",
+      "id": "letters-made-of-thread",
+      "x": 2,
+      "y": 132,
+      "width": 148,
+      "height": 108
+    },
+    "a-letter-from-the-garden": {
+      "group": "lower-07",
+      "id": "a-letter-from-the-garden",
+      "x": 154,
+      "y": 132,
+      "width": 71,
+      "height": 98
+    },
+    "the-cloud-circus": {
+      "group": "lower-07",
+      "id": "the-cloud-circus",
+      "x": 229,
+      "y": 132,
+      "width": 103,
+      "height": 142
+    },
+    "a-workshop-made-of-colour": {
+      "group": "lower-07",
+      "id": "a-workshop-made-of-colour",
+      "x": 336,
+      "y": 132,
+      "width": 148,
+      "height": 204
+    },
+    "the-checkup-club": {
+      "group": "lower-07",
+      "id": "the-checkup-club",
+      "x": 488,
+      "y": 132,
+      "width": 71,
+      "height": 98
+    },
+    "the-turquoise-courtyard-model": {
+      "group": "lower-07",
+      "id": "the-turquoise-courtyard-model",
+      "x": 2,
+      "y": 340,
+      "width": 103,
+      "height": 75
+    },
+    "the-textile-confectioner": {
+      "group": "lower-08",
+      "id": "the-textile-confectioner",
+      "x": 2,
+      "y": 2,
+      "width": 120,
+      "height": 87
+    },
+    "a-recipe-for-summer": {
+      "group": "lower-08",
+      "id": "a-recipe-for-summer",
+      "x": 126,
+      "y": 2,
+      "width": 179,
+      "height": 179
+    },
+    "the-fox-astronomer": {
+      "group": "lower-08",
+      "id": "the-fox-astronomer",
+      "x": 309,
+      "y": 2,
+      "width": 109,
+      "height": 79
+    },
+    "the-woven-helmet": {
+      "group": "lower-08",
+      "id": "the-woven-helmet",
+      "x": 422,
+      "y": 2,
+      "width": 71,
+      "height": 71
+    },
+    "the-orchid-jewellery-house": {
+      "group": "lower-08",
+      "id": "the-orchid-jewellery-house",
+      "x": 497,
+      "y": 2,
+      "width": 120,
+      "height": 165
+    },
+    "the-bamboo-cloud-pavilion": {
+      "group": "lower-08",
+      "id": "the-bamboo-cloud-pavilion",
+      "x": 2,
+      "y": 185,
+      "width": 109,
+      "height": 79
+    },
+    "the-jade-forest-pool": {
+      "group": "lower-08",
+      "id": "the-jade-forest-pool",
+      "x": 115,
+      "y": 185,
+      "width": 71,
+      "height": 71
+    },
+    "the-deep-sea-library": {
+      "group": "lower-08",
+      "id": "the-deep-sea-library",
+      "x": 190,
+      "y": 185,
+      "width": 120,
+      "height": 165
+    },
+    "the-sourdough-counter": {
+      "group": "lower-08",
+      "id": "the-sourdough-counter",
+      "x": 314,
+      "y": 185,
+      "width": 109,
+      "height": 79
+    },
+    "the-dream-repair-shop": {
+      "group": "lower-08",
+      "id": "the-dream-repair-shop",
+      "x": 427,
+      "y": 185,
+      "width": 71,
+      "height": 98
+    },
+    "garden-after-dark": {
+      "group": "lower-09",
+      "id": "garden-after-dark",
+      "x": 2,
+      "y": 2,
+      "width": 135,
+      "height": 186
+    },
+    "the-sugar-glass-garden": {
+      "group": "lower-09",
+      "id": "the-sugar-glass-garden",
+      "x": 141,
+      "y": 2,
+      "width": 182,
+      "height": 132
+    },
+    "the-terracotta-weaver": {
+      "group": "lower-09",
+      "id": "the-terracotta-weaver",
+      "x": 327,
+      "y": 2,
+      "width": 82,
+      "height": 113
+    },
+    "paper-garden-festival": {
+      "group": "lower-09",
+      "id": "paper-garden-festival",
+      "x": 413,
+      "y": 2,
+      "width": 101,
+      "height": 139
+    },
+    "mountain-jasmine-tea": {
+      "group": "lower-09",
+      "id": "mountain-jasmine-tea",
+      "x": 2,
+      "y": 192,
+      "width": 135,
+      "height": 135
+    },
+    "the-ruby-sunflower": {
+      "group": "lower-09",
+      "id": "the-ruby-sunflower",
+      "x": 141,
+      "y": 192,
+      "width": 82,
+      "height": 113
+    },
+    "the-flying-fish-tram": {
+      "group": "lower-09",
+      "id": "the-flying-fish-tram",
+      "x": 227,
+      "y": 192,
+      "width": 101,
+      "height": 73
+    },
+    "the-botanical-diving-bell": {
+      "group": "lower-09",
+      "id": "the-botanical-diving-bell",
+      "x": 332,
+      "y": 192,
+      "width": 135,
+      "height": 98
+    },
+    "the-coral-ballet-stage": {
+      "group": "lower-09",
+      "id": "the-coral-ballet-stage",
+      "x": 471,
+      "y": 192,
+      "width": 82,
+      "height": 60
+    },
+    "a-conversation-in-glass": {
+      "group": "lower-09",
+      "id": "a-conversation-in-glass",
+      "x": 2,
+      "y": 331,
+      "width": 101,
+      "height": 73
+    },
+    "screenprint-to-woodblock": {
+      "group": "lower-10",
+      "id": "screenprint-to-woodblock",
+      "x": 2,
+      "y": 2,
+      "width": 137,
+      "height": 91
+    },
+    "lemon-riviera": {
+      "group": "lower-10",
+      "id": "lemon-riviera",
+      "x": 143,
+      "y": 2,
+      "width": 188,
+      "height": 125
+    },
+    "the-iris-pocket-watch": {
+      "group": "lower-10",
+      "id": "the-iris-pocket-watch",
+      "x": 335,
+      "y": 2,
+      "width": 119,
+      "height": 119
+    },
+    "flowers-at-blue-hour": {
+      "group": "lower-10",
+      "id": "flowers-at-blue-hour",
+      "x": 458,
+      "y": 2,
+      "width": 69,
+      "height": 95
+    },
+    "a-library-of-leaves": {
+      "group": "lower-10",
+      "id": "a-library-of-leaves",
+      "x": 2,
+      "y": 131,
+      "width": 137,
+      "height": 137
+    },
+    "the-coral-red-scooter": {
+      "group": "lower-10",
+      "id": "the-coral-red-scooter",
+      "x": 143,
+      "y": 131,
+      "width": 119,
+      "height": 87
+    },
+    "courier-wardrobe-composition": {
+      "group": "lower-10",
+      "id": "courier-wardrobe-composition",
+      "x": 266,
+      "y": 131,
+      "width": 69,
+      "height": 104
+    },
+    "the-art-of-repair": {
+      "group": "lower-10",
+      "id": "the-art-of-repair",
+      "x": 339,
+      "y": 131,
+      "width": 137,
+      "height": 188
+    },
+    "the-orbital-control-room": {
+      "group": "lower-10",
+      "id": "the-orbital-control-room",
+      "x": 480,
+      "y": 131,
+      "width": 119,
+      "height": 87
+    },
+    "the-moon-library-title-edit": {
+      "group": "lower-10",
+      "id": "the-moon-library-title-edit",
+      "x": 2,
+      "y": 323,
+      "width": 69,
+      "height": 95
+    },
+    "the-saffron-spice-market": {
+      "group": "lower-11",
+      "id": "the-saffron-spice-market",
+      "x": 2,
+      "y": 2,
+      "width": 148,
+      "height": 108
+    },
+    "the-ceramic-tide-pool": {
+      "group": "lower-11",
+      "id": "the-ceramic-tide-pool",
+      "x": 154,
+      "y": 2,
+      "width": 151,
+      "height": 151
+    },
+    "the-honey-coloured-library": {
+      "group": "lower-11",
+      "id": "the-honey-coloured-library",
+      "x": 309,
+      "y": 2,
+      "width": 86,
+      "height": 118
+    },
+    "the-silk-opera-robe": {
+      "group": "lower-11",
+      "id": "the-silk-opera-robe",
+      "x": 399,
+      "y": 2,
+      "width": 65,
+      "height": 89
+    },
+    "the-crystal-mailroom": {
+      "group": "lower-11",
+      "id": "the-crystal-mailroom",
+      "x": 468,
+      "y": 2,
+      "width": 148,
+      "height": 108
+    },
+    "four-materials-four-lights": {
+      "group": "lower-11",
+      "id": "four-materials-four-lights",
+      "x": 2,
+      "y": 157,
+      "width": 86,
+      "height": 86
+    },
+    "the-raincoat-photographer": {
+      "group": "lower-11",
+      "id": "the-raincoat-photographer",
+      "x": 92,
+      "y": 157,
+      "width": 65,
+      "height": 89
+    },
+    "tomorrow-blackboard": {
+      "group": "lower-11",
+      "id": "tomorrow-blackboard",
+      "x": 161,
+      "y": 157,
+      "width": 148,
+      "height": 204
+    },
+    "the-tidal-container-port": {
+      "group": "lower-11",
+      "id": "the-tidal-container-port",
+      "x": 313,
+      "y": 157,
+      "width": 86,
+      "height": 63
+    },
+    "the-embroidered-paper-portrait": {
+      "group": "lower-12",
+      "id": "the-embroidered-paper-portrait",
+      "x": 2,
+      "y": 2,
+      "width": 120,
+      "height": 165
+    },
+    "the-sunlit-souk": {
+      "group": "lower-12",
+      "id": "the-sunlit-souk",
+      "x": 126,
+      "y": 2,
+      "width": 224,
+      "height": 149
+    },
+    "the-snow-globe-orchestra": {
+      "group": "lower-12",
+      "id": "the-snow-globe-orchestra",
+      "x": 354,
+      "y": 2,
+      "width": 98,
+      "height": 98
+    },
+    "the-weather-archive": {
+      "group": "lower-12",
+      "id": "the-weather-archive",
+      "x": 456,
+      "y": 2,
+      "width": 126,
+      "height": 92
+    },
+    "the-greenhouse-after-rain": {
+      "group": "lower-12",
+      "id": "the-greenhouse-after-rain",
+      "x": 2,
+      "y": 171,
+      "width": 120,
+      "height": 87
+    },
+    "a-room-for-chinese-craft": {
+      "group": "lower-12",
+      "id": "a-room-for-chinese-craft",
+      "x": 126,
+      "y": 171,
+      "width": 98,
+      "height": 98
+    },
+    "the-saffron-harbour": {
+      "group": "lower-12",
+      "id": "the-saffron-harbour",
+      "x": 228,
+      "y": 171,
+      "width": 126,
+      "height": 92
+    },
+    "the-ice-blue-trench": {
+      "group": "lower-12",
+      "id": "the-ice-blue-trench",
+      "x": 358,
+      "y": 171,
+      "width": 120,
+      "height": 165
+    },
+    "the-salt-road-caravan": {
+      "group": "lower-12",
+      "id": "the-salt-road-caravan",
+      "x": 482,
+      "y": 171,
+      "width": 98,
+      "height": 71
+    },
+    "the-dyers-courtyard": {
+      "group": "lower-12",
+      "id": "the-dyers-courtyard",
+      "x": 2,
+      "y": 340,
+      "width": 126,
+      "height": 84
+    },
+    "the-cut-paper-koi": {
+      "group": "lower-13",
+      "id": "the-cut-paper-koi",
+      "x": 2,
+      "y": 2,
+      "width": 137,
+      "height": 137
+    },
+    "the-tortoise-library": {
+      "group": "lower-13",
+      "id": "the-tortoise-library",
+      "x": 143,
+      "y": 2,
+      "width": 184,
+      "height": 134
+    },
+    "the-stained-glass-desert": {
+      "group": "lower-13",
+      "id": "the-stained-glass-desert",
+      "x": 331,
+      "y": 2,
+      "width": 100,
+      "height": 138
+    },
+    "moss-observatory": {
+      "group": "lower-13",
+      "id": "moss-observatory",
+      "x": 435,
+      "y": 2,
+      "width": 84,
+      "height": 108
+    },
+    "the-watchmakers-desk": {
+      "group": "lower-13",
+      "id": "the-watchmakers-desk",
+      "x": 2,
+      "y": 144,
+      "width": 137,
+      "height": 91
+    },
+    "the-porcelain-monsoon": {
+      "group": "lower-13",
+      "id": "the-porcelain-monsoon",
+      "x": 143,
+      "y": 144,
+      "width": 100,
+      "height": 73
+    },
+    "the-silver-birch-room": {
+      "group": "lower-13",
+      "id": "the-silver-birch-room",
+      "x": 247,
+      "y": 144,
+      "width": 84,
+      "height": 61
+    },
+    "the-starlight-concert": {
+      "group": "lower-13",
+      "id": "the-starlight-concert",
+      "x": 335,
+      "y": 144,
+      "width": 137,
+      "height": 188
+    },
+    "the-lantern-boat-festival": {
+      "group": "lower-13",
+      "id": "the-lantern-boat-festival",
+      "x": 476,
+      "y": 144,
+      "width": 100,
+      "height": 73
+    },
+    "the-moonstone-perfume": {
+      "group": "lower-13",
+      "id": "the-moonstone-perfume",
+      "x": 2,
+      "y": 336,
+      "width": 84,
+      "height": 116
+    },
+    "accordion-book": {
+      "group": "lower-14",
+      "id": "accordion-book",
+      "x": 2,
+      "y": 2,
+      "width": 154,
+      "height": 103
+    },
+    "the-latticed-courtyard": {
+      "group": "lower-14",
+      "id": "the-latticed-courtyard",
+      "x": 160,
+      "y": 2,
+      "width": 191,
+      "height": 127
+    },
+    "ceramic-workshop": {
+      "group": "lower-14",
+      "id": "ceramic-workshop",
+      "x": 355,
+      "y": 2,
+      "width": 103,
+      "height": 142
+    },
+    "woven-memory": {
+      "group": "lower-14",
+      "id": "woven-memory",
+      "x": 462,
+      "y": 2,
+      "width": 89,
+      "height": 69
+    },
+    "the-potter-at-dawn": {
+      "group": "lower-14",
+      "id": "the-potter-at-dawn",
+      "x": 2,
+      "y": 148,
+      "width": 154,
+      "height": 103
+    },
+    "the-brass-star-theatre": {
+      "group": "lower-14",
+      "id": "the-brass-star-theatre",
+      "x": 160,
+      "y": 148,
+      "width": 103,
+      "height": 75
+    },
+    "sand-and-silver": {
+      "group": "lower-14",
+      "id": "sand-and-silver",
+      "x": 267,
+      "y": 148,
+      "width": 89,
+      "height": 89
+    },
+    "after-the-rain-poster": {
+      "group": "lower-14",
+      "id": "after-the-rain-poster",
+      "x": 360,
+      "y": 148,
+      "width": 154,
+      "height": 212
+    },
+    "the-river-pottery-school": {
+      "group": "lower-14",
+      "id": "the-river-pottery-school",
+      "x": 518,
+      "y": 148,
+      "width": 103,
+      "height": 75
+    },
+    "the-lacemaker": {
+      "group": "lower-14",
+      "id": "the-lacemaker",
+      "x": 2,
+      "y": 364,
+      "width": 89,
+      "height": 134
+    },
+    "wegen2-lettercutting": {
+      "group": "lower-07",
+      "id": "wegen2-lettercutting",
+      "x": 154,
+      "y": 2,
+      "width": 173,
+      "height": 126
+    },
+    "the-jade-bird-programme": {
+      "group": "lower-11",
+      "id": "the-jade-bird-programme",
+      "x": 403,
+      "y": 157,
+      "width": 65,
+      "height": 89
+    }
+  }
+}

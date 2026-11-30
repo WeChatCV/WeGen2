@@ -2,13 +2,13 @@
 
 Complete WeGen2 images and the exact prompts used to create or edit them. Display plates only arrange and resize these outputs; they do not retouch the generated content.
 
-[Back to the README](../README.md) · [Project page](https://zhuangshaobin.github.io/WeGen2/)
+[Back to the README](../README.md) · [Project page](https://wechatcv.github.io/WeGen2/)
 
 ## Cover
 
 ### A letter from the night train
 
-**Generated image** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-night-train-letter.webp)
+**Generated image** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-night-train-letter.webp)
 
 <details>
 <summary>Original generation prompt</summary>
@@ -19,7 +19,7 @@ Complete WeGen2 images and the exact prompts used to create or edit them. Displa
 
 ### The lantern boat festival
 
-**Generated image** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-lantern-boat-festival.webp)
+**Generated image** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-lantern-boat-festival.webp)
 
 <details>
 <summary>Original generation prompt</summary>
@@ -30,7 +30,7 @@ An exquisite wide illustration of a riverside lantern festival made entirely fro
 
 ### The embroidered paper portrait
 
-**Input** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-embroidered-paper-portrait-reference-01.webp)
+**Input** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-embroidered-paper-portrait-reference-01.webp)
 
 <details>
 <summary>Original generation prompt</summary>
@@ -39,7 +39,7 @@ A sophisticated editorial portrait assembled entirely from hand-cut colored pape
 
 </details>
 
-**Result** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-embroidered-paper-portrait.webp)
+**Result** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-embroidered-paper-portrait.webp)
 
 <details>
 <summary>Original edit prompt</summary>
@@ -52,7 +52,7 @@ Transform the entire image into a richly embroidered textile artwork while prese
 
 ### The midnight laundrette
 
-**Generated image** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-midnight-laundrette.webp)
+**Generated image** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-midnight-laundrette.webp)
 
 <details>
 <summary>Original generation prompt</summary>
@@ -63,7 +63,7 @@ An atmospheric cinematic still inside a neighbourhood laundrette after midnight.
 
 ### Snow owl at dusk
 
-**Generated image** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/snow-owl-at-dusk.webp)
+**Generated image** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/snow-owl-at-dusk.webp)
 
 <details>
 <summary>Original generation prompt</summary>
@@ -74,7 +74,7 @@ A magnificent wildlife photograph of one snowy owl flying toward the camera betw
 
 ### The spring flower market
 
-**Generated image** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-spring-flower-market.webp)
+**Generated image** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-spring-flower-market.webp)
 
 <details>
 <summary>Original generation prompt</summary>
@@ -85,7 +85,7 @@ A magnificent wildlife photograph of one snowy owl flying toward the camera betw
 
 ### The checkup club
 
-**Generated image** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-checkup-club-f7fd0b3de.webp)
+**Generated image** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-checkup-club-f7fd0b3de.webp)
 
 <details>
 <summary>Original generation prompt</summary>
@@ -96,7 +96,7 @@ A fresh, cheerful illustrated poster for a fictional community pet event. Three 
 
 ### The lighthouse in the squall
 
-**Generated image** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-lighthouse-in-the-squall.webp)
+**Generated image** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-lighthouse-in-the-squall.webp)
 
 <details>
 <summary>Original generation prompt</summary>
@@ -107,7 +107,7 @@ A fresh, cheerful illustrated poster for a fictional community pet event. Three 
 
 ### A garden inscription
 
-**Generated image** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/wegen2-lettercutting.webp)
+**Generated image** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/wegen2-lettercutting.webp)
 
 <details>
 <summary>Original generation prompt</summary>
@@ -120,7 +120,7 @@ An architectural detail photographed in the shade of an old garden wall. A long 
 
 ### From paint to print
 
-**Input** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/screenprint-to-woodblock-frame-01.webp)
+**Input** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/screenprint-to-woodblock-frame-01.webp)
 
 <details>
 <summary>Original generation prompt</summary>
@@ -129,7 +129,7 @@ A richly detailed gouache illustration of a red fox walking from left to right a
 
 </details>
 
-**Result** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/screenprint-to-woodblock.webp)
+**Result** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/screenprint-to-woodblock.webp)
 
 <details>
 <summary>Original edit prompt</summary>
@@ -142,7 +142,7 @@ Translate this exact composition into an exquisite two-color hand-carved linocut
 
 ### The couture exhibition
 
-**Input 1** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-couture-exhibition-reference-01.webp)
+**Input 1** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-couture-exhibition-reference-01.webp)
 
 <details>
 <summary>Original generation prompt</summary>
@@ -151,7 +151,7 @@ A remarkable high-fashion editorial portrait of one adult East Asian woman with 
 
 </details>
 
-**Input 2** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-couture-exhibition-reference-02.webp)
+**Input 2** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-couture-exhibition-reference-02.webp)
 
 <details>
 <summary>Original generation prompt</summary>
@@ -160,7 +160,7 @@ An editorial full-length photograph of one adult woman wearing an extraordinary 
 
 </details>
 
-**Result** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-couture-exhibition.webp)
+**Result** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-couture-exhibition.webp)
 
 <details>
 <summary>Original edit prompt</summary>
@@ -171,7 +171,7 @@ Create one high-end fashion exhibition photograph with TWO different adult women
 
 ### Virtual try-on
 
-One portrait and eight shopping pages guide the outfit. [Open the full-size photograph](assets/tryon-outfit-86fe0524ea3b.jpg) · [Explore the references](https://zhuangshaobin.github.io/WeGen2/#references)
+One portrait and eight shopping pages guide the outfit. [Open the full-size photograph](assets/tryon-outfit-86fe0524ea3b.jpg) · [Explore the references](https://wechatcv.github.io/WeGen2/#references)
 
 <details class="case-prompt"><summary>Original editing prompts</summary>
 <strong>1. Compose the outfit</strong><p lang="en">ONE SINGLE PHOTOGRAPH. Show only one woman, full body from head to shoes, filling the frame. Edit the woman in the first reference photo. Keep her exact identity, face, shoulder-length hair, body proportions, pose and apartment background. Dress her in ONE outfit assembled from all eight referenced products: an open off-white linen blazer, a tucked white crew-neck T-shirt, medium-blue wide straight jeans, a black belt with a silver rectangular buckle, white VEJA sneakers with pale beige V marks and cream soles, the burgundy shoulder bag with two front pockets hanging from her left shoulder, black oval sunglasses pushed onto her head, and a fine long gold necklace without a pendant over the T-shirt. The product references are shopping-page screenshots, not a composition to copy. Do not copy the shop models. Deliver a single natural full-body portrait of this ONE person, not a collage, grid, contact sheet, catalogue, comparison, website or multiple outfits. The second reference is a board of eight shopping pages. Read their products and combine them on the single person in photo 1; discard the board layout.</p>
@@ -185,7 +185,7 @@ One portrait and eight shopping pages guide the outfit. [Open the full-size phot
 
 ### The Jade Bird
 
-**Generated input** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-jade-bird-programme-original.webp)
+**Generated input** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-jade-bird-programme-original.webp)
 
 <details>
 <summary>Original generation prompt</summary>
@@ -194,7 +194,7 @@ A stunning Art Nouveau theatre playbill, flat vertical print filling the frame, 
 
 </details>
 
-**White peacock** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-jade-bird-programme-first-edit.webp)
+**White peacock** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-jade-bird-programme-first-edit.webp)
 
 <details>
 <summary>Original edit prompt</summary>
@@ -203,7 +203,7 @@ Replace the orange phoenix illustration with a white peacock with a long emerald
 
 </details>
 
-**Title and subtitle** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-jade-bird-programme-second-edit.webp)
+**Title and subtitle** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-jade-bird-programme-second-edit.webp)
 
 <details>
 <summary>Original edit prompt</summary>
@@ -212,7 +212,7 @@ On the upper ivory cartouche replace FIRE BIRD with “THE JADE BIRD”. Set the
 
 </details>
 
-**Venue and time** · [Open full image](https://zhuangshaobin.github.io/WeGen2/assets/gallery/the-jade-bird-programme.webp)
+**Venue and time** · [Open full image](https://wechatcv.github.io/WeGen2/assets/gallery/the-jade-bird-programme.webp)
 
 <details>
 <summary>Original edit prompt</summary>

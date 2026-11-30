@@ -1,4 +1,25 @@
 "use strict";
+const navigationToggle = document.querySelector(".nav-menu-toggle");
+const mainNavigation = document.querySelector("#site-navigation");
+function closeNavigation() {
+  navigationToggle.setAttribute("aria-expanded", "false");
+}
+navigationToggle.addEventListener("click", () => {
+  navigationToggle.setAttribute("aria-expanded", String(navigationToggle.getAttribute("aria-expanded") !== "true"));
+});
+mainNavigation.addEventListener("click", (event) => {
+  if (event.target.closest("a")) closeNavigation();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navigationToggle.getAttribute("aria-expanded") === "true") {
+    closeNavigation();
+    navigationToggle.focus();
+  }
+});
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".site-header")) closeNavigation();
+});
+matchMedia("(max-width: 760px)").addEventListener("change", closeNavigation);
 const imagePreviews = JSON.parse(document.querySelector("#preview-data").textContent);
 function setPreview(image, filename, sizes) {
   const preview = imagePreviews[filename];
@@ -207,22 +228,26 @@ function drawReference() {
     bh = (y1 - y0) * im.height;
   const startX = button.right - parent.left,
     startY = button.top - parent.top + button.height / 2;
-  const endX = im.left - parent.left + item.anchor[0] * im.width,
-    endY = im.top - parent.top + item.anchor[1] * im.height;
+  const endX = bx - 3,
+    endY = by + bh / 2;
   const middle = (startX + endX) / 2;
   const path = `M${startX},${startY} C${middle},${startY} ${middle},${endY} ${endX},${endY}`;
-  lineCanvas.append(svgNode("path", { d: path, fill: "none", stroke: "#ffffffdd", "stroke-width": 5, "stroke-linecap": "round" }));
-  lineCanvas.append(svgNode("path", { d: path, fill: "none", stroke: "#0db16e", "stroke-width": 2.2, "stroke-linecap": "round" }));
+  // On narrow screens the selected source and result outline communicate the
+  // relationship without drawing a line across the other reference images.
+  if (matchMedia("(min-width: 761px)").matches) {
+    lineCanvas.append(svgNode("path", { d: path, fill: "none", stroke: "#fafbf7df", "stroke-width": 4, "stroke-linecap": "round" }));
+    lineCanvas.append(svgNode("path", { d: path, fill: "none", stroke: "#16885a", "stroke-width": 1.5, "stroke-linecap": "round" }));
+  }
   lineCanvas.append(
     svgNode("rect", {
       x: bx - 3,
       y: by - 3,
       width: bw + 6,
       height: bh + 6,
-      rx: Math.min(15, bh / 3),
+      rx: Math.min(6, bh / 3),
       fill: "#0db16e0a",
       stroke: "#ffffffdf",
-      "stroke-width": 5,
+      "stroke-width": 4,
     })
   );
   lineCanvas.append(
@@ -231,13 +256,15 @@ function drawReference() {
       y: by - 3,
       width: bw + 6,
       height: bh + 6,
-      rx: Math.min(15, bh / 3),
+      rx: Math.min(6, bh / 3),
       fill: "none",
-      stroke: "#0db16e",
-      "stroke-width": 2.2,
+      stroke: "#16885a",
+      "stroke-width": 1.5,
     })
   );
-  lineCanvas.append(svgNode("circle", { cx: endX, cy: endY, r: 4, fill: "#0db16e", stroke: "white", "stroke-width": 2 }));
+  if (matchMedia("(min-width: 761px)").matches) {
+    lineCanvas.append(svgNode("circle", { cx: endX, cy: endY, r: 3, fill: "#16885a", stroke: "white", "stroke-width": 1.5 }));
+  }
 }
 function selectReference(id) {
   activeReference = id;
@@ -266,7 +293,7 @@ new ResizeObserver(drawReference).observe(stage);
 output.addEventListener("load", drawReference);
 
 const diagramStart =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" aria-hidden="true"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M1 1 6 4 1 7" fill="none" stroke="#51705c" stroke-width="1.5"/></marker></defs><g font-family="Manrope,Arial,Helvetica,sans-serif" fill="#073f32">';
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" aria-hidden="true"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M1 1 6 4 1 7" fill="none" stroke="#51705c" stroke-width="1.5"/></marker></defs><g style="font-family:var(--sans)" fill="#073f32">';
 const diagramEnd = "</g></svg>";
 const box = (x, y, w, h, label, fill = "#f8fcf5", stroke = "#b7cdb5", size = 17) =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="${fill}" stroke="${stroke}"/><text x="${x + w / 2}" y="${y + h / 2 + 6}" text-anchor="middle" font-size="${size}">${label}</text>`;

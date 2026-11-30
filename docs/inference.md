@@ -1,6 +1,6 @@
 # WeGen2 inference guide
 
-[English overview](../README.md) · [Project Page](https://zhuangshaobin.github.io/WeGen2/) · [Weights](https://huggingface.co/GrayShine/WeGen2) · [中文使用说明](usage.zh-CN.md)
+[English overview](https://github.com/WeChatCV/WeGen2) · [Project Page](https://wechatcv.github.io/WeGen2/) · [Weights](https://huggingface.co/GrayShine/WeGen2) · [中文使用说明](usage.zh-CN.md)
 
 ## Quick start
 
@@ -9,7 +9,7 @@
 Use Python 3.10 or later. Install matching builds of PyTorch and torchvision for your inference device, then install WeGen2 in the same environment. The code and weights currently require repository access.
 
 ```bash
-git clone https://github.com/zhuangshaobin/WeGen2.git
+git clone https://github.com/WeChatCV/WeGen2.git
 cd WeGen2
 python -m pip install -e .
 ```

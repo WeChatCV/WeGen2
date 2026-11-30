@@ -29,7 +29,7 @@ SCENE_INSTRUCTION = (
 def missing_model_message(folder):
     return (
         f"Prompt enhancer missing at {folder}. For the download command, see "
-        "https://github.com/zhuangshaobin/WeGen2/blob/main/docs/inference.md"
+        "https://github.com/WeChatCV/WeGen2/blob/main/docs/inference.md"
     )
 
 

@@ -1,8 +1,8 @@
 {
   "mediaPath": "assets/film-hls-v13/",
   "mirrors": [
-    "https://raw.githubusercontent.com/zhuangshaobin/zhuangshaobin.github.io/a87a9cecb04254174a29f72eea9f9a69af04b5b0/WeGen2/assets/film-hls-v13/",
-    "https://cdn.jsdelivr.net/gh/zhuangshaobin/zhuangshaobin.github.io@a87a9cecb04254174a29f72eea9f9a69af04b5b0/WeGen2/assets/film-hls-v13/"
+    "https://raw.githubusercontent.com/WeChatCV/WeGen2/ae42df45e2a524cc8adeaf6d599d644c6e43b1ab/docs/assets/film-hls-v13/",
+    "https://cdn.jsdelivr.net/gh/WeChatCV/WeGen2@ae42df45e2a524cc8adeaf6d599d644c6e43b1ab/docs/assets/film-hls-v13/"
   ],
   "library": "player/hls.light-1.7.4.min.js",
   "libraryFallback": "https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.light.min.js",
