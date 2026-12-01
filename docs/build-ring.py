@@ -1,10 +1,9 @@
 """Lay out the current full-frame artwork on a continuous printable ribbon."""
 import hashlib
 import json
-import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "assets/ring"
@@ -54,37 +53,68 @@ def make_texture(columns, works, length, full_width):
     return {"src": "assets/ring/" + name, "width": width, "height": height}
 
 
+def join_landscape(panel, overlap):
+    """Join the native edges through similar pixels so the river can wrap without mirroring."""
+    w, h = panel.size
+    period = w - overlap
+    left = panel.crop((0, 0, overlap, h))
+    right = panel.crop((period, 0, w, h))
+    a, b = left.filter(ImageFilter.GaussianBlur(2)).load(), right.filter(ImageFilter.GaussianBlur(2)).load()
+    # Leave space for the soft transition on either side of the join.
+    margin = 8
+    xs = range(margin, overlap - margin)
+    previous = [0] * overlap
+    parents = []
+    for y in range(h):
+        row = [float("inf")] * overlap
+        route = bytearray(overlap)
+        for x in xs:
+            step = min(range(max(margin, x - 1), min(overlap - margin, x + 2)),
+                       key=lambda i: previous[i] + 3 * abs(i - x))
+            row[x] = previous[step] + 3 * abs(step - x) + abs(a[x, y] - b[x, y])
+            route[x] = step - x + 1
+        previous = row
+        parents.append(route)
+    x = min(xs, key=lambda i: previous[i])
+    mask = Image.new("L", (overlap, h))
+    for y in range(h - 1, -1, -1):
+        mask.paste(255, (0, y, x + 1, y + 1))
+        x += parents[y][x] - 1
+    result = panel.crop((0, 0, period, h))
+    # Match broad ink washes over a wider band while keeping roofs and trees crisp.
+    soft_mask = mask.filter(ImageFilter.GaussianBlur(18))
+    sharp_mask = mask.filter(ImageFilter.GaussianBlur(3))
+    low_left = left.filter(ImageFilter.GaussianBlur(10))
+    low_right = right.filter(ImageFilter.GaussianBlur(10))
+    low = Image.composite(low_right, low_left, soft_mask)
+    joint = Image.composite(right, left, sharp_mask)
+    reference = Image.composite(low_right, low_left, sharp_mask)
+    high = ImageChops.subtract(joint, reference, offset=128)
+    result.paste(ImageChops.add(low, high, offset=-128), (0, 0))
+    return result
+
+
 def make_lining():
-    # Detail from the collection's embroidered river landscape, used as a
-    # two-ink print on the reverse. The outward gallery keeps its full frame.
     with Image.open(ROOT / "assets/gallery/the-silk-river-screen.webp") as im:
         w, h = im.size
-        crop = im.crop((round(.049*w), round(.267*h), round(.95*w), round(.788*h)))
-    relief = ImageOps.autocontrast(ImageOps.grayscale(crop), cutoff=1)
-    relief = relief.resize((880, 300), Image.Resampling.LANCZOS).filter(ImageFilter.UnsharpMask(2, 115, 2))
-    ink = ImageOps.colorize(relief, black="#27483e", white="#e1ddba", mid="#849889")
-    # Print the fine linework into the reverse once, so it follows the paper
-    # and doesn't require thousands of path segments on each animation frame.
-    detail = 2
-    plate = ink.resize((ink.width * detail, ink.height * detail), Image.Resampling.BICUBIC)
-    draw = ImageDraw.Draw(plate, "RGBA")
-    for n in range(-6, 47):
-        t = n / 40
-        points = []
-        for j in range(241):
-            a = math.pi * j / 240
-            wave = (.072 * math.sin(a * 5.5 + t * 4) * math.sin(a * 1.6 + t * 2)
-                    + .041 * math.sin(a * 11 - t * 4))
-            points.append((round(j * (plate.width - 1) / 240), round(plate.height * (t + wave))))
-        draw.line(points, fill=(240, 226, 165, 94 if n % 5 == 0 else 41), width=2)
-    ink = plate.resize(ink.size, Image.Resampling.LANCZOS)
-    loop = Image.new("RGB", (ink.width*2+6, ink.height))
-    loop.paste(ink);loop.paste(ImageOps.mirror(ink), (ink.width,0))
-    loop.paste(ink.crop((0,0,6,ink.height)), (ink.width*2,0))
+        panel = im.crop((round(.049*w), round(.275*h), round(.95*w), round(.767*h)))
+    tone = ImageOps.autocontrast(ImageOps.grayscale(panel), cutoff=0.5)
+    tone = tone.filter(ImageFilter.MedianFilter(3))
+    tone = join_landscape(tone, round(.242 * tone.width))
+    # Extend both edges before resampling and sharpening to maintain the wrap.
+    pad = 12
+    extended = Image.new("L", (tone.width + 2 * pad, tone.height))
+    extended.paste(tone, (pad, 0))
+    extended.paste(tone.crop((tone.width - pad, 0, tone.width, tone.height)), (0, 0))
+    extended.paste(tone.crop((0, 0, pad, tone.height)), (pad + tone.width, 0))
+    extended = extended.filter(ImageFilter.UnsharpMask(1.25, 105, 2))
+    tone = extended.resize((2048, 512), Image.Resampling.LANCZOS,
+                           box=(pad, 0, pad + tone.width, tone.height))
+    print_ink = ImageOps.colorize(tone, black="#173f34", mid="#839d87", white="#f1edd7")
     path = DEST / "lining.webp"
-    loop.save(path, quality=77, method=6)
+    print_ink.save(path, quality=86, method=6)
     name = "lining-" + hashlib.sha256(path.read_bytes()).hexdigest()[:10] + ".webp"
-    path.replace(DEST/name)
+    path.replace(DEST / name)
     return "assets/ring/" + name
 
 

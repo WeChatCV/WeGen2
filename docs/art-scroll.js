@@ -46,6 +46,10 @@
     frame = 0,
     lastTime = 0;
   let lining;
+  let motionPixelWidth = 2800;
+  let slowFrames = 0;
+  // Five impressions around the circumference keep the woven landscape near its native scale.
+  const liningRepeats = 5;
   const first = model.cells.findIndex((c) => c[0] === "a-fold-for-spring");
   let selected = Math.max(0, first);
   const centerOf = (i) => (model.cells[i][1] + model.cells[i][2]) / 2;
@@ -247,11 +251,11 @@
     c.save();
     c.clip(inner);
     if (lining) {
-      const period = lining.naturalWidth - 6;
+      const period = lining.naturalWidth;
       for (const strip of pose.reverse) {
         const { x, y, width, slope, offset, span } = strip;
-        const sx = wrap(offset - turn / tau) * period,
-          sw = span * period,
+        const sx = wrap((offset - turn / tau) * liningRepeats + 0.22) * period,
+          sw = span * liningRepeats * period,
           first = Math.min(sw, period - sx);
         c.save();
         c.transform(1, slope, 0, 1, x, y);
@@ -260,7 +264,7 @@
         if (first < sw) c.drawImage(lining, 0, 0, sw - first, lining.height, split, 0, width - split + 0.35, h);
         c.restore();
       }
-      c.globalAlpha = 0.28;
+      c.globalAlpha = 0.10;
       c.fillStyle = tint;
       c.fill(inner);
       c.globalAlpha = 1;
@@ -269,7 +273,7 @@
     c.setTransform(pose.scale, 0, 0, pose.scale, 0, 0);
     const fog = c.createLinearGradient(0, veil - 8, 0, veil + 82);
     fog.addColorStop(0, "rgba(252,253,250,.86)");
-    fog.addColorStop(1, "rgba(252,253,250,.12)");
+    fog.addColorStop(1, "rgba(252,253,250,.05)");
     c.fillStyle = fog;
     c.fillRect(0, 0, pose.w, pose.ch);
     c.restore();
@@ -278,7 +282,10 @@
     const w = stage.clientWidth,
       height = stage.clientHeight;
     if (!w || !height) return;
-    const scale = renderer ? Math.min(devicePixelRatio || 1, 2, 2800 / w) : Math.min(devicePixelRatio || 1, 1.5, 920 / w);
+    // Spend the extra pixels on close inspection. Retain the motion budget for continuous playback.
+    const movingWidth = Math.max(Math.min(w, 2800), motionPixelWidth);
+    const maxWidth = renderer ? (paused ? 3840 : movingWidth) : (paused ? 1440 : 920);
+    const scale = Math.min(devicePixelRatio || 1, renderer ? 2 : 1.5, maxWidth / w);
     const roll = -0.085;
     const tilt = (20 * Math.PI) / 180;
     const thickness = 1 / (arc * model.aspect),
@@ -441,6 +448,14 @@
     }
     if (!lastTime) lastTime = now;
     const dt = now - lastTime;
+    // On slower HiDPI devices only lower supersampling, never the native CSS resolution.
+    slowFrames = dt > 38 && dt < 200 ? slowFrames + 1 : 0;
+    const nativeWidth = Math.max(1440, Math.min(pose.w, 2800));
+    if (renderer && !paused && slowFrames >= 8 && canvas.width > nativeWidth + 1) {
+      motionPixelWidth = Math.max(nativeWidth, Math.floor(canvas.width * 0.8));
+      slowFrames = 0;
+      resize();
+    }
     if (dt > 0) {
       const seconds = Math.min(dt, 65) / 1000;
       const glide = Math.abs(speed) > 0.000012;
@@ -501,6 +516,7 @@
   }
   toggle.addEventListener("click", () => {
     paused = !paused;
+    if (ready) resize();
     speed = 0;
     note(-1);
     sync();
@@ -597,6 +613,7 @@
   stage.addEventListener("lostpointercapture", end);
   reduce.addEventListener("change", () => {
     paused = reduce.matches;
+    if (ready) resize();
     speed = 0;
     sync();
   });
@@ -674,7 +691,7 @@
       varying float screenY;
       uniform sampler2D prints, engraving;
       uniform vec2 tile;
-      uniform float blocks, gutter, angle, phase, arc, face, rim, height, veil, ink, liningScale;
+      uniform float blocks, gutter, angle, phase, arc, face, rim, height, veil, ink, liningRepeats;
       const vec3 paper = vec3(.9882,.9922,.9804);
       const float tau = 6.28318530718;
       void main() {
@@ -691,13 +708,13 @@
           col = mix(col,vec3(.59,.53,.4),.7*hem);
         } else {
           vec3 jade = mix(vec3(.22,.35,.29),vec3(.56,.65,.58),.5+.45*cos(3.5*x+.7));
-          float u = fract(.75-(a+angle)/tau)*liningScale;
+          float u = (.75-(a+angle)/tau)*liningRepeats + .22;
           vec3 drawing = texture2D(engraving,vec2(u,uv.y)).rgb;
-          col = mix(jade,drawing,.72*ink);
+          col = mix(jade,drawing,.9*ink);
         }
         if (face < .5) {
           float mist = 1.0-smoothstep(veil-8.0,veil+82.0,screenY);
-          col = mix(col,paper,.12+.74*mist);
+          col = mix(col,paper,.05+.81*mist);
         }
         gl_FragColor = vec4(col,1.0);
       }`;
@@ -717,7 +734,7 @@
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
     gl.useProgram(program);
     const uniform = Object.fromEntries(
-      "view origin bank radius height depth angle face rim veil prints engraving tile blocks gutter phase arc ink liningScale"
+      "view origin bank radius height depth angle face rim veil prints engraving tile blocks gutter phase arc ink liningRepeats"
         .split(" ")
         .map((name) => [name, gl.getUniformLocation(program, name)]),
     );
@@ -769,7 +786,11 @@
         }
         if (lining && lining !== lastLining) {
           upload(1, lining);
-          gl.uniform1f(uniform.liningScale, (lining.naturalWidth - 6) / lining.naturalWidth);
+          // The lining is power-of-two. Filter across its wrap and along the far curves.
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+          gl.generateMipmap(gl.TEXTURE_2D);
+          gl.uniform1f(uniform.liningRepeats, liningRepeats);
           gl.uniform1f(uniform.ink, 1);
           lastLining = lining;
         }
