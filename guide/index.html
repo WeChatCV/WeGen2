@@ -101,13 +101,13 @@
       <h1>WeGen2 inference guide</h1>
       <p>
         <a href="https://github.com/WeChatCV/WeGen2">English overview</a> · <a href="https://wechatcv.github.io/WeGen2/">Project Page</a> ·
-        <a href="https://huggingface.co/GrayShine/WeGen2">Weights</a> · <a href="zh/">中文使用说明</a>
+        <a href="https://github.com/WeChatCV/WeGen2#release-status">Release status</a> · <a href="zh/">中文使用说明</a>
       </p>
       <h2 id="quick-start">Quick start</h2>
       <h3 id="1-install">1. Install</h3>
       <p>
         Use Python 3.10 or later. Install matching builds of PyTorch and torchvision for your inference device, then install WeGen2 in the same
-        environment. The code and weights currently require repository access.
+        environment.
       </p>
       <pre><code class="language-bash">git clone https://github.com/WeChatCV/WeGen2.git
 cd WeGen2
@@ -115,11 +115,10 @@ python -m pip install -e .
 </code></pre>
       <h3 id="2-download-both-models">2. Download both models</h3>
       <p>
-        One download includes WeGen2 and <a href="https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct">Qwen3-VL-30B-A3B-Instruct</a>. The latter
+        The BF16 weights will be public after the paper is released. One download includes WeGen2 and <a href="https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct">Qwen3-VL-30B-A3B-Instruct</a>. The latter
         reads the request and its references, then supplies an instruction to WeGen2. Both models use BF16 weights.
       </p>
-      <pre><code class="language-bash">hf auth login
-hf download GrayShine/WeGen2 --local-dir ./weights/WeGen2
+      <pre><code class="language-bash">hf download GrayShine/WeGen2 --local-dir ./weights/WeGen2
 </code></pre>
       <p>The download puts the image model and its prompt enhancer in this layout:</p>
       <pre><code class="language-text">weights/WeGen2/
