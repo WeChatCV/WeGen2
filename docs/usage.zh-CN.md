@@ -1,18 +1,18 @@
 # WeGen2 使用说明
 
-[返回 README](https://github.com/WeChatCV/WeGen2) · [项目页](https://wechatcv.github.io/WeGen2/) · [模型仓库](https://huggingface.co/GrayShine/WeGen2)
+[返回 README](https://github.com/WeChatCV/WeGen2) · [项目页](https://wechatcv.github.io/WeGen2/) · [发布状态](https://github.com/WeChatCV/WeGen2#release-status)
 
-WeGen2 支持文生图、单图编辑、多图参考和多轮编辑。当前为私有预览，模型下载需要仓库访问权限。
+WeGen2 支持文生图、单图编辑、多图参考和多轮编辑。推理代码已公开，模型权重将在论文发布后开放下载。
 
 ## 环境与安装
 
-使用 Python 3.10 或更高版本。先安装适合推理设备且版本匹配的 PyTorch 和 torchvision，再安装 WeGen2。代码和权重目前都需要仓库访问权限。
+使用 Python 3.10 或更高版本。先安装适合推理设备且版本匹配的 PyTorch 和 torchvision，再安装 WeGen2。
 
 ```bash
 git clone https://github.com/WeChatCV/WeGen2.git
 cd WeGen2
 python -m pip install -e .
-hf auth login
+# 论文发布后下载权重
 hf download GrayShine/WeGen2 --local-dir ./weights/WeGen2
 ```
 

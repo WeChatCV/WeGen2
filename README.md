@@ -28,7 +28,7 @@
 
 <p align="center">
   <a href="https://wechatcv.github.io/WeGen2/"><img src="docs/assets/folio/nav-project-279bed4bc087.svg" width="120" height="40" alt="Project Page" /></a>
-  <a href="https://huggingface.co/GrayShine/WeGen2"><img src="docs/assets/folio/nav-weights-d99f9e90810f.svg" width="120" height="40" alt="Weights" /></a>
+  <a href="#release-status" title="Weights will be public after the paper is released"><img src="docs/assets/folio/nav-weights-d99f9e90810f.svg" width="120" height="40" alt="Weights — after paper release" /></a>
   <span title="The paper link will be added after release"><img src="docs/assets/folio/nav-paper-bb7221419ec9.svg" width="120" height="40" alt="Paper — coming soon" /></span>
   <a href="https://wechatcv.github.io/WeGen2/#film"><img src="docs/assets/folio/nav-film-5f601b69f949.svg" width="120" height="40" alt="Watch the film" /></a>
   <a href="docs/inference.md"><img src="docs/assets/folio/nav-guide-fb367ae00cb3.svg" width="120" height="40" alt="Inference guide" /></a>
@@ -129,10 +129,9 @@ cd WeGen2
 pip install -e .
 ```
 
-**02 · Download and create.** Download WeGen2 and its BF16 prompt enhancer together. [Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct) rewrites each image request in the user’s language, using the supplied references and recent edits. WeGen2 renders the resulting instruction.
+**02 · Download and create.** After the paper is released, the command below will download WeGen2 and its BF16 prompt enhancer together. [Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct) rewrites each image request in the user’s language, using the supplied references and recent edits. WeGen2 renders the resulting instruction.
 
 ```bash
-hf auth login
 hf download GrayShine/WeGen2 --local-dir ./weights/WeGen2
 ```
 
@@ -191,11 +190,12 @@ composed.save("composition.png")
 
 ## Release status
 
-WeGen2 is intended as a foundation for further research, adaptation, and community development. This repository contains the standalone inference implementation.
-
-| Project page                                                     | Code            | Weights and licensing                                                              |
-| :--------------------------------------------------------------- | :-------------- | :--------------------------------------------------------------------------------- |
-| [Publicly accessible ↗](https://wechatcv.github.io/WeGen2/) | Private preview | Private BF16 checkpoint; [Hugging Face ↗](https://huggingface.co/GrayShine/WeGen2) |
+| Resource | Availability |
+| --- | --- |
+| [Project page](https://wechatcv.github.io/WeGen2/) | Public |
+| [Inference code](https://github.com/WeChatCV/WeGen2) | Public |
+| Paper | Forthcoming |
+| BF16 model weights | Public after the paper is released |
 
 <details>
 <summary><b>About the examples</b></summary>

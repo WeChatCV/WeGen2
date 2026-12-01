@@ -1,6 +1,6 @@
 {
   "paper": null,
   "github": "https://github.com/WeChatCV/WeGen2",
-  "weights": "https://huggingface.co/GrayShine/WeGen2",
+  "weights": null,
   "project": "https://wechatcv.github.io/WeGen2/"
 }
