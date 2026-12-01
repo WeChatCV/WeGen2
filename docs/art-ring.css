@@ -1,20 +1,56 @@
-/* The paper is lit against the same off-white as the masthead. */
+/* Let the rear edge share the masthead, with the printed face in full colour below it. */
+.release-design .brand-hero {
+  width: 100%;
+  max-width: 1960px;
+}
+.release-design .brand-hero .hero-copy {
+  width: min(calc(100% - 2 * var(--gutter)), 1320px);
+  margin-inline: auto;
+  pointer-events: none;
+}
+.brand-hero .hero-copy :is(a, button, [role="button"]) {
+  pointer-events: auto;
+}
 .release-design .art-scroll.art-ring {
   width: 100%;
   left: auto;
-  margin: 0;
+  margin: clamp(-370px, -21vw, -150px) 0 0;
   overflow: visible;
-  background:
-    radial-gradient(ellipse at 52% 64%, #ebeee5 0, transparent 66%), linear-gradient(180deg, #fcfdfa 0%, #f8f9f3 60%, #fcfdfa 100%);
+  background: transparent;
 }
 .art-ring-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 2.03;
+  aspect-ratio: 1.66;
   isolation: isolate;
   touch-action: pan-y pinch-zoom;
   user-select: none;
   cursor: grab;
+}
+.art-ring-stage::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  top: var(--shadow-y, 82%);
+  width: 92%;
+  height: 18%;
+  transform: translateY(-50%) rotate(-2deg);
+  background: radial-gradient(ellipse closest-side, #23392f30, #334b3c16 55%, transparent);
+  pointer-events: none;
+}
+.release-design .art-ring .art-scroll-controls {
+  width: min(calc(100% - 2 * var(--gutter)), 1320px);
+  margin-inline: auto;
+}
+@media (max-width: 900px) {
+  .release-design .art-scroll.art-ring {
+    margin-top: clamp(-240px, -29vw, -170px);
+  }
+}
+@media (max-width: 600px) {
+  .release-design .art-scroll.art-ring {
+    margin-top: clamp(-132px, -30vw, -95px);
+  }
 }
 .art-ring-stage:active {
   cursor: grabbing;
@@ -186,4 +222,79 @@
 .art-ring.ring-fallback .ring-steps,
 .art-ring.ring-fallback [data-scroll-toggle] {
   display: none;
+}
+
+/* At phone widths the credit line sits on the reverse of the print. The
+   full affiliations and resource links follow the artwork at reading size. */
+@media (max-width: 900px) {
+  .release-design .brand-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .release-design .brand-hero :is(.hero-copy, .hero-introduction, .research-byline) {
+    display: contents;
+  }
+  .brand-hero :is(.hero-topline, #hero-title, .byline-names, .byline-affiliations, .byline-notes, .hero-under) {
+    grid-column: 1;
+    position: relative;
+    z-index: 2;
+    margin-inline: var(--gutter);
+  }
+  .release-design .brand-hero .hero-topline {
+    grid-row: 1;
+  }
+  .release-design .brand-hero #hero-title {
+    grid-row: 2;
+    margin: 0 var(--gutter);
+    padding: 0 0 14px;
+  }
+  .release-design .brand-hero .hero-wordmark {
+    width: min(76vw, 390px);
+    margin: 0 auto;
+  }
+  .release-design .brand-hero .byline-names {
+    grid-row: 3;
+    align-self: start;
+    margin: 0 auto;
+    width: calc(100% - 2 * var(--gutter));
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+  .release-design .brand-hero .byline-names > span {
+    margin-inline: 4px;
+  }
+  .release-design .brand-hero .art-ring {
+    grid-area: 3 / 1 / 5 / 2;
+    align-self: start;
+    margin-top: -43px;
+  }
+  .release-design .brand-hero .art-ring-stage {
+    aspect-ratio: 1.66;
+  }
+  .release-design .brand-hero .byline-affiliations {
+    grid-row: 5;
+    margin: 16px var(--gutter) 4px;
+    text-align: center;
+  }
+  .release-design .brand-hero .byline-notes {
+    grid-row: 6;
+    margin: 0 var(--gutter) 15px;
+    text-align: center;
+  }
+  .release-design .brand-hero .hero-under {
+    grid-row: 7;
+    display: block;
+    padding: 15px 0 0;
+    margin: 0 var(--gutter) 14px;
+    border-top: 1px solid var(--line);
+  }
+  .release-design .brand-hero .hero-resources {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .release-design .brand-hero .art-ring-stage {
+    aspect-ratio: 1.48;
+  }
 }

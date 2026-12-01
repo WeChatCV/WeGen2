@@ -4,14 +4,29 @@
   const root = document.querySelector(".art-ring");
   if (!root) return;
   const stage = root.querySelector(".art-ring-stage");
-  const canvas = stage.querySelector("canvas");
-  const ctx = canvas.getContext("2d");
+  const cpuCanvas = stage.querySelector("canvas");
+  let canvas = cpuCanvas;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) {
     root.classList.add("ring-fallback");
     root.querySelectorAll("[data-artwork]").forEach((button) => (button.tabIndex = 0));
     return;
   }
   const model = JSON.parse(root.querySelector(".ring-layout").textContent);
+  let renderer = makeGraphics();
+  if (renderer) {
+    const surface = renderer.surface;
+    surface.setAttribute("aria-hidden", "true");
+    cpuCanvas.replaceWith(surface);
+    canvas = surface;
+    surface.addEventListener("webglcontextlost", (e) => {
+      e.preventDefault();
+      surface.replaceWith(cpuCanvas);
+      canvas = cpuCanvas;
+      renderer = null;
+      resize();
+    });
+  }
   const buttons = [...root.querySelectorAll("[data-artwork]")];
   const tooltip = root.querySelector(".art-ring-title");
   const lifted = root.querySelector(".ring-lift"),
@@ -113,9 +128,13 @@
   }
   // A slight rise and fall along the circumference gives the sheet a loose,
   // continuous curl. The two sides meet at exactly the same silhouette.
+  // The complete gallery takes two revolutions. Both surfaces use this
+  // conversion for positive or negative travel, including across the seam.
+  const turnsPerGallery = 2;
+  const arc = 1 / (tau * turnsPerGallery);
   let turn = 0;
   function lift(a) {
-    const local = a + turn;
+    const local = a + (renderer ? turn : 0);
     return 0.049 * Math.sin(2 * local + 0.25) + 0.021 * Math.cos(3 * local - 0.68);
   }
   function centerY(a) {
@@ -167,63 +186,20 @@
       surface.resetTransform();
       surface.clearRect(0, 0, canvas.width, canvas.height);
     }
-    // A soft footprint seats the suspended paper in the light of the page.
-    b.save();
-    b.scale(scale, scale);
-    b.translate(pose.cx + r * 0.05, pose.cy + depth + h * 0.49);
-    b.rotate(-0.04);
-    b.scale(r * 0.99, r * 0.105);
-    const shadow = b.createRadialGradient(0, 0, 0, 0, 0, 1);
-    shadow.addColorStop(0, "rgba(25,45,32,.23)");
-    shadow.addColorStop(0.52, "rgba(41,61,44,.11)");
-    shadow.addColorStop(1, "rgba(54,69,42,0)");
-    b.fillStyle = shadow;
-    b.fillRect(-1, -1, 2, 2);
-    b.restore();
     position(b);
     position(f);
-    const inner = wall(h, false);
-    b.save();
-    b.clip(inner);
-    b.fillStyle = gradient(b, r, [
-      [0, "#293e34"],
-      [0.09, "#47695b"],
-      [0.3, "#94a899"],
-      [0.48, "#638876"],
-      [0.67, "#355e50"],
-      [0.89, "#1c4035"],
-      [1, "#587966"],
+    pose.inner = wall(h, false);
+    pose.tint = gradient(b, r, [
+      [0, "#4b6859"],
+      [0.42, "#95a69a"],
+      [1, "#365848"],
     ]);
-    b.fillRect(-r, -depth - h, 2 * r, 2 * (depth + h));
-    if (lining) {
-      const steps = 144,
-        period = lining.naturalWidth - 6;
-      const tint = b.fillStyle;
-      for (let j = 0; j < steps; j++) {
-        const a = 1.5 * Math.PI - (j * Math.PI) / steps,
-          next = a - Math.PI / steps;
-        const x = r * Math.sin(a),
-          width = r * Math.sin(next) - x;
-        const sx = wrap(j / (2 * steps) + turn / tau) * period;
-        const sw = period / (2 * steps),
-          first = Math.min(sw, period - sx);
-        b.save();
-        b.transform(1, (centerY(next) - centerY(a)) / width, 0, 1, x, centerY(a) - h / 2);
-        b.drawImage(lining, sx, 0, first, lining.height, 0, 0, (width * first) / sw + 0.45, h);
-        if (first < sw) b.drawImage(lining, 0, 0, sw - first, lining.height, (width * first) / sw, 0, width * (1 - first / sw) + 0.45, h);
-        b.restore();
-      }
-      b.globalAlpha = 0.55;
-      b.fillStyle = tint;
-      b.fillRect(-r, -depth - h, 2 * r, 2 * (depth + h));
-      b.globalAlpha = 1;
-    }
-    b.restore();
+    b.fillStyle = pose.tint;
+    b.fill(pose.inner);
     const front = wall(h, true);
     pose.front = front;
     // Underpainting also closes the subpixel joins between projected strips.
-    b.fillStyle = "#a1aa91";
-    b.fill(front);
+
     f.save();
     f.clip(front);
     f.fillStyle = gradient(f, r, [
@@ -265,15 +241,47 @@
       f.stroke();
     }
   }
+  function paintReverse() {
+    const { r, h, inner, tint, veil } = pose;
+    const c = ctx;
+    c.save();
+    c.clip(inner);
+    if (lining) {
+      const period = lining.naturalWidth - 6;
+      for (const strip of pose.reverse) {
+        const { x, y, width, slope, offset, span } = strip;
+        const sx = wrap(offset - turn / tau) * period,
+          sw = span * period,
+          first = Math.min(sw, period - sx);
+        c.save();
+        c.transform(1, slope, 0, 1, x, y);
+        const split = (width * first) / sw;
+        c.drawImage(lining, sx, 0, first, lining.height, 0, 0, split + 0.35, h);
+        if (first < sw) c.drawImage(lining, 0, 0, sw - first, lining.height, split, 0, width - split + 0.35, h);
+        c.restore();
+      }
+      c.globalAlpha = 0.28;
+      c.fillStyle = tint;
+      c.fill(inner);
+      c.globalAlpha = 1;
+    }
+    // Switch to screen coordinates while preserving the projected rear clip.
+    c.setTransform(pose.scale, 0, 0, pose.scale, 0, 0);
+    const fog = c.createLinearGradient(0, veil - 8, 0, veil + 82);
+    fog.addColorStop(0, "rgba(252,253,250,.86)");
+    fog.addColorStop(1, "rgba(252,253,250,.12)");
+    c.fillStyle = fog;
+    c.fillRect(0, 0, pose.w, pose.ch);
+    c.restore();
+  }
   function resize() {
     const w = stage.clientWidth,
       height = stage.clientHeight;
     if (!w || !height) return;
-    const scale = Math.min(window.devicePixelRatio || 1, 2, 2800 / w);
-    const mobile = w < 680,
-      roll = -0.105;
-    const tilt = ((mobile ? 21 : 17) * Math.PI) / 180;
-    const thickness = mobile ? 0.59 : 0.445,
+    const scale = renderer ? Math.min(devicePixelRatio || 1, 2, 2800 / w) : Math.min(devicePixelRatio || 1, 1.5, 920 / w);
+    const roll = -0.085;
+    const tilt = (20 * Math.PI) / 180;
+    const thickness = 1 / (arc * model.aspect),
       projectedHeight = thickness * Math.cos(tilt),
       bow = Math.sin(tilt);
     let low = Infinity,
@@ -288,29 +296,44 @@
       high = Math.max(high, center + projectedHeight / 2);
     }
     turn = previousTurn;
-    const r = Math.min(w * (mobile ? 0.476 : 0.463), (height * 0.88) / (high - low + 0.075));
+    const r = Math.min(w * 0.489, (height * 0.95) / (high - low + 0.04));
     const h = r * projectedHeight,
       depth = r * bow;
-    pose = { scale, r, h, depth, cx: w * 0.5, cy: height * 0.47 - (r * (low + high)) / 2, roll, arc: 1 / (thickness * model.aspect) };
+    const lastLine = document.querySelector(matchMedia("(max-width:900px)").matches ? ".byline-names" : ".byline-notes");
+    const veil = lastLine.getBoundingClientRect().bottom - stage.getBoundingClientRect().top;
+    pose = { w, ch: height, scale, r, h, depth, veil, cx: w * 0.5, cy: height * 0.48 - (r * (low + high)) / 2, roll, arc };
+    stage.style.setProperty("--shadow-y", pose.cy + depth + h * 0.49 + "px");
     canvas.width = Math.round(w * scale);
     canvas.height = Math.round(height * scale);
     backing = null;
-    updateShape(true);
+    if (!renderer) prepareProjection();
     paint();
     if (activePrint >= 0) positionPrint(activePrint);
     queueDetail();
   }
-  function updateShape(force = false) {
-    // Move the physical wave with the print. Within half a pixel the previous
-    // geometry is indistinguishable, so reuse its light and engraving layers.
-    const nextTurn = wrap(phase - centerOf(Math.max(0, first))) * tau * 2;
-    const delta = Math.abs(Math.atan2(Math.sin(nextTurn - turn), Math.cos(nextTurn - turn)));
-    const { r, scale } = pose;
-    if (!force && delta * r * 0.16 < 0.45) return;
-    turn = nextTurn;
-    // Narrow affine strips project a continuous texture, with extra samples
-    // near the silhouettes where a cylindrical print curves away most sharply.
-    const count = Math.max(128, Math.ceil(r * scale * 0.52));
+  function prepareProjection() {
+    // On 2D-only browsers the paper follows a fixed curved path. Sampling
+    // both printed faces every animation frame keeps their movement coupled.
+    const { r, h } = pose;
+    turn = 0;
+    const count = Math.max(72, Math.min(112, Math.ceil(r * 0.2)));
+    pose.reverse = [];
+    const backCount = Math.ceil(count * 0.55);
+    for (let j = 0; j < backCount; j++) {
+      const a = Math.PI * (1.5 - j / backCount),
+        next = a - Math.PI / backCount;
+      const x = r * Math.sin(a),
+        width = r * Math.sin(next) - x,
+        y = centerY(a);
+      pose.reverse.push({
+        x,
+        width,
+        y: y - h / 2,
+        slope: (centerY(next) - y) / width,
+        offset: j / (2 * backCount),
+        span: 1 / (2 * backCount),
+      });
+    }
     strips = [];
     for (let j = 0; j < count; j++) {
       const a = (j / count - 0.5) * Math.PI,
@@ -325,11 +348,18 @@
   }
   function paint() {
     if (!pose || !texture) return;
-    updateShape();
+    turn = (phase - centerOf(Math.max(0, first))) / arc;
+    if (renderer) {
+      renderer.draw();
+      return;
+    }
     ctx.resetTransform();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(backing, 0, 0);
     position(ctx);
+    paintReverse();
+    ctx.fillStyle = "#a1aa91";
+    ctx.fill(pose.front);
     const { h, scale } = pose;
     ctx.save();
     ctx.clip(pose.front);
@@ -368,7 +398,7 @@
       c.drawImage(image, p, i * (meta.height + 2 * p) + p, meta.width, meta.height, i * meta.width, 0, meta.width, meta.height);
     }
     c.drawImage(image, p, p, extra, meta.height, period, 0, extra, meta.height);
-    return { image: strip, period };
+    return { image: strip, packed: image, meta, period };
   }
   async function load(meta) {
     const image = new Image();
@@ -411,7 +441,7 @@
     }
     if (!lastTime) lastTime = now;
     const dt = now - lastTime;
-    if (dt >= 1000 / 31) {
+    if (dt > 0) {
       const seconds = Math.min(dt, 65) / 1000;
       const glide = Math.abs(speed) > 0.000012;
       phase = wrap(phase + (glide ? speed : 0.0063) * seconds);
@@ -433,7 +463,7 @@
     queueDetail();
   }
   function hit(event) {
-    if (!pose) return -1;
+    if (!pose || !ready) return -1;
     const box = stage.getBoundingClientRect(),
       { r, depth, h, roll, arc } = pose;
     const x = event.clientX - box.left - pose.cx,
@@ -496,7 +526,7 @@
     }),
   );
   stage.addEventListener("pointerenter", (e) => {
-    if (e.pointerType === "mouse") {
+    if (e.pointerType === "mouse" && hit(e) >= 0) {
       hovering = true;
       speed = 0;
       sync();
@@ -521,6 +551,11 @@
     if (!drag) {
       if (e.pointerType !== "mouse") return;
       const i = e.target.closest(".ring-lift") && activePrint >= 0 ? activePrint : hit(e);
+      if (hovering !== i >= 0) {
+        hovering = i >= 0;
+        if (hovering) speed = 0;
+        sync();
+      }
       stage.style.cursor = i >= 0 ? "pointer" : "grab";
       note(i);
       return;
@@ -567,7 +602,10 @@
   });
   document.addEventListener("visibilitychange", sync);
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  new ResizeObserver(resize).observe(stage);
+  const sizeObserver = new ResizeObserver(resize);
+  sizeObserver.observe(stage);
+  sizeObserver.observe(document.querySelector(".byline-names"));
+  sizeObserver.observe(document.querySelector(".hero-introduction"));
   const resolutionChanged = () => {
     resize();
     watchResolution();
@@ -588,10 +626,7 @@
     .decode()
     .then(() => {
       lining = engraving;
-      if (pose) {
-        makeMaterial();
-        paint();
-      }
+      if (pose) paint();
     })
     .catch(() => {});
   load(model.preview)
@@ -606,4 +641,155 @@
       root.classList.add("ring-fallback");
       buttons.forEach((b) => (b.tabIndex = 0));
     });
+  // Project the two paper surfaces from the same material angle. The back
+  // faces the reader from the inside, so its image coordinates are mirrored.
+  function makeGraphics() {
+    const surface = document.createElement("canvas");
+    const gl = surface.getContext("webgl", { alpha: true, antialias: true, depth: false, stencil: false });
+    if (
+      !gl ||
+      gl.getParameter(gl.MAX_TEXTURE_SIZE) <
+        Math.max(model.detail.width + model.gutter * 2, (model.detail.height + model.gutter * 2) * model.blocks)
+    )
+      return null;
+    const vertex = `
+      attribute vec2 edge;
+      uniform vec2 view, origin, bank;
+      uniform float radius, height, depth, angle, face, rim;
+      varying vec2 uv;
+      varying float screenY;
+      void main() {
+        float a = edge.x, local = a + angle;
+        float wave = .049 * sin(2.0*local+.25) + .021 * cos(3.0*local-.68);
+        float radial = 1.0 - rim * edge.y * .012;
+        vec2 p = vec2(radius * sin(a) * radial, depth * cos(a) * radial + radius * wave + height * (mix(edge.y,0.0,rim)-.5));
+        p = origin + vec2(bank.x*p.x-bank.y*p.y,bank.y*p.x+bank.x*p.y);
+        screenY = p.y;
+        gl_Position = vec4(2.0*p.x/view.x-1.0,1.0-2.0*p.y/view.y,0.0,1.0);
+        uv = edge;
+      }`;
+    const fragment = `
+      precision highp float;
+      varying vec2 uv;
+      varying float screenY;
+      uniform sampler2D prints, engraving;
+      uniform vec2 tile;
+      uniform float blocks, gutter, angle, phase, arc, face, rim, height, veil, ink, liningScale;
+      const vec3 paper = vec3(.9882,.9922,.9804);
+      const float tau = 6.28318530718;
+      void main() {
+        float a = uv.x, x = sin(a);
+        vec3 col;
+        if (rim > .5) {
+          col = mix(vec3(.58,.51,.36), vec3(.99,.95,.79), .55+.4*cos(3.3*x-.8));
+        } else if (face > .5) {
+          float u = fract(phase + a*arc)*blocks;
+          vec2 coord = vec2(gutter+fract(u)*tile.x, floor(u)*(tile.y+2.0*gutter)+gutter+uv.y*tile.y);
+          col = texture2D(prints, coord/vec2(tile.x+2.0*gutter,(tile.y+2.0*gutter)*blocks)).rgb;
+          col = mix(col,vec3(.065,.14,.11),smoothstep(.69,1.,abs(x))*.46);
+          float hem = 1.0-smoothstep(.0,1.3,(1.0-uv.y)*height);
+          col = mix(col,vec3(.59,.53,.4),.7*hem);
+        } else {
+          vec3 jade = mix(vec3(.22,.35,.29),vec3(.56,.65,.58),.5+.45*cos(3.5*x+.7));
+          float u = fract(.75-(a+angle)/tau)*liningScale;
+          vec3 drawing = texture2D(engraving,vec2(u,uv.y)).rgb;
+          col = mix(jade,drawing,.72*ink);
+        }
+        if (face < .5) {
+          float mist = 1.0-smoothstep(veil-8.0,veil+82.0,screenY);
+          col = mix(col,paper,.12+.74*mist);
+        }
+        gl_FragColor = vec4(col,1.0);
+      }`;
+    const program = gl.createProgram();
+    for (const [type, source] of [
+      [gl.VERTEX_SHADER, vertex],
+      [gl.FRAGMENT_SHADER, fragment],
+    ]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return null;
+      gl.attachShader(program, shader);
+      gl.deleteShader(shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+    gl.useProgram(program);
+    const uniform = Object.fromEntries(
+      "view origin bank radius height depth angle face rim veil prints engraving tile blocks gutter phase arc ink liningScale"
+        .split(" ")
+        .map((name) => [name, gl.getUniformLocation(program, name)]),
+    );
+    const vertices = [],
+      segments = 192;
+    for (const back of [true, false]) {
+      for (let i = 0; i <= segments; i++) {
+        const a = back ? Math.PI * (1.5 - i / segments) : Math.PI * (i / segments - 0.5);
+        vertices.push(a, 0, a, 1);
+      }
+    }
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+    const edge = gl.getAttribLocation(program, "edge");
+    gl.enableVertexAttribArray(edge);
+    gl.vertexAttribPointer(edge, 2, gl.FLOAT, false, 0, 0);
+    const textures = [0, 1].map((unit) => {
+      const image = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, image);
+      for (const [p, v] of [
+        [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
+        [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+        [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+        [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+      ])
+        gl.texParameteri(gl.TEXTURE_2D, p, v);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([110, 138, 122, 255]));
+      return image;
+    });
+    gl.uniform1i(uniform.prints, 0);
+    gl.uniform1i(uniform.engraving, 1);
+    gl.uniform1f(uniform.blocks, model.blocks);
+    gl.uniform1f(uniform.gutter, model.gutter);
+    let lastPrint, lastLining;
+    function upload(unit, source) {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, textures[unit]);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    }
+    return {
+      surface,
+      draw() {
+        if (texture !== lastPrint) {
+          upload(0, texture.packed);
+          gl.uniform2f(uniform.tile, texture.meta.width, texture.meta.height);
+          lastPrint = texture;
+        }
+        if (lining && lining !== lastLining) {
+          upload(1, lining);
+          gl.uniform1f(uniform.liningScale, (lining.naturalWidth - 6) / lining.naturalWidth);
+          gl.uniform1f(uniform.ink, 1);
+          lastLining = lining;
+        }
+        const { w, ch, r, cx, cy, h, depth, roll, veil, arc } = pose;
+        gl.viewport(0, 0, surface.width, surface.height);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(uniform.view, w, ch);
+        gl.uniform2f(uniform.origin, cx, cy);
+        gl.uniform2f(uniform.bank, Math.cos(roll), Math.sin(roll));
+        for (const [name, value] of Object.entries({ radius: r, height: h, depth, angle: turn, phase, arc, veil }))
+          gl.uniform1f(uniform[name], value);
+        const count = (segments + 1) * 2;
+        for (const face of [0, 1]) {
+          gl.uniform1f(uniform.face, face);
+          for (const rim of [0, 1]) {
+            gl.uniform1f(uniform.rim, rim);
+            gl.drawArrays(gl.TRIANGLE_STRIP, face * count, count);
+          }
+        }
+      },
+    };
+  }
 })();
