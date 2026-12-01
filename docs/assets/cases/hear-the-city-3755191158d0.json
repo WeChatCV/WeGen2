@@ -1,0 +1,13 @@
+{
+  "id": "hear-the-city",
+  "title": "Hear the city",
+  "task": "Text & layout",
+  "width": 1024,
+  "height": 1408,
+  "alt": "An indigo and vermilion staircase crosses the folds of a Chinese sound museum programme above three columns of type.",
+  "description": "A sound exhibition unfolds across a staircase, suspended brass instruments and three listening notes for morning, afternoon and night.",
+  "preserveLayout": true,
+  "featured": false,
+  "prompt": "设计一张声音博物馆的中文展览折页，正面正视，平整完整。上半部以深靛蓝与朱砂红表现楼梯、黄铜拾音筒和悬吊音叉，三条不同的波形细线沿着楼梯蜿蜒。下半部像瑞士编辑设计一样排成三栏，字要足够大。主标题“听见一座城”，副标题“城市声音档案展”。三个栏题依次为“清晨”“午后”“入夜”；对应说明分别为“第一班电车从桥上经过。”“修琴师轻轻拨动琴弦。”“晚风穿过空荡的站台。”底部两行“声音博物馆”“周六开放”。全图仅有这些文字，汉字每个笔画清楚。",
+  "asset": "hear-the-city-5eabe89f38"
+}

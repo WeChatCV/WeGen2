@@ -1,0 +1,13 @@
+{
+  "id": "the-paper-tide-theatre",
+  "title": "The paper tide theatre",
+  "task": "Text & layout",
+  "width": 1024,
+  "height": 1408,
+  "alt": "A dark-blue paper theatre opens onto breaking waves and a vermilion sun, framed by four lines of Chinese exhibition lettering.",
+  "description": "The seats of a seaside theatre curve around a red sun and breaking waves. Four lines of Chinese type share the page with the print.",
+  "preserveLayout": true,
+  "featured": false,
+  "prompt": "精美的当代版画展主视觉。墨蓝、象牙白和少量朱红，层层纸张切出一座临海小剧场：弧形台阶走入海浪，观众席像年轮，红色太阳嵌在浪尖之间，海鸟的剪影穿过圆形舞台口。让形状交叠、细线和纸缘阴影都有考究。字要和画面一起构图。用整洁的大号印刷字体，恰好四行：“纸上潮声”“听海，也听纸的回响。”“版画艺术展”“周五至周日”。除此之外，整张海报只用图形和留白。",
+  "asset": "the-paper-tide-theatre-fd39857fc8"
+}

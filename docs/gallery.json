@@ -441,17 +441,17 @@
     "prompt": "A richly designed Chinese printmaking exhibition poster. Layered woodcut flowers, sculptural ink rollers, intricately carved wooden blocks, colorful printed paper, a small tabletop printing press and delicate leaves form a sophisticated dimensional frame around a clean ivory central space. Coral red, deep green, indigo and warm gold, exquisite visible paper and carved wood textures, precise beautiful shadows, mature contemporary craft design. A large title and three clearly separated paragraphs use crisp Chinese lettering in the clean central space. The surrounding illustration and typography form one integrated finished design.\nThe complete text on the page reads: “颜色的手艺” “让想象，在纸上留下痕迹” “一场关于版画与手工的展览” “从一条线开始” “认识手中的刻刀，寻找自己的节奏。” “让颜色相遇” “层层叠印之间，看见新的可能。” “把作品带回家” “用一张亲手印的画，记住今天的快乐。” “周末版画工作坊” “河岸工作室 · 欢迎参加”. Render only this quoted copy, with natural line breaks and clear, correct lettering. No extra words."
   },
   {
-    "id": "a-table-for-four-seasons",
-    "title": "A table for four seasons",
+    "id": "hear-the-city",
+    "title": "Hear the city",
     "task": "Text & layout",
     "width": 1024,
     "height": 1408,
-    "alt": "Eleven groups of Chinese exhibition copy sit between a strawberry tart, citrus fruit and blue-and-white porcelain.",
-    "description": "A food exhibition programme features eleven groups of Chinese copy on cream printed cards.",
+    "alt": "An indigo and vermilion staircase crosses the folds of a Chinese sound museum programme above three columns of type.",
+    "description": "A sound exhibition unfolds across a staircase, suspended brass instruments and three listening notes for morning, afternoon and night.",
     "preserveLayout": true,
     "featured": false,
-    "prompt": "纸雕美食文化展海报。用层层叠起的彩色纸张做出草莓塔、热汤、橙子树枝、茶叶和青花餐具，摆在米白底纸四周。中央有三段清晰展签，一行一句地排字。文本必须精确为“把四季端上餐桌”“一日三餐，也有值得收藏的风景”“一场关于食物与生活的展览”“寻找新鲜”“沿着季节的脚步，发现今天的味道。”“认真烹调”“把简单的食材，变成温暖的一餐。”“慢慢分享”“留一点时间，和喜欢的人坐在一起。”“食物文化与设计展”“周末十点至十八点”。自然的纸条阴影，精心控制字距和留白，清晰印刷体，除了引号里的内容没有其他字。",
-    "asset": "a-table-for-four-seasons-6979004ff"
+    "prompt": "设计一张声音博物馆的中文展览折页，正面正视，平整完整。上半部以深靛蓝与朱砂红表现楼梯、黄铜拾音筒和悬吊音叉，三条不同的波形细线沿着楼梯蜿蜒。下半部像瑞士编辑设计一样排成三栏，字要足够大。主标题“听见一座城”，副标题“城市声音档案展”。三个栏题依次为“清晨”“午后”“入夜”；对应说明分别为“第一班电车从桥上经过。”“修琴师轻轻拨动琴弦。”“晚风穿过空荡的站台。”底部两行“声音博物馆”“周六开放”。全图仅有这些文字，汉字每个笔画清楚。",
+    "asset": "hear-the-city-5eabe89f38"
   },
   {
     "id": "the-jade-rain-pavilion",
@@ -1800,5 +1800,44 @@
     "prompt": "一张壮丽、自然的旅行纪实摄影，夕阳下的盐湖边缘，一支骆驼商队沿着蜿蜒的小路缓缓前行。前景可见几头完整的驮载织物行李的骆驼和步行的牵驼人，动物腿部、绳索与人物身体结构合理，不重叠融合。浅水镜面映出天空和商队，远处赭红色山脉与雪白盐壳交错。空间开阔但细节丰富，真实材质，温暖琥珀与淡青色调，无文字，无品牌标志。",
     "preserveLayout": true,
     "featured": false
+  },
+  {
+    "id": "the-paper-tide-theatre",
+    "title": "The paper tide theatre",
+    "task": "Text & layout",
+    "width": 1024,
+    "height": 1408,
+    "alt": "A dark-blue paper theatre opens onto breaking waves and a vermilion sun, framed by four lines of Chinese exhibition lettering.",
+    "description": "The seats of a seaside theatre curve around a red sun and breaking waves. Four lines of Chinese type share the page with the print.",
+    "preserveLayout": true,
+    "featured": false,
+    "prompt": "精美的当代版画展主视觉。墨蓝、象牙白和少量朱红，层层纸张切出一座临海小剧场：弧形台阶走入海浪，观众席像年轮，红色太阳嵌在浪尖之间，海鸟的剪影穿过圆形舞台口。让形状交叠、细线和纸缘阴影都有考究。字要和画面一起构图。用整洁的大号印刷字体，恰好四行：“纸上潮声”“听海，也听纸的回响。”“版画艺术展”“周五至周日”。除此之外，整张海报只用图形和留白。",
+    "asset": "the-paper-tide-theatre-fd39857fc8"
+  },
+  {
+    "id": "the-glassblowers-medusa",
+    "title": "The glassblower’s medusa",
+    "task": "Text to image",
+    "width": 1024,
+    "height": 1408,
+    "alt": "A lavender glass jellyfish hangs from a fine thread beneath a clear bell jar, with an amber furnace glowing on the left.",
+    "description": "Fine strands of blown glass curl inside a bell jar. The purple glass and the furnace beyond it cast two distinct colours of light across the workbench.",
+    "preserveLayout": true,
+    "featured": false,
+    "prompt": "An old glassblower’s worktable with a finished art-glass jellyfish suspended inside one tall clear bell jar. The domed lavender jellyfish bell trails many hair-fine blown-glass tentacles, visibly attached and curling into an intricate illuminated tangle. The complete bell jar sits on a brass ring on a dark wooden base. Copper pliers lie on the table outside it, and ruby furnace light from the workshop falls across the wood from the left. Contemporary craft exhibition photography, deep violet, amber and clear glass, sharp but elegant, no letters, no logos.",
+    "asset": "the-glassblowers-medusa-8618819192"
+  },
+  {
+    "id": "a-mountain-in-a-music-box",
+    "title": "Mountains in a music box",
+    "task": "Text to image",
+    "width": 1408,
+    "height": 1024,
+    "alt": "Painted paper peaks rise inside an open walnut music box beneath a silver moon. A brass cylinder, comb and hand crank sit at the front and right.",
+    "description": "A miniature mountain stage is built into a hand-cranked music box. The exposed cylinder and comb sit below the paper scenery.",
+    "preserveLayout": true,
+    "featured": false,
+    "prompt": "A close product photograph of an open dark-walnut mechanical music box on a cherry-red lacquer table. Inside the box a stage of intricately painted paper mountains rises beneath a small silver moon on a wire. In the open front the brass pin barrel and a row of tuned steel teeth are visible, and a small connected crank projects from the right side of the box. Amber sidelight, restrained stagecraft, rich layered detail, no people, no writing. Show the complete box with its raised lid.",
+    "asset": "a-mountain-in-a-music-box-a493e0352b"
   }
 ]
