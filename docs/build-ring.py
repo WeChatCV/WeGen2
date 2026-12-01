@@ -15,7 +15,7 @@ def read(name):
     return json.loads((ROOT / name).read_text())
 
 
-def make_texture(columns, works, length, full_width):
+def make_panorama(columns, works, length, full_width):
     height = round(full_width / length)
     paper = Image.new("RGB", (full_width, height))
     for x, width, cells in columns:
@@ -28,6 +28,40 @@ def make_texture(columns, works, length, full_width):
             with Image.open(source) as img:
                 frame = img.convert("RGB").resize((right - left, end - top), Image.Resampling.LANCZOS)
             paper.paste(frame, (left, top))
+    return paper
+
+
+def make_pages(columns, works, length, width):
+    """Cut native artwork into individually fetchable sections of the front face."""
+    count = 16
+    paper = make_panorama(columns, works, length, count * width)
+    height = paper.height
+    paths = []
+    for index in range(count):
+        start = index * width
+        section = Image.new("RGB", (width + 2 * GUTTER, height + 2 * GUTTER))
+        section.paste(paper.crop((start, 0, start + width, height)), (GUTTER, GUTTER))
+        for gutter_x in range(GUTTER):
+            for dest, source in [(gutter_x, start - GUTTER + gutter_x),
+                                 (GUTTER + width + gutter_x, start + width + gutter_x)]:
+                x = source % paper.width
+                section.paste(paper.crop((x, 0, x + 1, height)), (dest, GUTTER))
+        for y in range(GUTTER):
+            section.paste(section.crop((0, GUTTER, section.width, GUTTER + 1)), (0, y))
+            section.paste(section.crop((0, GUTTER + height - 1, section.width, GUTTER + height)),
+                          (0, GUTTER + height + y))
+        tmp = DEST / f"front-{width}-{index:02d}.webp"
+        section.save(tmp, quality=91, method=5)
+        digest = hashlib.sha256(tmp.read_bytes()).hexdigest()[:10]
+        name = f"front-{width}-{index:02d}-{digest}.webp"
+        tmp.replace(DEST / name)
+        paths.append("assets/ring/" + name)
+    return {"width": width, "height": height, "urls": paths}
+
+
+def make_texture(columns, works, length, full_width):
+    paper = make_panorama(columns, works, length, full_width)
+    height = paper.height
     # Four short rows fit older GPUs. Duplicate neighboring texels on every
     # side so interpolation across a fold or the closing seam is continuous.
     width = full_width // BLOCKS
@@ -154,7 +188,7 @@ def main():
     ]
     manifest = {"aspect": round(length, 8), "blocks": BLOCKS, "gutter": GUTTER,
                 "preview": make_texture(columns, works, length, 3072),
-                "detail": make_texture(columns, works, length, 8192), "lining": make_lining(), "cells": layouts}
+                "pages": [make_pages(columns, works, length, width) for width in (768, 1024, 1536)], "lining": make_lining(), "cells": layouts}
     (ROOT / "ring-layout.json").write_text(json.dumps(manifest, separators=(",", ":")) + "\n")
 
 

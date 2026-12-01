@@ -47,6 +47,7 @@
     lastTime = 0;
   let lining;
   let motionPixelWidth = 2800;
+  let softwarePixelWidth = 1440;
   let slowFrames = 0;
   // Five impressions around the circumference keep the woven landscape near its native scale.
   const liningRepeats = 5;
@@ -60,8 +61,18 @@
     visible = false,
     hovering = false,
     ready = false;
-  let detailStarted = false,
-    detailTimer = 0;
+  // The front face covers a quarter-turn of the texture. Eight slots hold
+  // the visible pages and their neighbors, including across the closing seam.
+  const pageCount = model.pages[0].urls.length;
+  const resident = Array(8).fill(null);
+  const pending = new Set();
+  const failedPages = new Set();
+  const retriedPages = new Set();
+  let presented = false,
+    openingTimer = 0;
+  let tier,
+    wanted = [],
+    centerPage = -1;
   let selectedByKeyboard = false;
   const focused = () => stage.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
   function setSelected(index) {
@@ -104,13 +115,11 @@
     tooltip.textContent = buttons[i].textContent;
     tooltip.hidden = false;
     const [, left, right, top, bottom] = model.cells[i];
-    const sx = left * texture.period,
-      sy = top * texture.image.height;
-    const sw = (right - left) * texture.period,
-      sh = (bottom - top) * texture.image.height;
-    liftedCanvas.width = Math.max(1, Math.round(sw));
-    liftedCanvas.height = Math.max(1, Math.round(sh));
-    liftedCanvas.getContext("2d").drawImage(texture.image, sx, sy, sw, sh, 0, 0, liftedCanvas.width, liftedCanvas.height);
+    const printWidth = (right - left) * (tier ? tier.width * pageCount : texture.period);
+    liftedCanvas.width = Math.min(480, Math.max(1, Math.round(printWidth)));
+    const aspect = ((right - left) * model.aspect) / (bottom - top);
+    liftedCanvas.height = Math.max(1, Math.round(liftedCanvas.width / aspect));
+    samplePrint(liftedCanvas.getContext("2d"), left, right, top, bottom, liftedCanvas.width, liftedCanvas.height, 0);
     lifted.classList.add("is-up");
     const entrance = lifted.firstElementChild.getAnimations().find((animation) => animation.animationName === "ring-lift-in");
     if (entrance) entrance.currentTime = 0;
@@ -264,7 +273,7 @@
         if (first < sw) c.drawImage(lining, 0, 0, sw - first, lining.height, split, 0, width - split + 0.35, h);
         c.restore();
       }
-      c.globalAlpha = 0.10;
+      c.globalAlpha = 0.1;
       c.fillStyle = tint;
       c.fill(inner);
       c.globalAlpha = 1;
@@ -284,8 +293,8 @@
     if (!w || !height) return;
     // Spend the extra pixels on close inspection. Retain the motion budget for continuous playback.
     const movingWidth = Math.max(Math.min(w, 2800), motionPixelWidth);
-    const maxWidth = renderer ? (paused ? 3840 : movingWidth) : (paused ? 1440 : 920);
-    const scale = Math.min(devicePixelRatio || 1, renderer ? 2 : 1.5, maxWidth / w);
+    const maxWidth = renderer ? (paused ? 3840 : movingWidth) : paused ? 1920 : softwarePixelWidth;
+    const scale = Math.min(devicePixelRatio || 1, 2, maxWidth / w);
     const roll = -0.085;
     const tilt = (20 * Math.PI) / 180;
     const thickness = 1 / (arc * model.aspect),
@@ -316,7 +325,7 @@
     if (!renderer) prepareProjection();
     paint();
     if (activePrint >= 0) positionPrint(activePrint);
-    queueDetail();
+    planPages();
   }
   function prepareProjection() {
     // On 2D-only browsers the paper follows a fixed curved path. Sampling
@@ -356,6 +365,7 @@
   function paint() {
     if (!pose || !texture) return;
     turn = (phase - centerOf(Math.max(0, first))) / arc;
+    planPages();
     if (renderer) {
       renderer.draw();
       return;
@@ -371,27 +381,41 @@
     ctx.save();
     ctx.clip(pose.front);
     for (const { x, width, z, slope, u, du } of strips) {
-      // The panorama has a duplicated tail for a single draw at the wrap.
-      const sx = wrap(phase + u) * texture.period;
+      const start = wrap(phase + u);
       ctx.save();
       ctx.transform(1, slope, 0, 1, x, z - h / 2);
       const overlap = Math.min(0.65 / scale, width * 0.32);
-      ctx.drawImage(
-        texture.image,
-        sx,
-        0,
-        du * texture.period * (1 + overlap / width),
-        texture.image.height,
-        0,
-        -0.15,
-        width + overlap,
-        h + 0.3,
-      );
+      ctx.translate(0, -0.15);
+      samplePrint(ctx, start, start + du, 0, 1, width, h + 0.3, overlap);
       ctx.restore();
     }
     ctx.restore();
     ctx.resetTransform();
     ctx.drawImage(finish, 0, 0);
+  }
+  function samplePrint(context, start, end, top, bottom, width, height, overlap) {
+    for (let n = Math.floor(start * pageCount); n < Math.ceil(end * pageCount); n++) {
+      const from = Math.max(start, n / pageCount),
+        to = Math.min(end, (n + 1) / pageCount);
+      const index = n % pageCount,
+        page = resident[index % resident.length];
+      const sharp = page && page.index === index;
+      const source = sharp ? page.image : texture.image;
+      const sx = sharp ? model.gutter + (from * pageCount - n) * tier.width : wrap(from) * texture.period;
+      const sw = (to - from) * (sharp ? pageCount * tier.width : texture.period);
+      const sourceHeight = sharp ? tier.height : source.height;
+      context.drawImage(
+        source,
+        sx,
+        (sharp ? model.gutter : 0) + top * sourceHeight,
+        sw,
+        (bottom - top) * sourceHeight,
+        ((from - start) * width) / (end - start),
+        0,
+        ((to - from) * width) / (end - start) + overlap,
+        height,
+      );
+    }
   }
   function unpack(image, meta) {
     const period = meta.width * model.blocks,
@@ -414,25 +438,77 @@
     await image.decode();
     return unpack(image, meta);
   }
-  function queueDetail() {
-    if (!ready || detailStarted || !visible || document.hidden || navigator.connection?.saveData || !pose) return;
-    const texelsPerPixel = (pose.arc * model.preview.width * model.blocks) / (pose.r * pose.scale);
-    if (texelsPerPixel >= 1.25) return;
-    clearTimeout(detailTimer);
-    detailTimer = setTimeout(async () => {
-      if (!visible || document.hidden || detailStarted) return;
-      detailStarted = true;
-      try {
-        texture = await load(model.detail);
-        paint();
-      } catch {
-        detailStarted = false;
-      }
-    }, 700);
+  function planPages() {
+    if (!ready || !visible || !pose || document.hidden || navigator.connection?.saveData) return;
+    const target = (pose.r * Math.min(devicePixelRatio || 1, 2) * 1.6) / pose.arc;
+    let level = model.pages[0];
+    for (const candidate of model.pages) {
+      if (renderer && !renderer.fits(candidate)) break;
+      level = candidate;
+      if (target <= pageCount * level.width) break;
+    }
+    const center = Math.floor(wrap(phase) * pageCount);
+    if (level === tier && center === centerPage) return;
+    if (tier !== level) {
+      tier = level;
+      resident.fill(null);
+      renderer?.resetPages();
+    }
+    centerPage = center;
+    wanted = [0, 1, -1, 2, -2].map((offset) => (center + offset + pageCount) % pageCount);
+    loadVisible();
+  }
+  function loadVisible() {
+    if (!visible || document.hidden || navigator.connection?.saveData) return;
+    for (const index of wanted) {
+      if (pending.size >= 2) break;
+      const level = tier,
+        url = level.urls[index];
+      if (resident[index % resident.length]?.index === index || pending.has(url) || failedPages.has(url)) continue;
+      pending.add(url);
+      const image = new Image();
+      image.decoding = "async";
+      image.src = url;
+      image
+        .decode()
+        .then(() => {
+          if (level !== tier || !wanted.includes(index)) return;
+          resident[index % resident.length] = { index, image };
+          renderer?.uploadPage(level, index, image);
+          paint();
+          if (index === centerPage) showSurface();
+        })
+        .catch(() => {
+          failedPages.add(url);
+          if (!retriedPages.has(url)) {
+            retriedPages.add(url);
+            setTimeout(() => {
+              failedPages.delete(url);
+              loadVisible();
+            }, 1800);
+          }
+        })
+        .finally(() => {
+          pending.delete(url);
+          loadVisible();
+        });
+    }
+  }
+  window.addEventListener("online", () => {
+    failedPages.clear();
+    loadVisible();
+  });
+  function showSurface() {
+    if (!ready || presented) return;
+    presented = true;
+    clearTimeout(openingTimer);
+    root.classList.add("is-ready");
+    sync();
   }
   function canRun() {
     return (
       ready &&
+      presented &&
       visible &&
       !document.hidden &&
       !document.body.classList.contains("artwork-open") &&
@@ -448,11 +524,14 @@
     }
     if (!lastTime) lastTime = now;
     const dt = now - lastTime;
-    // On slower HiDPI devices only lower supersampling, never the native CSS resolution.
+    // Favor smooth playback on slower GPUs and software canvases. Pausing restores inspection resolution.
     slowFrames = dt > 38 && dt < 200 ? slowFrames + 1 : 0;
     const nativeWidth = Math.max(1440, Math.min(pose.w, 2800));
-    if (renderer && !paused && slowFrames >= 8 && canvas.width > nativeWidth + 1) {
-      motionPixelWidth = Math.max(nativeWidth, Math.floor(canvas.width * 0.8));
+    const floorWidth = renderer ? nativeWidth : 920;
+    if (!paused && slowFrames >= 8 && canvas.width > floorWidth + 1) {
+      const budget = Math.max(floorWidth, Math.floor(canvas.width * 0.8));
+      if (renderer) motionPixelWidth = budget;
+      else softwarePixelWidth = budget;
       slowFrames = 0;
       resize();
     }
@@ -475,7 +554,7 @@
       frame = 0;
       lastTime = 0;
     } else if (!frame) frame = requestAnimationFrame(tick);
-    queueDetail();
+    planPages();
   }
   function hit(event) {
     if (!pose || !ready) return -1;
@@ -491,6 +570,7 @@
     return model.cells.findIndex(([, a, b, top, bottom]) => u >= a && u < b && v >= top && v <= bottom);
   }
   function aim(index, focus) {
+    showSurface();
     index = (index + buttons.length) % buttons.length;
     setSelected(index);
     phase = centerOf(index);
@@ -556,6 +636,7 @@
   stage.addEventListener("pointerdown", (e) => {
     const downIndex = e.target.closest(".ring-lift") && activePrint >= 0 ? activePrint : hit(e);
     if (!e.isPrimary || e.button !== 0 || !ready) return;
+    showSurface();
     speed = 0;
     selectedByKeyboard = false;
     note(-1);
@@ -617,7 +698,10 @@
     speed = 0;
     sync();
   });
-  document.addEventListener("visibilitychange", sync);
+  document.addEventListener("visibilitychange", () => {
+    sync();
+    loadVisible();
+  });
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   const sizeObserver = new ResizeObserver(resize);
   sizeObserver.observe(stage);
@@ -635,6 +719,7 @@
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     sync();
+    loadVisible();
   }).observe(stage);
   const engraving = new Image();
   engraving.decoding = "async";
@@ -651,7 +736,8 @@
       texture = t;
       ready = true;
       resize();
-      root.classList.add("is-ready");
+      if (navigator.connection?.saveData) showSurface();
+      else openingTimer = setTimeout(showSurface, 900);
       sync();
     })
     .catch(() => {
@@ -663,12 +749,10 @@
   function makeGraphics() {
     const surface = document.createElement("canvas");
     const gl = surface.getContext("webgl", { alpha: true, antialias: true, depth: false, stencil: false });
-    if (
-      !gl ||
-      gl.getParameter(gl.MAX_TEXTURE_SIZE) <
-        Math.max(model.detail.width + model.gutter * 2, (model.detail.height + model.gutter * 2) * model.blocks)
-    )
-      return null;
+    if (!gl) return null;
+    const maxSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    const fits = (level) => Math.max(2 * (level.width + 2 * model.gutter), 4 * (level.height + 2 * model.gutter)) <= maxSize;
+    if (!fits(model.pages[0]) || maxSize < 2048) return null;
     const vertex = `
       attribute vec2 edge;
       uniform vec2 view, origin, bank;
@@ -689,7 +773,9 @@
       precision highp float;
       varying vec2 uv;
       varying float screenY;
-      uniform sampler2D prints, engraving;
+      uniform sampler2D prints, engraving, sharpPrints;
+      uniform vec2 pageSize, readyPages;
+      uniform float pageCount;
       uniform vec2 tile;
       uniform float blocks, gutter, angle, phase, arc, face, rim, height, veil, ink, liningRepeats;
       const vec3 paper = vec3(.9882,.9922,.9804);
@@ -700,9 +786,19 @@
         if (rim > .5) {
           col = mix(vec3(.58,.51,.36), vec3(.99,.95,.79), .55+.4*cos(3.3*x-.8));
         } else if (face > .5) {
-          float u = fract(phase + a*arc)*blocks;
-          vec2 coord = vec2(gutter+fract(u)*tile.x, floor(u)*(tile.y+2.0*gutter)+gutter+uv.y*tile.y);
-          col = texture2D(prints, coord/vec2(tile.x+2.0*gutter,(tile.y+2.0*gutter)*blocks)).rgb;
+          float u = fract(phase + a*arc);
+          float page = u*pageCount, id = floor(page), slot = mod(id,8.0);
+          float ready = id < 8.0 ? readyPages.x : readyPages.y;
+          if (mod(floor(ready/exp2(slot)),2.0) > .5) {
+            vec2 pitch = pageSize + 2.0*gutter;
+            vec2 origin = vec2(mod(slot,2.0),floor(slot/2.0))*pitch;
+            vec2 pixel = origin + gutter + vec2(fract(page),uv.y)*pageSize;
+            col = texture2D(sharpPrints,pixel/(vec2(2.0,4.0)*pitch)).rgb;
+          } else {
+            float block = u*blocks;
+            vec2 coord = vec2(gutter+fract(block)*tile.x, floor(block)*(tile.y+2.0*gutter)+gutter+uv.y*tile.y);
+            col = texture2D(prints,coord/vec2(tile.x+2.0*gutter,(tile.y+2.0*gutter)*blocks)).rgb;
+          }
           col = mix(col,vec3(.065,.14,.11),smoothstep(.69,1.,abs(x))*.46);
           float hem = 1.0-smoothstep(.0,1.3,(1.0-uv.y)*height);
           col = mix(col,vec3(.59,.53,.4),.7*hem);
@@ -734,7 +830,7 @@
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
     gl.useProgram(program);
     const uniform = Object.fromEntries(
-      "view origin bank radius height depth angle face rim veil prints engraving tile blocks gutter phase arc ink liningRepeats"
+      "view origin bank radius height depth angle face rim veil prints engraving sharpPrints pageSize readyPages pageCount tile blocks gutter phase arc ink liningRepeats"
         .split(" ")
         .map((name) => [name, gl.getUniformLocation(program, name)]),
     );
@@ -752,7 +848,7 @@
     const edge = gl.getAttribLocation(program, "edge");
     gl.enableVertexAttribArray(edge);
     gl.vertexAttribPointer(edge, 2, gl.FLOAT, false, 0, 0);
-    const textures = [0, 1].map((unit) => {
+    const textures = [0, 1, 2].map((unit) => {
       const image = gl.createTexture();
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, image);
@@ -768,9 +864,11 @@
     });
     gl.uniform1i(uniform.prints, 0);
     gl.uniform1i(uniform.engraving, 1);
+    gl.uniform1i(uniform.sharpPrints, 2);
+    gl.uniform1f(uniform.pageCount, model.pages[0].urls.length);
     gl.uniform1f(uniform.blocks, model.blocks);
     gl.uniform1f(uniform.gutter, model.gutter);
-    let lastPrint, lastLining;
+    let lastPrint, lastLining, allocatedTier;
     function upload(unit, source) {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, textures[unit]);
@@ -778,6 +876,28 @@
     }
     return {
       surface,
+      fits,
+      resetPages() {
+        gl.uniform2f(uniform.readyPages, 0, 0);
+      },
+      uploadPage(level, index, image) {
+        const w = image.naturalWidth,
+          h = image.naturalHeight;
+        gl.activeTexture(gl.TEXTURE2);
+        gl.bindTexture(gl.TEXTURE_2D, textures[2]);
+        if (allocatedTier !== level) {
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 2 * w, 4 * h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+          gl.uniform2f(uniform.pageSize, level.width, level.height);
+          allocatedTier = level;
+        }
+        const slot = index % resident.length;
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, (slot % 2) * w, Math.floor(slot / 2) * h, gl.RGBA, gl.UNSIGNED_BYTE, image);
+        const masks = [0, 0];
+        for (const entry of resident) {
+          if (entry) masks[Math.floor(entry.index / 8)] |= 1 << (entry.index % 8);
+        }
+        gl.uniform2f(uniform.readyPages, masks[0], masks[1]);
+      },
       draw() {
         if (texture !== lastPrint) {
           upload(0, texture.packed);

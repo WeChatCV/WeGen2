@@ -34,8 +34,8 @@ replaceBlock(
 <section class="art-scroll art-ring" aria-label="A rotating ring of WeGen2 creations">
   <div class="art-ring-stage" role="group" aria-label="Artwork ring. Drag to rotate, or use the arrow keys and Enter to explore an artwork.">
     <picture>
-      <source media="(max-width:600px)" srcset="assets/ring/masthead-phone-605f06c9db.webp" />
-      <img class="art-ring-poster" src="assets/ring/masthead-desktop-cd0b633304.webp" width="1440" height="867" alt="A ring of WeGen2 artworks with an engraved green paper lining" draggable="false" />
+      <source media="(max-width:600px)" srcset="assets/ring/masthead-phone-7034bb0822.webp" />
+      <img class="art-ring-poster" src="assets/ring/masthead-desktop-b21f12c525.webp" srcset="assets/ring/masthead-desktop-b21f12c525.webp 1440w, assets/ring/masthead-wide-ee87591883.webp 2304w" sizes="(max-width:1960px) 100vw, 1960px" width="1440" height="867" alt="A ring of WeGen2 artworks with an engraved green paper lining" draggable="false" />
     </picture>
     <canvas aria-hidden="true"></canvas>
     <div class="art-ring-entries">${buttons}</div>
