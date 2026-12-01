@@ -5756,23 +5756,59 @@
           </section>
         </div>
         <!-- INLINE_SCROLL_START -->
-<style>/* The paper is lit against the same off-white as the masthead. */
+<style>/* Let the rear edge share the masthead, with the printed face in full colour below it. */
+.release-design .brand-hero {
+  width: 100%;
+  max-width: 1960px;
+}
+.release-design .brand-hero .hero-copy {
+  width: min(calc(100% - 2 * var(--gutter)), 1320px);
+  margin-inline: auto;
+  pointer-events: none;
+}
+.brand-hero .hero-copy :is(a, button, [role="button"]) {
+  pointer-events: auto;
+}
 .release-design .art-scroll.art-ring {
   width: 100%;
   left: auto;
-  margin: 0;
+  margin: clamp(-370px, -21vw, -150px) 0 0;
   overflow: visible;
-  background:
-    radial-gradient(ellipse at 52% 64%, #ebeee5 0, transparent 66%), linear-gradient(180deg, #fcfdfa 0%, #f8f9f3 60%, #fcfdfa 100%);
+  background: transparent;
 }
 .art-ring-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 2.03;
+  aspect-ratio: 1.66;
   isolation: isolate;
   touch-action: pan-y pinch-zoom;
   user-select: none;
   cursor: grab;
+}
+.art-ring-stage::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  top: var(--shadow-y, 82%);
+  width: 92%;
+  height: 18%;
+  transform: translateY(-50%) rotate(-2deg);
+  background: radial-gradient(ellipse closest-side, #23392f30, #334b3c16 55%, transparent);
+  pointer-events: none;
+}
+.release-design .art-ring .art-scroll-controls {
+  width: min(calc(100% - 2 * var(--gutter)), 1320px);
+  margin-inline: auto;
+}
+@media (max-width: 900px) {
+  .release-design .art-scroll.art-ring {
+    margin-top: clamp(-240px, -29vw, -170px);
+  }
+}
+@media (max-width: 600px) {
+  .release-design .art-scroll.art-ring {
+    margin-top: clamp(-132px, -30vw, -95px);
+  }
 }
 .art-ring-stage:active {
   cursor: grabbing;
@@ -5945,11 +5981,89 @@
 .art-ring.ring-fallback [data-scroll-toggle] {
   display: none;
 }
+
+/* At phone widths the credit line sits on the reverse of the print. The
+   full affiliations and resource links follow the artwork at reading size. */
+@media (max-width: 900px) {
+  .release-design .brand-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .release-design .brand-hero :is(.hero-copy, .hero-introduction, .research-byline) {
+    display: contents;
+  }
+  .brand-hero :is(.hero-topline, #hero-title, .byline-names, .byline-affiliations, .byline-notes, .hero-under) {
+    grid-column: 1;
+    position: relative;
+    z-index: 2;
+    margin-inline: var(--gutter);
+  }
+  .release-design .brand-hero .hero-topline {
+    grid-row: 1;
+  }
+  .release-design .brand-hero #hero-title {
+    grid-row: 2;
+    margin: 0 var(--gutter);
+    padding: 0 0 14px;
+  }
+  .release-design .brand-hero .hero-wordmark {
+    width: min(76vw, 390px);
+    margin: 0 auto;
+  }
+  .release-design .brand-hero .byline-names {
+    grid-row: 3;
+    align-self: start;
+    margin: 0 auto;
+    width: calc(100% - 2 * var(--gutter));
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+  .release-design .brand-hero .byline-names > span {
+    margin-inline: 4px;
+  }
+  .release-design .brand-hero .art-ring {
+    grid-area: 3 / 1 / 5 / 2;
+    align-self: start;
+    margin-top: -43px;
+  }
+  .release-design .brand-hero .art-ring-stage {
+    aspect-ratio: 1.66;
+  }
+  .release-design .brand-hero .byline-affiliations {
+    grid-row: 5;
+    margin: 16px var(--gutter) 4px;
+    text-align: center;
+  }
+  .release-design .brand-hero .byline-notes {
+    grid-row: 6;
+    margin: 0 var(--gutter) 15px;
+    text-align: center;
+  }
+  .release-design .brand-hero .hero-under {
+    grid-row: 7;
+    display: block;
+    padding: 15px 0 0;
+    margin: 0 var(--gutter) 14px;
+    border-top: 1px solid var(--line);
+  }
+  .release-design .brand-hero .hero-resources {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .release-design .brand-hero .art-ring-stage {
+    aspect-ratio: 1.48;
+  }
+}
 </style>
 <noscript><style>.art-ring .ring-steps,.art-ring [data-scroll-toggle],.art-ring .art-scroll-hint{display:none}</style></noscript>
 <section class="art-scroll art-ring" aria-label="A rotating ring of WeGen2 creations">
   <div class="art-ring-stage" role="group" aria-label="Artwork ring. Drag to rotate, or use the arrow keys and Enter to explore an artwork.">
-    <img class="art-ring-poster" src="assets/ring/opening.webp" width="1100" height="542" alt="A ring of WeGen2 artworks with an engraved green paper lining" draggable="false" />
+    <picture>
+      <source media="(max-width:600px)" srcset="assets/ring/masthead-phone-f8936a0cf7.webp" />
+      <img class="art-ring-poster" src="assets/ring/masthead-desktop-540402040b.webp" width="1100" height="662" alt="A ring of WeGen2 artworks with an engraved green paper lining" draggable="false" />
+    </picture>
     <canvas aria-hidden="true"></canvas>
     <div class="art-ring-entries"><button type="button" tabindex="-1" data-artwork="a-fold-for-spring" data-thumb="assets/gallery/a-fold-for-spring-480.webp">A fold for spring</button><button type="button" tabindex="-1" data-artwork="the-solar-field-survey" data-thumb="assets/gallery/the-solar-field-survey-480.webp">The solar-field survey</button><button type="button" tabindex="-1" data-artwork="the-midnight-laundrette" data-thumb="assets/gallery/the-midnight-laundrette-480.webp">The midnight laundrette</button><button type="button" tabindex="-1" data-artwork="the-night-train-letter" data-thumb="assets/gallery/the-night-train-letter-480.webp">A letter from the night train</button><button type="button" tabindex="-1" data-artwork="snow-owl-at-dusk" data-thumb="assets/gallery/snow-owl-at-dusk-480.webp">Snow owl at dusk</button><button type="button" tabindex="-1" data-artwork="the-mountain-radio-room" data-thumb="assets/gallery/the-mountain-radio-room-480.webp">The mountain radio room</button><button type="button" tabindex="-1" data-artwork="the-indigo-night-kitchen" data-thumb="assets/gallery/the-indigo-night-kitchen-480.webp">The indigo night kitchen</button><button type="button" tabindex="-1" data-artwork="the-rainbow-glass-stair" data-thumb="assets/gallery/the-rainbow-glass-stair-480.webp">The rainbow glass stair</button><button type="button" tabindex="-1" data-artwork="the-couture-exhibition" data-thumb="assets/gallery/the-couture-exhibition-480.webp">The couture exhibition</button><button type="button" tabindex="-1" data-artwork="the-spring-flower-market" data-thumb="assets/gallery/the-spring-flower-market-480.webp">The spring flower market</button><button type="button" tabindex="-1" data-artwork="the-polar-observation-camp" data-thumb="assets/gallery/the-polar-observation-camp-480.webp">The polar observation camp</button><button type="button" tabindex="-1" data-artwork="shadow-theatre" data-thumb="assets/gallery/shadow-theatre-480.webp">The theatre of shadows</button><button type="button" tabindex="-1" data-artwork="room-under-an-umbrella" data-thumb="assets/gallery/room-under-an-umbrella-0cfc19d2c-480.webp">The woodland post office</button><button type="button" tabindex="-1" data-artwork="hear-the-city" data-thumb="assets/gallery/hear-the-city-5eabe89f38-480.webp">Hear the city</button><button type="button" tabindex="-1" data-artwork="letters-made-of-rain" data-thumb="assets/gallery/letters-made-of-rain-9767e9c61-480.webp">Letters made of rain</button><button type="button" tabindex="-1" data-artwork="the-orange-orchard-picnic" data-thumb="assets/gallery/the-orange-orchard-picnic-480.webp">The orange orchard picnic</button><button type="button" tabindex="-1" data-artwork="the-red-paper-city" data-thumb="assets/gallery/the-red-paper-city-480.webp">The red paper city</button><button type="button" tabindex="-1" data-artwork="the-rain-dancer" data-thumb="assets/gallery/the-rain-dancer-480.webp">Between rain and light</button><button type="button" tabindex="-1" data-artwork="costume-in-motion" data-thumb="assets/gallery/costume-in-motion-480.webp">A costume in motion</button><button type="button" tabindex="-1" data-artwork="an-invitation-to-the-stars" data-thumb="assets/gallery/an-invitation-to-the-stars-480.webp">An invitation to the stars</button><button type="button" tabindex="-1" data-artwork="the-koi-mosaic-courtyard" data-thumb="assets/gallery/the-koi-mosaic-courtyard-ff9f3c7f0-480.webp">The koi mosaic courtyard</button><button type="button" tabindex="-1" data-artwork="the-lantern-maker-portrait" data-thumb="assets/gallery/the-lantern-maker-portrait-480.webp">The lantern maker</button><button type="button" tabindex="-1" data-artwork="the-paper-night-market" data-thumb="assets/gallery/the-paper-night-market-480.webp">The paper night market</button><button type="button" tabindex="-1" data-artwork="the-coastal-gallop" data-thumb="assets/gallery/the-coastal-gallop-480.webp">The coastal gallop</button><button type="button" tabindex="-1" data-artwork="the-copper-rain-chain" data-thumb="assets/gallery/the-copper-rain-chain-480.webp">The copper rain chain</button><button type="button" tabindex="-1" data-artwork="a-dress-made-of-wind" data-thumb="assets/gallery/a-dress-made-of-wind-480.webp">A dress made of wind</button><button type="button" tabindex="-1" data-artwork="the-solarpunk-canal" data-thumb="assets/gallery/the-solarpunk-canal-480.webp">The solarpunk canal</button><button type="button" tabindex="-1" data-artwork="wegen2-lettercutting" data-thumb="assets/gallery/wegen2-lettercutting-480.webp">A garden inscription</button><button type="button" tabindex="-1" data-artwork="the-moonlit-tailor" data-thumb="assets/gallery/the-moonlit-tailor-480.webp">The moonlit tailor</button><button type="button" tabindex="-1" data-artwork="a-garden-after-the-machines" data-thumb="assets/gallery/a-garden-after-the-machines-480.webp">A garden after the machines</button><button type="button" tabindex="-1" data-artwork="the-city-that-weaves" data-thumb="assets/gallery/the-city-that-weaves-480.webp">The city that weaves</button><button type="button" tabindex="-1" data-artwork="the-sunflower-green-room" data-thumb="assets/gallery/the-sunflower-green-room-480.webp">The sunflower green room</button><button type="button" tabindex="-1" data-artwork="letters-made-of-thread" data-thumb="assets/gallery/letters-made-of-thread-bc5f2dc8c-480.webp">Letters made of thread</button><button type="button" tabindex="-1" data-artwork="a-letter-from-the-garden" data-thumb="assets/gallery/a-letter-from-the-garden-480.webp">A letter from the garden</button><button type="button" tabindex="-1" data-artwork="the-cloud-circus" data-thumb="assets/gallery/the-cloud-circus-480.webp">The cloud circus</button><button type="button" tabindex="-1" data-artwork="a-workshop-made-of-colour" data-thumb="assets/gallery/a-workshop-made-of-colour-480.webp">A workshop made of colour</button><button type="button" tabindex="-1" data-artwork="the-checkup-club" data-thumb="assets/gallery/the-checkup-club-f7fd0b3de-480.webp">The checkup club</button><button type="button" tabindex="-1" data-artwork="the-turquoise-courtyard-model" data-thumb="assets/gallery/the-turquoise-courtyard-model-480.webp">The turquoise courtyard model</button><button type="button" tabindex="-1" data-artwork="cherry-blossom-bus" data-thumb="assets/gallery/cherry-blossom-bus-480.webp">The blossom route</button><button type="button" tabindex="-1" data-artwork="the-textile-confectioner" data-thumb="assets/gallery/the-textile-confectioner-480.webp">The textile confectioner</button><button type="button" tabindex="-1" data-artwork="a-recipe-for-summer" data-thumb="assets/gallery/a-recipe-for-summer-480.webp">A recipe for summer</button><button type="button" tabindex="-1" data-artwork="the-fox-astronomer" data-thumb="assets/gallery/the-fox-astronomer-480.webp">The fox astronomer</button><button type="button" tabindex="-1" data-artwork="the-lighthouse-in-the-squall" data-thumb="assets/gallery/the-lighthouse-in-the-squall-480.webp">The lighthouse in the squall</button><button type="button" tabindex="-1" data-artwork="the-woven-helmet" data-thumb="assets/gallery/the-woven-helmet-480.webp">The woven helmet</button><button type="button" tabindex="-1" data-artwork="the-orchid-jewellery-house" data-thumb="assets/gallery/the-orchid-jewellery-house-480.webp">The orchid jewellery house</button><button type="button" tabindex="-1" data-artwork="the-bamboo-cloud-pavilion" data-thumb="assets/gallery/the-bamboo-cloud-pavilion-480.webp">The bamboo cloud pavilion</button><button type="button" tabindex="-1" data-artwork="the-jade-forest-pool" data-thumb="assets/gallery/the-jade-forest-pool-480.webp">The jade forest pool</button><button type="button" tabindex="-1" data-artwork="the-deep-sea-library" data-thumb="assets/gallery/the-deep-sea-library-480.webp">The deep-sea library</button><button type="button" tabindex="-1" data-artwork="the-sourdough-counter" data-thumb="assets/gallery/the-sourdough-counter-480.webp">The sourdough counter</button><button type="button" tabindex="-1" data-artwork="the-dream-repair-shop" data-thumb="assets/gallery/the-dream-repair-shop-332767ca2-480.webp">The dream repair shop</button><button type="button" tabindex="-1" data-artwork="the-garden-of-light" data-thumb="assets/gallery/the-garden-of-light-480.webp">The garden of light</button><button type="button" tabindex="-1" data-artwork="garden-after-dark" data-thumb="assets/gallery/garden-after-dark-480.webp">Garden after dark</button><button type="button" tabindex="-1" data-artwork="the-sugar-glass-garden" data-thumb="assets/gallery/the-sugar-glass-garden-480.webp">The sugar-glass garden</button><button type="button" tabindex="-1" data-artwork="the-paper-tide-theatre" data-thumb="assets/gallery/the-paper-tide-theatre-fd39857fc8-480.webp">The paper tide theatre</button><button type="button" tabindex="-1" data-artwork="the-jade-rain-pavilion" data-thumb="assets/gallery/the-jade-rain-pavilion-480.webp">A courtyard in jade and rain</button><button type="button" tabindex="-1" data-artwork="the-terracotta-weaver" data-thumb="assets/gallery/the-terracotta-weaver-480.webp">The terracotta weaver</button><button type="button" tabindex="-1" data-artwork="paper-garden-festival" data-thumb="assets/gallery/paper-garden-festival-480.webp">A garden made of paper</button><button type="button" tabindex="-1" data-artwork="mountain-jasmine-tea" data-thumb="assets/gallery/mountain-jasmine-tea-480.webp">Mountain jasmine tea</button><button type="button" tabindex="-1" data-artwork="the-ruby-sunflower" data-thumb="assets/gallery/the-ruby-sunflower-480.webp">The ruby sunflower</button><button type="button" tabindex="-1" data-artwork="the-flying-fish-tram" data-thumb="assets/gallery/the-flying-fish-tram-480.webp">The flying fish tram</button><button type="button" tabindex="-1" data-artwork="the-botanical-diving-bell" data-thumb="assets/gallery/the-botanical-diving-bell-480.webp">The botanical diving bell</button><button type="button" tabindex="-1" data-artwork="the-coral-ballet-stage" data-thumb="assets/gallery/the-coral-ballet-stage-3d36c81be-480.webp">The scarlet rehearsal</button><button type="button" tabindex="-1" data-artwork="a-conversation-in-glass" data-thumb="assets/gallery/a-conversation-in-glass-480.webp">A conversation in glass</button><button type="button" tabindex="-1" data-artwork="the-orchard-airship" data-thumb="assets/gallery/the-orchard-airship-480.webp">The orchard airship</button><button type="button" tabindex="-1" data-artwork="screenprint-to-woodblock" data-thumb="assets/gallery/screenprint-to-woodblock-480.webp">From paint to print</button><button type="button" tabindex="-1" data-artwork="lemon-riviera" data-thumb="assets/gallery/lemon-riviera-480.webp">A table by the sea</button><button type="button" tabindex="-1" data-artwork="the-iris-pocket-watch" data-thumb="assets/gallery/the-iris-pocket-watch-3baa79f79-480.webp">The iris pocket watch</button><button type="button" tabindex="-1" data-artwork="the-woven-butterfly-garden" data-thumb="assets/gallery/the-woven-butterfly-garden-480.webp">A garden in silk</button><button type="button" tabindex="-1" data-artwork="the-snowbound-orchard" data-thumb="assets/gallery/the-snowbound-orchard-480.webp">The snowbound orchard</button><button type="button" tabindex="-1" data-artwork="flowers-at-blue-hour" data-thumb="assets/gallery/flowers-at-blue-hour-480.webp">Flowers at blue hour</button><button type="button" tabindex="-1" data-artwork="a-library-of-leaves" data-thumb="assets/gallery/a-library-of-leaves-480.webp">A library of leaves</button><button type="button" tabindex="-1" data-artwork="the-coral-red-scooter" data-thumb="assets/gallery/the-coral-red-scooter-480.webp">The coral-red scooter</button><button type="button" tabindex="-1" data-artwork="courier-wardrobe-composition" data-thumb="assets/gallery/courier-wardrobe-composition-480.webp">Three references, one look</button><button type="button" tabindex="-1" data-artwork="the-art-of-repair" data-thumb="assets/gallery/the-art-of-repair-480.webp">The art of repair</button><button type="button" tabindex="-1" data-artwork="the-orbital-control-room" data-thumb="assets/gallery/the-orbital-control-room-480.webp">The orbital control room</button><button type="button" tabindex="-1" data-artwork="the-moon-library-title-edit" data-thumb="assets/gallery/the-moon-library-title-edit-480.webp">A new name for the moon library</button><button type="button" tabindex="-1" data-artwork="the-lavender-coastal-train" data-thumb="assets/gallery/the-lavender-coastal-train-480.webp">The lavender coastal train</button><button type="button" tabindex="-1" data-artwork="the-saffron-spice-market" data-thumb="assets/gallery/the-saffron-spice-market-480.webp">The saffron spice market</button><button type="button" tabindex="-1" data-artwork="the-ceramic-tide-pool" data-thumb="assets/gallery/the-ceramic-tide-pool-480.webp">The ceramic tide pool</button><button type="button" tabindex="-1" data-artwork="the-honey-coloured-library" data-thumb="assets/gallery/the-honey-coloured-library-480.webp">The honey-coloured library</button><button type="button" tabindex="-1" data-artwork="the-rainy-tram-window" data-thumb="assets/gallery/the-rainy-tram-window-84030d5b0-480.webp">The rainy tram window</button><button type="button" tabindex="-1" data-artwork="the-azulejo-courtyard" data-thumb="assets/gallery/the-azulejo-courtyard-480.webp">The azulejo courtyard</button><button type="button" tabindex="-1" data-artwork="the-silk-opera-robe" data-thumb="assets/gallery/the-silk-opera-robe-480.webp">The silk opera robe</button><button type="button" tabindex="-1" data-artwork="the-crystal-mailroom" data-thumb="assets/gallery/the-crystal-mailroom-480.webp">The crystal mailroom</button><button type="button" tabindex="-1" data-artwork="four-materials-four-lights" data-thumb="assets/gallery/four-materials-four-lights-480.webp">Four materials, four lights</button><button type="button" tabindex="-1" data-artwork="the-raincoat-photographer" data-thumb="assets/gallery/the-raincoat-photographer-480.webp">The raincoat photographer</button><button type="button" tabindex="-1" data-artwork="tomorrow-blackboard" data-thumb="assets/gallery/tomorrow-blackboard-480.webp">Dear tomorrow</button><button type="button" tabindex="-1" data-artwork="the-tidal-container-port" data-thumb="assets/gallery/the-tidal-container-port-480.webp">The tidal container port</button><button type="button" tabindex="-1" data-artwork="the-jade-bird-programme" data-thumb="assets/gallery/the-jade-bird-programme-480.webp">The Jade Bird</button><button type="button" tabindex="-1" data-artwork="the-indigo-dyer" data-thumb="assets/gallery/the-indigo-dyer-480.webp">The indigo dyer</button><button type="button" tabindex="-1" data-artwork="the-embroidered-paper-portrait" data-thumb="assets/gallery/the-embroidered-paper-portrait-480.webp">The embroidered paper portrait</button><button type="button" tabindex="-1" data-artwork="the-sunlit-souk" data-thumb="assets/gallery/the-sunlit-souk-480.webp">The sunlit souk</button><button type="button" tabindex="-1" data-artwork="the-snow-globe-orchestra" data-thumb="assets/gallery/the-snow-globe-orchestra-480.webp">The snow-globe orchestra</button><button type="button" tabindex="-1" data-artwork="the-silk-river-screen" data-thumb="assets/gallery/the-silk-river-screen-480.webp">The silk river screen</button><button type="button" tabindex="-1" data-artwork="the-weather-archive" data-thumb="assets/gallery/the-weather-archive-480.webp">The weather archive</button><button type="button" tabindex="-1" data-artwork="the-greenhouse-after-rain" data-thumb="assets/gallery/the-greenhouse-after-rain-480.webp">The greenhouse after rain</button><button type="button" tabindex="-1" data-artwork="a-room-for-chinese-craft" data-thumb="assets/gallery/a-room-for-chinese-craft-480.webp">A room for Chinese craft</button><button type="button" tabindex="-1" data-artwork="the-glassblowers-medusa" data-thumb="assets/gallery/the-glassblowers-medusa-8618819192-480.webp">The glassblower’s medusa</button><button type="button" tabindex="-1" data-artwork="the-saffron-harbour" data-thumb="assets/gallery/the-saffron-harbour-480.webp">The saffron harbour</button><button type="button" tabindex="-1" data-artwork="the-ice-blue-trench" data-thumb="assets/gallery/the-ice-blue-trench-480.webp">The ice-blue trench</button><button type="button" tabindex="-1" data-artwork="the-salt-road-caravan" data-thumb="assets/gallery/the-salt-road-caravan-480.webp">The salt-road caravan</button><button type="button" tabindex="-1" data-artwork="the-dyers-courtyard" data-thumb="assets/gallery/the-dyers-courtyard-480.webp">The dyers’ courtyard</button><button type="button" tabindex="-1" data-artwork="the-prism-espresso-machine" data-thumb="assets/gallery/the-prism-espresso-machine-480.webp">The prism espresso machine</button><button type="button" tabindex="-1" data-artwork="the-cut-paper-koi" data-thumb="assets/gallery/the-cut-paper-koi-480.webp">The cut-paper koi</button><button type="button" tabindex="-1" data-artwork="the-tortoise-library" data-thumb="assets/gallery/the-tortoise-library-480.webp">The tortoise library</button><button type="button" tabindex="-1" data-artwork="the-stained-glass-desert" data-thumb="assets/gallery/the-stained-glass-desert-480.webp">The stained-glass desert</button><button type="button" tabindex="-1" data-artwork="the-marble-book-wave" data-thumb="assets/gallery/the-marble-book-wave-480.webp">The marble book wave</button><button type="button" tabindex="-1" data-artwork="moss-observatory" data-thumb="assets/gallery/moss-observatory-480.webp">The moss observatory</button><button type="button" tabindex="-1" data-artwork="the-watchmakers-desk" data-thumb="assets/gallery/the-watchmakers-desk-480.webp">The watchmaker’s desk</button><button type="button" tabindex="-1" data-artwork="the-porcelain-monsoon" data-thumb="assets/gallery/the-porcelain-monsoon-480.webp">The porcelain monsoon</button><button type="button" tabindex="-1" data-artwork="the-silver-birch-room" data-thumb="assets/gallery/the-silver-birch-room-480.webp">The silver birch room</button><button type="button" tabindex="-1" data-artwork="the-starlight-concert" data-thumb="assets/gallery/the-starlight-concert-480.webp">The starlight concert</button><button type="button" tabindex="-1" data-artwork="the-lantern-boat-festival" data-thumb="assets/gallery/the-lantern-boat-festival-480.webp">The lantern boat festival</button><button type="button" tabindex="-1" data-artwork="the-moonstone-perfume" data-thumb="assets/gallery/the-moonstone-perfume-480.webp">The moonstone perfume</button><button type="button" tabindex="-1" data-artwork="the-ochre-canyon-city" data-thumb="assets/gallery/the-ochre-canyon-city-480.webp">The ochre canyon city</button><button type="button" tabindex="-1" data-artwork="accordion-book" data-thumb="assets/gallery/accordion-book-480.webp">A landscape unfolds</button><button type="button" tabindex="-1" data-artwork="the-latticed-courtyard" data-thumb="assets/gallery/the-latticed-courtyard-480.webp">Through the lattice</button><button type="button" tabindex="-1" data-artwork="ceramic-workshop" data-thumb="assets/gallery/ceramic-workshop-480.webp">Clay, light, and patient hands</button><button type="button" tabindex="-1" data-artwork="the-knitted-satellite" data-thumb="assets/gallery/the-knitted-satellite-480.webp">The knitted satellite</button><button type="button" tabindex="-1" data-artwork="the-celestial-greenhouse" data-thumb="assets/gallery/the-celestial-greenhouse-480.webp">The celestial greenhouse</button><button type="button" tabindex="-1" data-artwork="a-mountain-in-a-music-box" data-thumb="assets/gallery/a-mountain-in-a-music-box-a493e0352b-480.webp">Mountains in a music box</button><button type="button" tabindex="-1" data-artwork="woven-memory" data-thumb="assets/gallery/woven-memory-480.webp">Woven memory</button><button type="button" tabindex="-1" data-artwork="the-potter-at-dawn" data-thumb="assets/gallery/the-potter-at-dawn-480.webp">The potter at dawn</button><button type="button" tabindex="-1" data-artwork="the-brass-star-theatre" data-thumb="assets/gallery/the-brass-star-theatre-678f9affb-480.webp">The brass star theatre</button><button type="button" tabindex="-1" data-artwork="sand-and-silver" data-thumb="assets/gallery/sand-and-silver-480.webp">Sand and silver</button><button type="button" tabindex="-1" data-artwork="after-the-rain-poster" data-thumb="assets/gallery/after-the-rain-poster-480.webp">After the rain</button><button type="button" tabindex="-1" data-artwork="the-river-pottery-school" data-thumb="assets/gallery/the-river-pottery-school-480.webp">The river pottery school</button><button type="button" tabindex="-1" data-artwork="the-lacemaker" data-thumb="assets/gallery/the-lacemaker-480.webp">The lacemaker</button></div>
     <div class="ring-lift" aria-hidden="true"><div class="ring-lift-print"><canvas></canvas><span class="art-ring-title" hidden></span></div></div>
@@ -5963,14 +6077,29 @@
   const root = document.querySelector(".art-ring");
   if (!root) return;
   const stage = root.querySelector(".art-ring-stage");
-  const canvas = stage.querySelector("canvas");
-  const ctx = canvas.getContext("2d");
+  const cpuCanvas = stage.querySelector("canvas");
+  let canvas = cpuCanvas;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) {
     root.classList.add("ring-fallback");
     root.querySelectorAll("[data-artwork]").forEach((button) => (button.tabIndex = 0));
     return;
   }
   const model = JSON.parse(root.querySelector(".ring-layout").textContent);
+  let renderer = makeGraphics();
+  if (renderer) {
+    const surface = renderer.surface;
+    surface.setAttribute("aria-hidden", "true");
+    cpuCanvas.replaceWith(surface);
+    canvas = surface;
+    surface.addEventListener("webglcontextlost", (e) => {
+      e.preventDefault();
+      surface.replaceWith(cpuCanvas);
+      canvas = cpuCanvas;
+      renderer = null;
+      resize();
+    });
+  }
   const buttons = [...root.querySelectorAll("[data-artwork]")];
   const tooltip = root.querySelector(".art-ring-title");
   const lifted = root.querySelector(".ring-lift"),
@@ -6072,9 +6201,13 @@
   }
   // A slight rise and fall along the circumference gives the sheet a loose,
   // continuous curl. The two sides meet at exactly the same silhouette.
+  // The complete gallery takes two revolutions. Both surfaces use this
+  // conversion for positive or negative travel, including across the seam.
+  const turnsPerGallery = 2;
+  const arc = 1 / (tau * turnsPerGallery);
   let turn = 0;
   function lift(a) {
-    const local = a + turn;
+    const local = a + (renderer ? turn : 0);
     return 0.049 * Math.sin(2 * local + 0.25) + 0.021 * Math.cos(3 * local - 0.68);
   }
   function centerY(a) {
@@ -6126,63 +6259,20 @@
       surface.resetTransform();
       surface.clearRect(0, 0, canvas.width, canvas.height);
     }
-    // A soft footprint seats the suspended paper in the light of the page.
-    b.save();
-    b.scale(scale, scale);
-    b.translate(pose.cx + r * 0.05, pose.cy + depth + h * 0.49);
-    b.rotate(-0.04);
-    b.scale(r * 0.99, r * 0.105);
-    const shadow = b.createRadialGradient(0, 0, 0, 0, 0, 1);
-    shadow.addColorStop(0, "rgba(25,45,32,.23)");
-    shadow.addColorStop(0.52, "rgba(41,61,44,.11)");
-    shadow.addColorStop(1, "rgba(54,69,42,0)");
-    b.fillStyle = shadow;
-    b.fillRect(-1, -1, 2, 2);
-    b.restore();
     position(b);
     position(f);
-    const inner = wall(h, false);
-    b.save();
-    b.clip(inner);
-    b.fillStyle = gradient(b, r, [
-      [0, "#293e34"],
-      [0.09, "#47695b"],
-      [0.3, "#94a899"],
-      [0.48, "#638876"],
-      [0.67, "#355e50"],
-      [0.89, "#1c4035"],
-      [1, "#587966"],
+    pose.inner = wall(h, false);
+    pose.tint = gradient(b, r, [
+      [0, "#4b6859"],
+      [0.42, "#95a69a"],
+      [1, "#365848"],
     ]);
-    b.fillRect(-r, -depth - h, 2 * r, 2 * (depth + h));
-    if (lining) {
-      const steps = 144,
-        period = lining.naturalWidth - 6;
-      const tint = b.fillStyle;
-      for (let j = 0; j < steps; j++) {
-        const a = 1.5 * Math.PI - (j * Math.PI) / steps,
-          next = a - Math.PI / steps;
-        const x = r * Math.sin(a),
-          width = r * Math.sin(next) - x;
-        const sx = wrap(j / (2 * steps) + turn / tau) * period;
-        const sw = period / (2 * steps),
-          first = Math.min(sw, period - sx);
-        b.save();
-        b.transform(1, (centerY(next) - centerY(a)) / width, 0, 1, x, centerY(a) - h / 2);
-        b.drawImage(lining, sx, 0, first, lining.height, 0, 0, (width * first) / sw + 0.45, h);
-        if (first < sw) b.drawImage(lining, 0, 0, sw - first, lining.height, (width * first) / sw, 0, width * (1 - first / sw) + 0.45, h);
-        b.restore();
-      }
-      b.globalAlpha = 0.55;
-      b.fillStyle = tint;
-      b.fillRect(-r, -depth - h, 2 * r, 2 * (depth + h));
-      b.globalAlpha = 1;
-    }
-    b.restore();
+    b.fillStyle = pose.tint;
+    b.fill(pose.inner);
     const front = wall(h, true);
     pose.front = front;
     // Underpainting also closes the subpixel joins between projected strips.
-    b.fillStyle = "#a1aa91";
-    b.fill(front);
+
     f.save();
     f.clip(front);
     f.fillStyle = gradient(f, r, [
@@ -6224,15 +6314,47 @@
       f.stroke();
     }
   }
+  function paintReverse() {
+    const { r, h, inner, tint, veil } = pose;
+    const c = ctx;
+    c.save();
+    c.clip(inner);
+    if (lining) {
+      const period = lining.naturalWidth - 6;
+      for (const strip of pose.reverse) {
+        const { x, y, width, slope, offset, span } = strip;
+        const sx = wrap(offset - turn / tau) * period,
+          sw = span * period,
+          first = Math.min(sw, period - sx);
+        c.save();
+        c.transform(1, slope, 0, 1, x, y);
+        const split = (width * first) / sw;
+        c.drawImage(lining, sx, 0, first, lining.height, 0, 0, split + 0.35, h);
+        if (first < sw) c.drawImage(lining, 0, 0, sw - first, lining.height, split, 0, width - split + 0.35, h);
+        c.restore();
+      }
+      c.globalAlpha = 0.28;
+      c.fillStyle = tint;
+      c.fill(inner);
+      c.globalAlpha = 1;
+    }
+    // Switch to screen coordinates while preserving the projected rear clip.
+    c.setTransform(pose.scale, 0, 0, pose.scale, 0, 0);
+    const fog = c.createLinearGradient(0, veil - 8, 0, veil + 82);
+    fog.addColorStop(0, "rgba(252,253,250,.86)");
+    fog.addColorStop(1, "rgba(252,253,250,.12)");
+    c.fillStyle = fog;
+    c.fillRect(0, 0, pose.w, pose.ch);
+    c.restore();
+  }
   function resize() {
     const w = stage.clientWidth,
       height = stage.clientHeight;
     if (!w || !height) return;
-    const scale = Math.min(window.devicePixelRatio || 1, 2, 2800 / w);
-    const mobile = w < 680,
-      roll = -0.105;
-    const tilt = ((mobile ? 21 : 17) * Math.PI) / 180;
-    const thickness = mobile ? 0.59 : 0.445,
+    const scale = renderer ? Math.min(devicePixelRatio || 1, 2, 2800 / w) : Math.min(devicePixelRatio || 1, 1.5, 920 / w);
+    const roll = -0.085;
+    const tilt = (20 * Math.PI) / 180;
+    const thickness = 1 / (arc * model.aspect),
       projectedHeight = thickness * Math.cos(tilt),
       bow = Math.sin(tilt);
     let low = Infinity,
@@ -6247,29 +6369,44 @@
       high = Math.max(high, center + projectedHeight / 2);
     }
     turn = previousTurn;
-    const r = Math.min(w * (mobile ? 0.476 : 0.463), (height * 0.88) / (high - low + 0.075));
+    const r = Math.min(w * 0.489, (height * 0.95) / (high - low + 0.04));
     const h = r * projectedHeight,
       depth = r * bow;
-    pose = { scale, r, h, depth, cx: w * 0.5, cy: height * 0.47 - (r * (low + high)) / 2, roll, arc: 1 / (thickness * model.aspect) };
+    const lastLine = document.querySelector(matchMedia("(max-width:900px)").matches ? ".byline-names" : ".byline-notes");
+    const veil = lastLine.getBoundingClientRect().bottom - stage.getBoundingClientRect().top;
+    pose = { w, ch: height, scale, r, h, depth, veil, cx: w * 0.5, cy: height * 0.48 - (r * (low + high)) / 2, roll, arc };
+    stage.style.setProperty("--shadow-y", pose.cy + depth + h * 0.49 + "px");
     canvas.width = Math.round(w * scale);
     canvas.height = Math.round(height * scale);
     backing = null;
-    updateShape(true);
+    if (!renderer) prepareProjection();
     paint();
     if (activePrint >= 0) positionPrint(activePrint);
     queueDetail();
   }
-  function updateShape(force = false) {
-    // Move the physical wave with the print. Within half a pixel the previous
-    // geometry is indistinguishable, so reuse its light and engraving layers.
-    const nextTurn = wrap(phase - centerOf(Math.max(0, first))) * tau * 2;
-    const delta = Math.abs(Math.atan2(Math.sin(nextTurn - turn), Math.cos(nextTurn - turn)));
-    const { r, scale } = pose;
-    if (!force && delta * r * 0.16 < 0.45) return;
-    turn = nextTurn;
-    // Narrow affine strips project a continuous texture, with extra samples
-    // near the silhouettes where a cylindrical print curves away most sharply.
-    const count = Math.max(128, Math.ceil(r * scale * 0.52));
+  function prepareProjection() {
+    // On 2D-only browsers the paper follows a fixed curved path. Sampling
+    // both printed faces every animation frame keeps their movement coupled.
+    const { r, h } = pose;
+    turn = 0;
+    const count = Math.max(72, Math.min(112, Math.ceil(r * 0.2)));
+    pose.reverse = [];
+    const backCount = Math.ceil(count * 0.55);
+    for (let j = 0; j < backCount; j++) {
+      const a = Math.PI * (1.5 - j / backCount),
+        next = a - Math.PI / backCount;
+      const x = r * Math.sin(a),
+        width = r * Math.sin(next) - x,
+        y = centerY(a);
+      pose.reverse.push({
+        x,
+        width,
+        y: y - h / 2,
+        slope: (centerY(next) - y) / width,
+        offset: j / (2 * backCount),
+        span: 1 / (2 * backCount),
+      });
+    }
     strips = [];
     for (let j = 0; j < count; j++) {
       const a = (j / count - 0.5) * Math.PI,
@@ -6284,11 +6421,18 @@
   }
   function paint() {
     if (!pose || !texture) return;
-    updateShape();
+    turn = (phase - centerOf(Math.max(0, first))) / arc;
+    if (renderer) {
+      renderer.draw();
+      return;
+    }
     ctx.resetTransform();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(backing, 0, 0);
     position(ctx);
+    paintReverse();
+    ctx.fillStyle = "#a1aa91";
+    ctx.fill(pose.front);
     const { h, scale } = pose;
     ctx.save();
     ctx.clip(pose.front);
@@ -6327,7 +6471,7 @@
       c.drawImage(image, p, i * (meta.height + 2 * p) + p, meta.width, meta.height, i * meta.width, 0, meta.width, meta.height);
     }
     c.drawImage(image, p, p, extra, meta.height, period, 0, extra, meta.height);
-    return { image: strip, period };
+    return { image: strip, packed: image, meta, period };
   }
   async function load(meta) {
     const image = new Image();
@@ -6370,7 +6514,7 @@
     }
     if (!lastTime) lastTime = now;
     const dt = now - lastTime;
-    if (dt >= 1000 / 31) {
+    if (dt > 0) {
       const seconds = Math.min(dt, 65) / 1000;
       const glide = Math.abs(speed) > 0.000012;
       phase = wrap(phase + (glide ? speed : 0.0063) * seconds);
@@ -6392,7 +6536,7 @@
     queueDetail();
   }
   function hit(event) {
-    if (!pose) return -1;
+    if (!pose || !ready) return -1;
     const box = stage.getBoundingClientRect(),
       { r, depth, h, roll, arc } = pose;
     const x = event.clientX - box.left - pose.cx,
@@ -6455,7 +6599,7 @@
     }),
   );
   stage.addEventListener("pointerenter", (e) => {
-    if (e.pointerType === "mouse") {
+    if (e.pointerType === "mouse" && hit(e) >= 0) {
       hovering = true;
       speed = 0;
       sync();
@@ -6480,6 +6624,11 @@
     if (!drag) {
       if (e.pointerType !== "mouse") return;
       const i = e.target.closest(".ring-lift") && activePrint >= 0 ? activePrint : hit(e);
+      if (hovering !== i >= 0) {
+        hovering = i >= 0;
+        if (hovering) speed = 0;
+        sync();
+      }
       stage.style.cursor = i >= 0 ? "pointer" : "grab";
       note(i);
       return;
@@ -6526,7 +6675,10 @@
   });
   document.addEventListener("visibilitychange", sync);
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  new ResizeObserver(resize).observe(stage);
+  const sizeObserver = new ResizeObserver(resize);
+  sizeObserver.observe(stage);
+  sizeObserver.observe(document.querySelector(".byline-names"));
+  sizeObserver.observe(document.querySelector(".hero-introduction"));
   const resolutionChanged = () => {
     resize();
     watchResolution();
@@ -6547,10 +6699,7 @@
     .decode()
     .then(() => {
       lining = engraving;
-      if (pose) {
-        makeMaterial();
-        paint();
-      }
+      if (pose) paint();
     })
     .catch(() => {});
   load(model.preview)
@@ -6565,6 +6714,157 @@
       root.classList.add("ring-fallback");
       buttons.forEach((b) => (b.tabIndex = 0));
     });
+  // Project the two paper surfaces from the same material angle. The back
+  // faces the reader from the inside, so its image coordinates are mirrored.
+  function makeGraphics() {
+    const surface = document.createElement("canvas");
+    const gl = surface.getContext("webgl", { alpha: true, antialias: true, depth: false, stencil: false });
+    if (
+      !gl ||
+      gl.getParameter(gl.MAX_TEXTURE_SIZE) <
+        Math.max(model.detail.width + model.gutter * 2, (model.detail.height + model.gutter * 2) * model.blocks)
+    )
+      return null;
+    const vertex = `
+      attribute vec2 edge;
+      uniform vec2 view, origin, bank;
+      uniform float radius, height, depth, angle, face, rim;
+      varying vec2 uv;
+      varying float screenY;
+      void main() {
+        float a = edge.x, local = a + angle;
+        float wave = .049 * sin(2.0*local+.25) + .021 * cos(3.0*local-.68);
+        float radial = 1.0 - rim * edge.y * .012;
+        vec2 p = vec2(radius * sin(a) * radial, depth * cos(a) * radial + radius * wave + height * (mix(edge.y,0.0,rim)-.5));
+        p = origin + vec2(bank.x*p.x-bank.y*p.y,bank.y*p.x+bank.x*p.y);
+        screenY = p.y;
+        gl_Position = vec4(2.0*p.x/view.x-1.0,1.0-2.0*p.y/view.y,0.0,1.0);
+        uv = edge;
+      }`;
+    const fragment = `
+      precision highp float;
+      varying vec2 uv;
+      varying float screenY;
+      uniform sampler2D prints, engraving;
+      uniform vec2 tile;
+      uniform float blocks, gutter, angle, phase, arc, face, rim, height, veil, ink, liningScale;
+      const vec3 paper = vec3(.9882,.9922,.9804);
+      const float tau = 6.28318530718;
+      void main() {
+        float a = uv.x, x = sin(a);
+        vec3 col;
+        if (rim > .5) {
+          col = mix(vec3(.58,.51,.36), vec3(.99,.95,.79), .55+.4*cos(3.3*x-.8));
+        } else if (face > .5) {
+          float u = fract(phase + a*arc)*blocks;
+          vec2 coord = vec2(gutter+fract(u)*tile.x, floor(u)*(tile.y+2.0*gutter)+gutter+uv.y*tile.y);
+          col = texture2D(prints, coord/vec2(tile.x+2.0*gutter,(tile.y+2.0*gutter)*blocks)).rgb;
+          col = mix(col,vec3(.065,.14,.11),smoothstep(.69,1.,abs(x))*.46);
+          float hem = 1.0-smoothstep(.0,1.3,(1.0-uv.y)*height);
+          col = mix(col,vec3(.59,.53,.4),.7*hem);
+        } else {
+          vec3 jade = mix(vec3(.22,.35,.29),vec3(.56,.65,.58),.5+.45*cos(3.5*x+.7));
+          float u = fract(.75-(a+angle)/tau)*liningScale;
+          vec3 drawing = texture2D(engraving,vec2(u,uv.y)).rgb;
+          col = mix(jade,drawing,.72*ink);
+        }
+        if (face < .5) {
+          float mist = 1.0-smoothstep(veil-8.0,veil+82.0,screenY);
+          col = mix(col,paper,.12+.74*mist);
+        }
+        gl_FragColor = vec4(col,1.0);
+      }`;
+    const program = gl.createProgram();
+    for (const [type, source] of [
+      [gl.VERTEX_SHADER, vertex],
+      [gl.FRAGMENT_SHADER, fragment],
+    ]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return null;
+      gl.attachShader(program, shader);
+      gl.deleteShader(shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+    gl.useProgram(program);
+    const uniform = Object.fromEntries(
+      "view origin bank radius height depth angle face rim veil prints engraving tile blocks gutter phase arc ink liningScale"
+        .split(" ")
+        .map((name) => [name, gl.getUniformLocation(program, name)]),
+    );
+    const vertices = [],
+      segments = 192;
+    for (const back of [true, false]) {
+      for (let i = 0; i <= segments; i++) {
+        const a = back ? Math.PI * (1.5 - i / segments) : Math.PI * (i / segments - 0.5);
+        vertices.push(a, 0, a, 1);
+      }
+    }
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+    const edge = gl.getAttribLocation(program, "edge");
+    gl.enableVertexAttribArray(edge);
+    gl.vertexAttribPointer(edge, 2, gl.FLOAT, false, 0, 0);
+    const textures = [0, 1].map((unit) => {
+      const image = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, image);
+      for (const [p, v] of [
+        [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
+        [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+        [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+        [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+      ])
+        gl.texParameteri(gl.TEXTURE_2D, p, v);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([110, 138, 122, 255]));
+      return image;
+    });
+    gl.uniform1i(uniform.prints, 0);
+    gl.uniform1i(uniform.engraving, 1);
+    gl.uniform1f(uniform.blocks, model.blocks);
+    gl.uniform1f(uniform.gutter, model.gutter);
+    let lastPrint, lastLining;
+    function upload(unit, source) {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, textures[unit]);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    }
+    return {
+      surface,
+      draw() {
+        if (texture !== lastPrint) {
+          upload(0, texture.packed);
+          gl.uniform2f(uniform.tile, texture.meta.width, texture.meta.height);
+          lastPrint = texture;
+        }
+        if (lining && lining !== lastLining) {
+          upload(1, lining);
+          gl.uniform1f(uniform.liningScale, (lining.naturalWidth - 6) / lining.naturalWidth);
+          gl.uniform1f(uniform.ink, 1);
+          lastLining = lining;
+        }
+        const { w, ch, r, cx, cy, h, depth, roll, veil, arc } = pose;
+        gl.viewport(0, 0, surface.width, surface.height);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(uniform.view, w, ch);
+        gl.uniform2f(uniform.origin, cx, cy);
+        gl.uniform2f(uniform.bank, Math.cos(roll), Math.sin(roll));
+        for (const [name, value] of Object.entries({ radius: r, height: h, depth, angle: turn, phase, arc, veil }))
+          gl.uniform1f(uniform[name], value);
+        const count = (segments + 1) * 2;
+        for (const face of [0, 1]) {
+          gl.uniform1f(uniform.face, face);
+          for (const rim of [0, 1]) {
+            gl.uniform1f(uniform.rim, rim);
+            gl.drawArrays(gl.TRIANGLE_STRIP, face * count, count);
+          }
+        }
+      },
+    };
+  }
 })();
 </script>
 <!-- INLINE_SCROLL_END -->
