@@ -1,0 +1,13 @@
+{
+  "id": "a-mountain-in-a-music-box",
+  "title": "Mountains in a music box",
+  "task": "Text to image",
+  "width": 1408,
+  "height": 1024,
+  "alt": "Painted paper peaks rise inside an open walnut music box beneath a silver moon. A brass cylinder, comb and hand crank sit at the front and right.",
+  "description": "A miniature mountain stage is built into a hand-cranked music box. The exposed cylinder and comb sit below the paper scenery.",
+  "preserveLayout": true,
+  "featured": false,
+  "prompt": "A close product photograph of an open dark-walnut mechanical music box on a cherry-red lacquer table. Inside the box a stage of intricately painted paper mountains rises beneath a small silver moon on a wire. In the open front the brass pin barrel and a row of tuned steel teeth are visible, and a small connected crank projects from the right side of the box. Amber sidelight, restrained stagecraft, rich layered detail, no people, no writing. Show the complete box with its raised lid.",
+  "asset": "a-mountain-in-a-music-box-a493e0352b"
+}
