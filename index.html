@@ -5680,14 +5680,7 @@
                 <p class="hero-description">From a first idea to the next edit.</p>
               </div>
               <nav aria-label="Project resources" class="hero-resources">
-                <span
-                  aria-disabled="true"
-                  class="resource-pill resource-unavailable"
-                  data-resource="paper"
-                  role="link"
-                  title="Paper will be available after release"
-                  ><span>Paper</span><small>Coming soon</small></span
-                >
+                <a class="resource-pill" data-resource="paper" href="https://arxiv.org/abs/2612.01618" rel="noopener noreferrer" target="_blank"><span>Paper</span></a>
                 <a
                   class="resource-pill"
                   data-resource="github"
@@ -5696,8 +5689,7 @@
                   target="_blank"
                   ><span>Code</span></a
                 >
-                <span class="resource-pill resource-unavailable" data-resource="weights" role="link" aria-disabled="true"
-                  title="Weights will be public after the paper is released"><span>Weights</span><small>After paper release</small></span>
+                <a class="resource-pill" data-resource="weights" href="https://huggingface.co/GrayShine/WeGen2" rel="noopener noreferrer" target="_blank"><span>Weights</span></a>
               </nav>
             </div>
           </div>
@@ -7817,7 +7809,7 @@ next_image.save("paper-world-night.png")</code></pre>
                   <dd>Single-turn · Multi-turn</dd>
                 </div>
               </dl>
-              <p class="fine-print">After the paper is released, both models will be available in one download (about 186 GB).</p>
+              <p class="fine-print">Both models are publicly available in <a href="https://huggingface.co/GrayShine/WeGen2">one download</a> (about 186 GB).</p>
               <a class="text-link" href="guide/">Inference guide</a> · <a class="text-link" href="guide/zh/" lang="zh-CN">中文使用说明</a>
             </div>
           </div>
@@ -8078,9 +8070,9 @@ next_image.save("paper-world-night.png")</code></pre>
     </script>
     <script type="application/json" id="links-data">
       {
-        "paper": null,
+        "paper": "https://arxiv.org/abs/2612.01618",
         "github": "https://github.com/WeChatCV/WeGen2",
-        "weights": null,
+        "weights": "https://huggingface.co/GrayShine/WeGen2",
         "project": "https://wechatcv.github.io/WeGen2/"
       }
     </script>
@@ -10300,11 +10292,11 @@ next_image.save("paper-world-night.png")</code></pre>
             } else {
               node.setAttribute("role", "link");
               node.setAttribute("aria-disabled", "true");
-              node.title = key === "weights" ? "Weights will be public after the paper is released" : "Paper forthcoming";
+              node.title = "Resource temporarily unavailable";
               node.classList.add("resource-unavailable");
             }
             const icon = pill ? "" : `<svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true">${icons[key]}</svg>`;
-            node.innerHTML = `${icon}<span>${label}</span>${url ? "" : `<small>${key === "weights" ? "After paper release" : "Coming soon"}</small>`}`;
+            node.innerHTML = `${icon}<span>${label}</span>${url ? "" : `<small>Unavailable</small>`}`;
             return node;
           };
           container.replaceChildren();
