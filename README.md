@@ -194,7 +194,7 @@ composed.save("composition.png")
 | --- | --- |
 | [Project page](https://wechatcv.github.io/WeGen2/) | Public |
 | [Inference code](https://github.com/WeChatCV/WeGen2) | Public |
-| [Paper](https://arxiv.org/abs/2612.01618) | arXiv:2612.01618 |
+| [Paper](https://arxiv.org/abs/2612.01618) | Public |
 | [BF16 model weights](https://huggingface.co/GrayShine/WeGen2) | Public |
 
 <details>
