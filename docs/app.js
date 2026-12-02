@@ -461,11 +461,11 @@ Promise.resolve(JSON.parse(document.querySelector("#links-data").textContent))
       } else {
         node.setAttribute("role", "link");
         node.setAttribute("aria-disabled", "true");
-        node.title = key === "weights" ? "Weights will be public after the paper is released" : "Paper forthcoming";
+        node.title = "Resource temporarily unavailable";
         node.classList.add("resource-unavailable");
       }
       const icon = pill ? "" : `<svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true">${icons[key]}</svg>`;
-      node.innerHTML = `${icon}<span>${label}</span>${url ? "" : `<small>${key === "weights" ? "After paper release" : "Coming soon"}</small>`}`;
+      node.innerHTML = `${icon}<span>${label}</span>${url ? "" : `<small>Unavailable</small>`}`;
       return node;
     };
     container.replaceChildren();

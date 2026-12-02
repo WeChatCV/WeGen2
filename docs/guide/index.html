@@ -115,7 +115,7 @@ python -m pip install -e .
 </code></pre>
       <h3 id="2-download-both-models">2. Download both models</h3>
       <p>
-        The BF16 weights will be public after the paper is released. One download includes WeGen2 and <a href="https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct">Qwen3-VL-30B-A3B-Instruct</a>. The latter
+        The BF16 weights are publicly available on <a href="https://huggingface.co/GrayShine/WeGen2">Hugging Face</a>. One download includes WeGen2 and <a href="https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct">Qwen3-VL-30B-A3B-Instruct</a>. The latter
         reads the request and its references, then supplies an instruction to WeGen2. Both models use BF16 weights.
       </p>
       <pre><code class="language-bash">hf download GrayShine/WeGen2 --local-dir ./weights/WeGen2

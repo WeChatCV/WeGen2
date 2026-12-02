@@ -2,7 +2,7 @@
 
 [返回 README](https://github.com/WeChatCV/WeGen2) · [项目页](https://wechatcv.github.io/WeGen2/) · [发布状态](https://github.com/WeChatCV/WeGen2#release-status)
 
-WeGen2 支持文生图、单图编辑、多图参考和多轮编辑。推理代码已公开，模型权重将在论文发布后开放下载。
+WeGen2 支持文生图、单图编辑、多图参考和多轮编辑。推理代码和模型权重均已公开，可直接下载使用。
 
 ## 环境与安装
 
@@ -12,7 +12,7 @@ WeGen2 支持文生图、单图编辑、多图参考和多轮编辑。推理代�
 git clone https://github.com/WeChatCV/WeGen2.git
 cd WeGen2
 python -m pip install -e .
-# 论文发布后下载权重
+# 下载公开权重
 hf download GrayShine/WeGen2 --local-dir ./weights/WeGen2
 ```
 
